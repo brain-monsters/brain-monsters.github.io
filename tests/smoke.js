@@ -49,6 +49,40 @@ const url = "file:///" + path.resolve(process.argv[2] || path.join(__dirname, ".
   ok("corrupt saved data still opens the app", await p.isVisible("#hi") || await p.isVisible("#home"), null);
 
   ok("no JavaScript errors", errs.length === 0, errs);
+
+  // --- pre-launch fixes (2026-12-26) ---
+  await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300);
+  await p.click("#hiNo");
+  // prototype switch hidden for players, and ignored even if an old save turned it on
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem("mon1")); s.open = true; localStorage.setItem("mon1", JSON.stringify(s)); });
+  await p.reload(); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.getElementById("burger").click(); });
+  await p.click('[data-m="settings"]');
+  ok("'all levels open' switch hidden for players", !(await p.isVisible("#devOpen")), null);
+  await p.click("#done"); await p.click('.tile[data-g="0"]');
+  ok("old 'open' save does not unlock level 6", await p.getAttribute('.lv[data-l="5"]', "aria-disabled") === "true", await p.getAttribute('.lv[data-l="5"]', "aria-disabled"));
+  await p.goto(url + "?dev"); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.getElementById("burger").click(); });
+  await p.click('[data-m="settings"]');
+  ok("switch shows with ?dev in the address", await p.isVisible("#devOpen"), null);
+  // new wording in "how to train" > "what to expect"
+  await p.goto(url); await p.waitForTimeout(300);
+  await p.evaluate(() => { document.getElementById("burger").click(); });
+  await p.click('[data-m="guide"]'); await p.click('#guT [data-t="1"]');
+  const gtxt = await p.textContent("#guB");
+  ok("'from the game to life' row shown", gtxt.includes("מהמשחק לחיים") && !gtxt.includes("לא מובטח"), gtxt.slice(0, 60));
+  await p.click('#guT [data-t="0"]');
+  ok("no seniors reference in 'how much and when'", !(await p.textContent("#guB")).includes("גיל הזהב"), null);
+  // favicon + share tags
+  const head = await p.evaluate(() => ({ icon: document.querySelector('link[rel=icon]')?.getAttribute("href"), og: document.querySelector('meta[property="og:image"]')?.content, d: document.querySelector('meta[name=description]')?.content }));
+  ok("favicon, share image and description present", head.icon === "favicon.svg" && /og\.png$/.test(head.og || "") && (head.d || "").length > 40, head);
+  // safety net: an unexpected error shows the Hebrew message and is logged
+  ok("error message hidden normally", !(await p.isVisible("#oops")), null);
+  await p.evaluate(() => setTimeout(() => { throw new Error("test boom"); }));
+  await p.waitForTimeout(200);
+  ok("unexpected error shows the Hebrew message", await p.isVisible("#oops") && (await p.textContent("#oops")).includes("משהו השתבש"), null);
+  ok("error details saved for diagnosis", ((await p.evaluate(() => localStorage.getItem("mon1_err"))) || "").includes("test boom"), null);
+  ok("no leftover claude.ai hook", !(await p.content()).includes("claude?.hot"), null);
   await b.close();
   console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");
   process.exit(fails ? 1 : 0);

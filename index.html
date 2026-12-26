@@ -1,7 +1,18 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>מפלצות בראש</title>
-<meta name="claude:search" content="Playable Hebrew mobile brain-training arcade with seven quick games an opening check, a personal training plan, progress tracking and help that grows when a round is hard, starring little cartoon monsters: a swipe-to-sort club door with changing rules, a spot-the-odd-one-out grid, a repeat-the-melody band a balloon juggling game, a rotated-shadow matching puzzle a mystery machine whose buttons must be figured out and a build-from-instructions recipe game. Also has a small daily diary of instructions missed. Bright flat colours, combos, hearts, stars and a monster collection. Also: focus game, memory game, Simon, attention training.">
+<meta name="description" content="שבעה משחקונים קצרים עם מפלצות מצוירות לאימון ריכוז, זיכרון, גמישות מחשבתית והבנת הוראות. מבדק פתיחה, תוכנית אימונים אישית ומעקב התקדמות. בחינם, בלי הרשמה.">
+<meta name="theme-color" content="#ffc928">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מפלצות בראש: אימון מוח קצר וכיפי">
+<meta property="og:description" content="שבעה משחקונים קצרים עם מפלצות מצוירות לאימון ריכוז, זיכרון, גמישות מחשבתית והבנת הוראות. מבדק פתיחה, תוכנית אימונים אישית ומעקב התקדמות. בחינם, בלי הרשמה.">
+<meta property="og:url" content="https://ludavedmed-code.github.io/brain-monsters/">
+<meta property="og:image" content="https://ludavedmed-code.github.io/brain-monsters/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -154,7 +165,7 @@ main{min-height:0}.s{height:100%;display:grid;grid-template-rows:minmax(0,1fr) a
 <section class="s" id="prog2" hidden><div class="mid" id="pgB"></div><button class="cta" id="pgGo"></button></section>
 <section class="s" id="album" hidden><div class="al" id="al"></div><button class="cta" data-n>לאסוף עוד כוכבים</button></section>
 <section class="s" id="how" hidden><div class="card" id="hw"></div><button class="cta" data-n>לשחק</button></section>
-<section class="s" id="settings" hidden><div class="card"><label class="set"><span>צלילים</span><input type="checkbox" id="snd"></label><label class="set"><span>קצב רגוע<span>יותר זמן בכל המשחקים</span></span><input type="checkbox" id="calm"></label><label class="set"><span>כל הרמות פתוחות<span>לבדיקת האב־טיפוס</span></span><input type="checkbox" id="open"></label></div><div class="foot"><button class="cta" id="done">סיום</button><button class="alt" id="reset">איפוס ההתקדמות</button></div></section>
+<section class="s" id="settings" hidden><div class="card"><label class="set"><span>צלילים</span><input type="checkbox" id="snd"></label><label class="set"><span>קצב רגוע<span>יותר זמן בכל המשחקים</span></span><input type="checkbox" id="calm"></label><label class="set" id="devOpen" hidden><span>כל הרמות פתוחות<span>לבדיקת האב־טיפוס</span></span><input type="checkbox" id="open"></label></div><div class="foot"><button class="cta" id="done">סיום</button><button class="alt" id="reset">איפוס ההתקדמות</button></div></section>
 </main></div>
 
 <style>
@@ -165,6 +176,18 @@ dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{back
 </style>
 <dialog id="menu" aria-label="תפריט"><button class="ico" id="mx" aria-label="סגירת התפריט" style="margin-inline-start:auto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><nav id="nav"></nav></dialog>
 <dialog id="ask" aria-labelledby="aH"><h2 id="aH"></h2><p id="aP"></p><button class="cta" id="aNo"></button><button class="alt" id="aYes"></button></dialog>
+
+<style>
+#oops{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#1d1238cc;padding:20px}#oops[hidden]{display:none!important}
+#oops div{background:#fff;color:var(--ink);border-radius:26px;padding:24px 20px 16px;width:min(350px,100%);text-align:center}#oops h2{font-size:24px;font-weight:900;margin-bottom:6px}#oops p{margin-bottom:16px}#oops .cta{background:var(--sun);color:var(--ink)}
+</style>
+<div id="oops" role="alertdialog" aria-labelledby="oH" hidden><div><h2 id="oH">משהו השתבש</h2><p>ההתקדמות שלכם שמורה. רעננו את הדף כדי להמשיך לשחק.</p><button class="cta" onclick="location.reload()">לרענן</button><button class="alt" onclick="this.closest('#oops').hidden=true">לנסות להמשיך</button></div></div>
+<script>
+/* safety net: any unexpected error shows a Hebrew message instead of a frozen screen; details go to the console and to localStorage "mon1_err" (last error only) */
+(()=>{const show=(msg,where)=>{if(/extension:\/\//.test(where||''))return;console.error('[brain-monsters]',msg,where||'');try{localStorage.setItem('mon1_err',JSON.stringify({t:new Date().toISOString(),msg:String(msg),where:where||''}))}catch(e){}const o=document.getElementById('oops');if(o)o.hidden=false};
+addEventListener('error',e=>show(e.message,e.filename+':'+e.lineno+':'+e.colno+(e.error&&e.error.stack?'\n'+e.error.stack:'')));
+addEventListener('unhandledrejection',e=>show(e.reason&&e.reason.message||e.reason,e.reason&&e.reason.stack))})();
+</script>
 
 <script>
 {
@@ -211,8 +234,8 @@ const LIFE=[
  ['ציירו מהזיכרון מפה של דרך מוכרת','הרכיבו רהיט או דגם לפי תרשים','נווטו למקום מוכר בלי אפליקציה'],
  ['הסבירו במילים פשוטות מה שלמדתם','נסו לבד לפני שמציצים בפתרון','אחרי ניסיון, שאלו: מה גיליתי עכשיו?'],
  ['חזרו על ההנחיה: אז אני עושה כך, עד אז. נכון?','רשמו פעולה אחת בכל שורה','לפני הגשה, סמנו כל דרישה מול ההוראה המקורית']];
-const GD=[[['3','<b>ימים בשבוע, לא רצופים</b>במחקרים על בני גיל הזהב, יותר מזה לא עזר'],['15','<b>דקות בכל פעם</b>שניים עד ארבעה אימונים ברצף, כל עוד מרוכזים'],['4','<b>שבועות, ואז מבדק חוזר</b>בערך באותה שעה, כשאתם ערניים'],['1','<b>הרגל אחד מהחיים בכל שבוע</b>כאן נמצא רוב הסיכוי לשינוי ביומיום']],
- [['1','<b>שבוע ראשון: קפיצה מהירה</b>בעיקר כי מכירים את המשחק'],['<bdi dir="ltr">2–4</bdi>','<b>שבועות: שיפור איטי ויציב</b>פחות טעויות ופחות צורך בעזרה'],['?','<b>בחיים עצמם: לא מובטח</b>ההשפעה מחוץ למשחקים קטנה, אם בכלל'],['✓','<b>איך תדעו שזה עוזר?</b>בחרו דבר אחד למדוד, כמו כמה פעמים ביום איבדתם ריכוז']]];
+const GD=[[['3','<b>ימים בשבוע, לא רצופים</b>יותר מזה לא הוסיף במחקרים'],['15','<b>דקות בכל פעם</b>שניים עד ארבעה אימונים ברצף, כל עוד מרוכזים'],['4','<b>שבועות, ואז מבדק חוזר</b>בערך באותה שעה, כשאתם ערניים'],['1','<b>הרגל אחד מהחיים בכל שבוע</b>כאן נמצא רוב הסיכוי לשינוי ביומיום']],
+ [['1','<b>שבוע ראשון: קפיצה מהירה</b>בעיקר כי מכירים את המשחק'],['<bdi dir="ltr">2–4</bdi>','<b>שבועות: שיפור איטי ויציב</b>פחות טעויות ופחות צורך בעזרה'],['💡','<b>מהמשחק לחיים: כאן נכנסים הטיפים</b>המשחקים מחזקים את המיומנות. הטיפים ליום הם הגשר לעבודה וללימודים'],['✓','<b>איך תדעו שזה עוזר?</b>בחרו דבר אחד למדוד, כמו כמה פעמים ביום איבדתם ריכוז']]];
 let gt=0,gl=0;
 const AID=['קצב רגוע יותר, ודוגמה ליד השלט','יותר זמן, וחלק מהמפלצות ייעלמו','קצב איטי יותר, והאזנה חוזרת בלי הגבלה','מפלצת אחת פחות, וסימון למי שהכי נמוכה','יותר זמן, וקצוות צבועים שמראים את הכיוון','יותר לחיצות, והכפתורים יזכרו מה הם עושים','ההזמנה מחולקת לשורות, ואפשר לוודא שוב בלי הגבלה'];
 const CHEER=['אתם בדרך הנכונה','יופי של ניסיון','כל סיבוב מלמד משהו','ממשיכים, צעד אחר צעד'];
@@ -225,7 +248,9 @@ let P=P0(),stack=['home'],gm=0,lv=0,G=null;
 try{P=fill(JSON.parse(localStorage.getItem('mon1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('mon1',JSON.stringify(P))}catch(e){}};
 const total=()=>P.st.flat().reduce((a,b)=>a+b,0),got=()=>Math.min(12,Math.floor(total()/5));
-const free=i=>P.open||i<=Math.max(2,P.lvl[gm])||P.st[gm][i-1]>0||P.st[gm][i-2]==3||(i==6&&P.st[gm][2]>0);
+/* the "all levels open" switch is a testing tool: only with ?dev in the address */
+const DEV=/[?&]dev\b/.test(location.search);$('devOpen').hidden=!DEV;
+const free=i=>DEV&&P.open||i<=Math.max(2,P.lvl[gm])||P.st[gm][i-1]>0||P.st[gm][i-2]==3||(i==6&&P.st[gm][2]>0);
 const nextLv=g=>P.lvl[g];
 /* up to two goals: both every session plus two that rotate. three or four goals: three of them in turn plus one other */
 const plan=()=>{const o=[...P.order].sort((a,b)=>P.goals.includes(b)-P.goals.includes(a)),i=P.ses*2,n=P.goals.length;if(n>2){const g=o.slice(0,n),x=o.slice(n);if(n>3)g.splice(3-P.ses%4,1);return[...g,x[P.ses%x.length]]}const x=o.slice(2);return[o[0],x[i%x.length],o[1],x[(i+1)%x.length]]};
@@ -312,7 +337,7 @@ const at=(ms,f)=>G.q.push([ms,f]);
 /* a pause that a tap can cut short */
 const rest=(ms,f)=>{let d=0;const g=G,t=performance.now(),run=()=>{if(d||G!=g)return;d=1;g.adv=null;f()};g.adv=()=>{if(performance.now()-t>350)run()};at(ms,run)};
 /* one handler per press, also where only click arrives (keyboard, some in-app browsers) */
-const press=(el,f)=>{let p=false;el.onpointerdown=e=>{p=true;f(e)};el.onclick=e=>{const was=p;p=false;if(!was||e.detail===0)f(e)}};
+const press=(el,f0)=>{let p=false;const f=e=>{if(G)f0(e)};/* a round that already ended ignores taps */el.onpointerdown=e=>{p=true;f(e)};el.onclick=e=>{const was=p;p=false;if(!was||e.detail===0)f(e)}};
 const again=(b,c)=>{b.classList.remove(c);void b.offsetWidth;b.classList.add(c)};
 const hlp=()=>G.help,slow=()=>(P.calm?1.6:1)*(1+.22*G.help);
 const K=()=>G.test?G.k:G.lv<6?G.lv:Math.min(5,G.prog/(gm==3?12:6)|0);
@@ -377,7 +402,7 @@ function club(){
   if(D.since>=every()){D.old=D.rule;D.rule=mkRule(K(),D.old);D.since=0;$('sT').textContent=D.rule.t;const s=$('sign');s.classList.remove('sw');void s.offsetWidth;s.classList.add('sw');tone(880,.1,'square',.06);tone(660,.16,'square',.06,.11);$('live').textContent='השלט התחלף: '+D.rule.t;el.innerHTML='';$('ex1').innerHTML='';D.on=false;return at(hlp()*400+[1100,1000,900,800,900,700][K()],put)}put()};
  const put=()=>{const want=rnd(2)==1;let m;for(let i=0;i<300;i++){m={...some(),c:rnd(4),t:rnd(2)};if(!!D.rule.f(m)==want&&(!D.old||D.since>1||!!D.old.f(m)!=want))break}
   D.m=m;D.after=D.old&&D.since<2;if(hlp()){let x;do x={...some(),c:rnd(4),t:rnd(2)};while(!D.rule.f(x));if(D.exr!=D.rule){D.exr=D.rule;$('ex1').innerHTML=mon(x)}}D.since++;el.style.transform='';el.style.transition='none';el.innerHTML=mon(m);el.classList.remove('in');void el.offsetWidth;el.classList.add('in');D.full=D.left=[5000,4000,3600,3000,3400,2600][K()]*slow();D.on=true};
- const ans=v=>{if(!D.on||G.busy||paused())return;D.on=false;const ok=v===!!D.rule.f(D.m);if(D.after){D.sw++;if(ok)D.swOk++}
+ const ans=v=>{if(!G||!D.on||G.busy||paused())return;D.on=false;const ok=v===!!D.rule.f(D.m);if(D.after){D.sw++;if(ok)D.swOk++}
   if(v!==null){el.classList.remove('in');el.style.transition='transform .2s ease-in';el.style.transform=`translateX(${v?120:-120}%) rotate(${v?25:-25}deg)`}
   if(ok){D.ms.push(D.full-D.left);hit(10,$('sign').nextElementSibling)}else miss($('sign').nextElementSibling,v===null?'נגמר הזמן':v?'לא מתאים לשלט':'דווקא מתאים');if(!G.over)at(ok?230:700,deal)};
  G.start=put;G.up=d=>{if(!D.on)return;D.left-=d;$('tm').style.transform=`scaleX(${Math.max(0,D.left/D.full)})`;if(D.left<=0)ans(null)};
@@ -416,7 +441,7 @@ function band(){
   at(t,()=>{D.want=D.rev?[...seq].reverse():seq;D.p=0;D.on=true;dots(0);$('rep').disabled=!D.rep&&!hlp();if(hlp()>1)pads[D.want[0]].classList.add('hint');$('bH').textContent=$('live').textContent=D.rev?'תורכם, מהסוף להתחלה':'תורכם'})};
  for(let i=0;i<(G.test?1:[1,1,2,2,2,3][k0]);i++)grow();
  G.start=()=>{grow();play()};
- $('rep').onclick=()=>{if(D.on&&(D.rep||hlp())&&!G.busy){D.rep=0;play()}};
+ $('rep').onclick=()=>{if(G&&D.on&&(D.rep||hlp())&&!G.busy){D.rep=0;play()}};
  const tap=b=>{if(!b||!D.on||G.busy)return;const i=+b.dataset.i;for(const x of pads)x.classList.remove('hint');sing(i,200);if(i!=D.want[D.p]){D.on=false;$('rep').disabled=true;miss(b,'לא הצליל הזה');if(!G.over){if(seq.length>2)seq.pop();D.soft=1.25;D.rep=1;at(900,play)}return}
   dots(++D.p);if(D.p==D.want.length){D.on=false;$('rep').disabled=true;D.best=Math.max(D.best,seq.length);$('bH').textContent='איזה ביצוע!';hit(10*seq.length,b);if(!G.over)at(750,()=>{grow();play()})}};
  press($('pads'),e=>tap(e.target.closest('button')));
@@ -438,7 +463,7 @@ function air(){
   for(const o of D.it){o.v=Math.min(vm*(1+Math.min(.45,G.prog/110)),o.v+1.15*q*s);o.y+=o.v*s;if(o.y<0){o.y=0;o.v=Math.max(0,o.v)}o.b.classList.toggle('nx',o==lo);
    if(o.y>=1){o.y=0;o.v=0;D.cl=0;miss(o.b,'קורה, היא חוזרת');if(G.over)return}put(o)}
   if(k>0){D.bt-=d;if(D.bt<0&&!D.sb){D.bt=[0,5500,5500,5000,5000,4000][k];const b=document.createElement('button');b.setAttribute('aria-label','כדור קוצני, לא לגעת');const z=Math.max(56,Z*.8);b.style.cssText=`width:${z}px;height:${z}px;z-index:3`;b.innerHTML=`<svg viewBox="0 0 100 100"><path d="${Array.from({length:24},(_,i)=>{const r=i%2?31:48,a=i/24*6.283;return(i?'L':'M')+(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)}).join('')}Z" fill="#1d1238"/><path d="M30 38l16 8M70 38l-16 8" stroke="#ff5a4a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="52" r="5" fill="#fff"/><circle cx="60" cy="52" r="5" fill="#fff"/><path d="M38 68h24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 6"/></svg>`;
-    const sb=D.sb={b,x:rnd(W-z),y:-z};b.onpointerdown=()=>{if(G.busy||paused())return;miss(b,'לא לגעת בקוצני');b.remove();D.sb=null};A.append(b)}
+    const sb=D.sb={b,x:rnd(W-z),y:-z};b.onpointerdown=()=>{if(!G||G.busy||paused())return;miss(b,'לא לגעת בקוצני');b.remove();D.sb=null};A.append(b)}
    if(D.sb){D.sb.y+=H*.24*q*s;D.sb.b.style.transform=`translate(${D.sb.x}px,${D.sb.y}px)`;if(D.sb.y>H){D.sb.b.remove();D.sb=null}}}
   if(G.prog>=G.goal)over(true)};
  let hz=0;const hudT=d=>{hz+=d;if(hz>250){hz=0;$('prog').style.width=G.goal==Infinity?'100%':G.prog/G.goal*100+'%'}};
@@ -497,13 +522,13 @@ function recipe(){
  const deal=()=>{const k=K(),n=Math.max(2,[2,3,3,4,4,5][k]-(hlp()>1?1:0)),ks=shuf(Object.keys(PT)).slice(0,n);if((k==2||k==5)&&!ks.includes('c')&&!ks.includes('e'))ks[0]=pick(['c','e']);let neg=k==2||k==5;
   D.c=ks.map(x=>{const no=neg&&PT[x].o.length>2;if(no)neg=false;return cond(x,no)});D.rows=Object.keys(PT).filter(x=>ks.includes(x));D.v={};D.s=rnd(4);D.look=0;D.on=false;D.chg=k>3;read(true)};
  const say=()=>{const c=D.c,l=c.length-1;return K()<3||hlp()?c.map((x,i)=>`<p>${i==l&&l?'<b>והכי חשוב: '+x.t+'</b>':x.t}</p>`).join(''):`<p>אני רוצה מפלצת ${c.slice(0,l).map(x=>x.t).join(', ')}. <b>והכי חשוב: ${c[l].t}</b>.</p>`};
- const read=first=>{D.st='read';g.innerHTML=`<div class="rec"><div class="say"><small>${first?'ההזמנה':'עוד פעם, ברוגע'}</small>${say()}</div><button class="cta" id="got">${first?'זכרתי, לבנות':'לחזור לבנייה'}</button></div>`;$('live').textContent=$('game').querySelector('.say').innerText;$('got').onclick=()=>{if(!G.busy&&!paused())build()}};
+ const read=first=>{D.st='read';g.innerHTML=`<div class="rec"><div class="say"><small>${first?'ההזמנה':'עוד פעם, ברוגע'}</small>${say()}</div><button class="cta" id="got">${first?'זכרתי, לבנות':'לחזור לבנייה'}</button></div>`;$('live').textContent=$('game').querySelector('.say').innerText;$('got').onclick=()=>{if(G&&!G.busy&&!paused())build()}};
  const build=()=>{D.st='build';g.innerHTML=`<div class="rec"><div class="rb"><h2 id="rh">בונים מהזיכרון</h2><div id="pre"></div><div class="pr" id="pr">${D.rows.map(k=>`<div>${PT[k].o.map((v,i)=>`<button data-k="${k}" data-v="${v}" aria-pressed="false">${PT[k].b[i]}</button>`).join('')}</div>`).join('')}</div></div><div class="rf"><button class="ver" id="ver">לוודא שוב</button><button class="cta" id="snd2">להגיש</button></div></div>`;
-  D.on=!D.chg;paint();$('ver').onclick=()=>{if(D.on&&!G.busy&&!paused()&&(!D.look||hlp())){D.look++;read(false)}};$('snd2').onclick=send;
+  D.on=!D.chg;paint();$('ver').onclick=()=>{if(G&&D.on&&!G.busy&&!paused()&&(!D.look||hlp())){D.look++;read(false)}};$('snd2').onclick=send;
   $('pr').onclick=e=>{const b=e.target.closest('button');if(!b||D.st!='build'||paused())return;D.v[b.dataset.k]=+b.dataset.v;tone(520,.07,'sine',.1);paint()};
   if(D.chg){D.chg=false;at(900,()=>{const i=rnd(D.c.length),o=D.c[i];let z;do z=cond(o.k);while(o.v!=null?z.v===o.v:o.f(z.v));D.c[i]=z;const h=$('rh');h.className='chg';h.textContent=$('live').textContent='רגע, שינוי! עכשיו רוצים: '+z.t;tone(880,.12,'square',.06);tone(660,.16,'square',.06,.12);at(hlp()?6000:4000,()=>{if($('rh')==h&&D.st=='build'){h.className='';h.textContent='בונים, עם השינוי'}});D.on=true;paint()})}};
  const paint=()=>{const v=D.v;$('pre').innerHTML=mon({s:D.s,c:v.c??6,e:v.e??2,h:v.h||0,t:v.t||0,p:v.p||0,m:v.m||0,o:1});for(const b of $('pr').querySelectorAll('button'))b.setAttribute('aria-pressed',v[b.dataset.k]===+b.dataset.v);$('snd2').disabled=!D.on||D.rows.some(k=>v[k]==null);$('ver').disabled=!D.on||D.look>0&&!hlp()};
- const send=()=>{if(D.st!='build'||G.busy||paused())return;D.st='done';const n=D.c.length,ok=D.c.filter(c=>c.f(D.v[c.k])).length;D.ok+=ok;D.all+=n;D.on=false;$('snd2').disabled=$('ver').disabled=true;
+ const send=()=>{if(!G||D.st!='build'||G.busy||paused())return;D.st='done';const n=D.c.length,ok=D.c.filter(c=>c.f(D.v[c.k])).length;D.ok+=ok;D.all+=n;D.on=false;$('snd2').disabled=$('ver').disabled=true;
   for(const c of D.c)for(const b of $('pr').querySelectorAll(`[data-k=${c.k}]`)){const v=+b.dataset.v,on=D.v[c.k]===v;if(c.f(v)&&(on||!c.f(D.v[c.k])))b.classList.add('good');else if(on)b.classList.add('bad')}
   const h=$('rh');h.className='';if(ok==n){h.textContent='בדיוק מה שהזמינו!';hit(10*n,$('pre'))}else{h.textContent=`${ok} מתוך ${n} פרטים נכונים. הירוק הוא מה שביקשו`;miss($('pre'),'כמעט!')}
   if(!G.over)rest(ok==n?1000:3200,deal)};
@@ -512,7 +537,6 @@ function recipe(){
 const SET=[club,odd,band,air,shadows,machine,recipe];
 addEventListener('keydown',e=>{if($('menu').open||$('ask').open||e.repeat)return;if(G?.key&&e.key=='ArrowRight')G.key(true);else if(G?.key&&e.key=='ArrowLeft')G.key(false);else if(e.key=='Escape'&&cur()!='home')$('back').click()});
 
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({P}));
-if(!P.tested)stack=['home','hi'];show(false);if(hot?.ready)hot.ready(d=>{if(d?.P&&!G){P=fill(d.P);if(['home','hi'].includes(cur())){stack=P.tested?['home']:['home','hi'];show(false)}}});
+if(!P.tested)stack=['home','hi'];show(false);
 }
 </script></body></html>
