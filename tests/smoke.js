@@ -75,6 +75,12 @@ const url = "file:///" + path.resolve(process.argv[2] || path.join(__dirname, ".
   ok("'from the game to life' row shown", gtxt.includes("מהמשחק לחיים") && !gtxt.includes("לא מובטח"), gtxt.slice(0, 60));
   await p.click('#guT [data-t="0"]');
   ok("no seniors reference in 'how much and when'", !(await p.textContent("#guB")).includes("גיל הזהב"), null);
+  // Samsung Internet dark-mode drawing (?hd forces it): pupils/spots/mouth become HTML backgrounds
+  ok("normal browsers draw monsters as before (no HTML inside)", (await p.$$("svg foreignObject")).length === 0, (await p.$$("svg foreignObject")).length);
+  await p.goto(url + "?hd"); await p.waitForTimeout(300);
+  const hd = await p.evaluate(() => [...document.querySelectorAll(".tile>span>svg")].map(s => s.querySelectorAll("foreignObject").length));
+  ok("Samsung mode paints every tile monster's details as backgrounds", hd.length === 7 && hd.every(n => n >= 1), hd);
+  await p.goto(url); await p.waitForTimeout(300);
   // favicon + share tags
   const head = await p.evaluate(() => ({ icon: document.querySelector('link[rel=icon]')?.getAttribute("href"), og: document.querySelector('meta[property="og:image"]')?.content, d: document.querySelector('meta[name=description]')?.content }));
   ok("favicon, share image and description present", head.icon === "favicon.svg" && /og\.png$/.test(head.og || "") && (head.d || "").length > 40, head);

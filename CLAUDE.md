@@ -22,6 +22,7 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
 - New UI uses these tokens, never new hard-coded colors. Each game keeps its own color only as the tile stripe (`--gc`)
   and a faint tint of its game screen (`body[data-g]`).
 - Exception on purpose: the shadows game's answer cards stay light, because the shadow shapes are drawn dark.
+- Samsung Internet dark mode repaints every site and cannot be switched off by the site (it ignores color-scheme). It squeezes small drawn shapes to mid-grey, so pupils, spots and the open mouth vanished. On Samsung (flag `HD` in `mon()`, test with `?hd`) those details are painted as HTML backgrounds inside the SVG: one big `foreignObject` with radial gradients for pupils + spots, one for the mouth. Large HTML backgrounds stay dark there; small ones do not. Other browsers draw pure SVG as before. Any new monster detail that must stay visible: add it to `dots` in `mon()`. Evidence: phone screenshots of colortest pages 2-6 (2026-12-26).
 
 ## Map of the code (inside `index.html`)
 - `mon(m)` is the **only** function that draws a monster (SVG). Add looks there, never a second drawer.
