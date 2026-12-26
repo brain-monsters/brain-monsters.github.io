@@ -3,8 +3,8 @@
 <title>מפלצות בראש</title>
 <meta name="description" content="שבעה משחקונים קצרים עם מפלצות מצוירות לאימון ריכוז, זיכרון, גמישות מחשבתית והבנת הוראות. מבדק פתיחה, תוכנית אימונים אישית ומעקב התקדמות. בחינם, בלי הרשמה.">
 <meta name="theme-color" content="#ffc928">
-<!-- the game has its own colors: tell phone browsers in dark mode not to repaint it -->
-<meta name="color-scheme" content="only light">
+<!-- the game has its own colors and looks the same in dark mode: declaring "light dark" tells phone browsers (Samsung, Chrome auto-dark) the page handles dark mode itself, so they do not repaint it -->
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -18,7 +18,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--ink:#1d1238;--sun:#ffc928;--bg:#ffc928;--on:#1d1238;--ok:#0c8a4d;--red:#d4301b}
+:root{color-scheme:light dark;--ink:#1d1238;--sun:#ffc928;--bg:#ffc928;--on:#1d1238;--ok:#0c8a4d;--red:#d4301b}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:500 16px/1.4 Rubik,Heebo,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:background .25s}
 body[data-g="0"]{--bg:#3b1f8f;--on:#fff}body[data-g="1"]{--bg:#007a6b;--on:#fff}body[data-g="2"]{--bg:#cf361f;--on:#fff}body[data-g="3"]{--bg:#1169bd;--on:#fff}body[data-g="4"]{--bg:#ad2673;--on:#fff}body[data-g="5"]{--bg:#2b3a67;--on:#fff}body[data-g="6"]{--bg:#8a4300;--on:#fff}
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-
 body[data-g] .cta{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #0005}.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
 .alt{display:block;width:100%;min-height:46px;font-weight:700;font-size:17px}
 /* dark-mode phones: keep the same bright colors (some browsers only stop repainting when the page answers dark mode itself) */
-@media (prefers-color-scheme:dark){:root{color-scheme:only light;--ink:#1d1238;--sun:#ffc928}html,body{background:var(--bg);color:var(--on)}}
+@media (prefers-color-scheme:dark){:root{--ink:#1d1238;--sun:#ffc928}html,body{background:var(--bg);color:var(--on)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
