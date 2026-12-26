@@ -13,7 +13,7 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
   saved only in that browser's `localStorage` under key `mon1`. There is no backend and no shared data.
   So many players at once is a hosting question, not an app question: GitHub Pages serves the same
   static file to everyone.
-- Hosting: GitHub Pages from `main` (same method as `mailbox-quote`).
+- Hosting: GitHub Pages from `main`. Repo `brain-monsters/brain-monsters.github.io` (organization "brain-monsters", owner = the user). Live: https://brain-monsters.github.io/
 
 ## Map of the code (inside `index.html`)
 - `mon(m)` is the **only** function that draws a monster (SVG). Add looks there, never a second drawer.

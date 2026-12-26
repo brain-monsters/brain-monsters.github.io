@@ -15,7 +15,7 @@
 - [x] smoke.js 23 checks ALL PASS; phone + desktop screenshots checked
 
 ## Stage 2 - publish (DONE 2026-12-26)
-- [x] Public GitHub repo ludavedmed-code/brain-monsters + GitHub Pages from main
+- [x] Public GitHub repo brain-monsters/brain-monsters.github.io + GitHub Pages from main
 - [x] Live check: index/favicon/og identical to local (sha256, CR ignored); live browser: opening check plays, Rubik loads, no errors
 
 ## Stage 3 - game registry refactor (see plan file nifty-mapping-spark)
