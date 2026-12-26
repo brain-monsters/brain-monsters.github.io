@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>מפלצות בראש</title>
+<meta name="claude:search" content="Playable Hebrew mobile brain-training arcade with seven quick games an opening check, a personal training plan, progress tracking and help that grows when a round is hard, starring little cartoon monsters: a swipe-to-sort club door with changing rules, a spot-the-odd-one-out grid, a repeat-the-melody band a balloon juggling game, a rotated-shadow matching puzzle a mystery machine whose buttons must be figured out and a build-from-instructions recipe game. Also has a small daily diary of instructions missed. Bright flat colours, combos, hearts, stars and a monster collection. Also: focus game, memory game, Simon, attention training.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1238;--sun:#ffc928;--bg:#ffc928;--on:#1d1238;--ok:#0c8a4d;--red:#d4301b}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:500 16px/1.4 Rubik,Heebo,Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:background .25s}
+body[data-g="0"]{--bg:#3b1f8f;--on:#fff}body[data-g="1"]{--bg:#007a6b;--on:#fff}body[data-g="2"]{--bg:#cf361f;--on:#fff}body[data-g="3"]{--bg:#1169bd;--on:#fff}body[data-g="4"]{--bg:#ad2673;--on:#fff}body[data-g="5"]{--bg:#2b3a67;--on:#fff}body[data-g="6"]{--bg:#8a4300;--on:#fff}
+h1,h2,p{margin:0}h1:focus{outline:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:3px}svg{display:block}[hidden]{display:none!important}
+.cta{display:block;width:100%;min-height:60px;border-radius:20px;font-weight:900;font-size:20px;padding:8px 14px;background:var(--ink);color:#fff;box-shadow:0 6px 0 #0007}
+body[data-g] .cta{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #0005}.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
+.alt{display:block;width:100%;min-height:46px;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{height:100%;max-width:520px;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;padding:6px 10px}header h1{font-size:19px;font-weight:900;text-align:center;line-height:1.2}
+.ico{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:#0000001f}
+main{min-height:0}.s{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:8px 16px max(18px,env(safe-area-inset-bottom));overflow-y:auto}
+.foot{display:grid;gap:4px}.star{fill:#ffb700;stroke:#1d1238;stroke-width:1.6;stroke-linejoin:round}.star.off{fill:#0002;stroke:#0003}
+</style>
+<div id="app"><header>
+<button class="ico" id="back" aria-label="חזרה"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+<h1 id="ttl" tabindex="-1" style="grid-column:2">מפלצות בראש</h1>
+<button class="ico" id="burger" aria-label="תפריט" style="grid-column:3"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</header><main>
+
+<style>
+#home{grid-template-rows:auto minmax(0,1fr) auto}
+#prize{display:grid;grid-template-columns:auto 1fr 46px;gap:10px;align-items:center;width:100%;text-align:start;font-weight:700;font-size:15px}
+#prize svg{width:46px;height:50px}#prize .lock{filter:brightness(0);opacity:.55}
+.pb{height:14px;border-radius:7px;background:#1d123830;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink);border-radius:7px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,150px));gap:10px;align-content:center}
+.tile{border-radius:24px;color:#fff;padding:12px 14px;position:relative;overflow:hidden;text-align:start;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 5px 0 #0003}.tile:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+.tile:last-child,#goals .go6 button:last-child{grid-column:1/-1}.tile:last-child>span{width:26%}@media(max-height:720px){.tile{padding:8px 12px}.tile small{display:none}.tile strong{font-size:17px!important}.tile em{bottom:7px!important}}
+.tile strong{max-width:66%;font-weight:900;font-size:18px;line-height:1.05;position:relative;z-index:1}.tile small{font-size:14px;line-height:1.2;margin-top:3px;position:relative;z-index:1}
+.tile em{position:absolute;bottom:9px;inset-inline-start:12px;z-index:1;font-style:normal;font-weight:700;font-size:15px;background:#0006;border-radius:10px;padding:2px 7px;display:flex;align-items:center;gap:3px}.tile em svg{width:17px;height:17px}
+.tile>span{position:absolute;inset:auto auto -7% -3%;width:42%;height:74%}.tile>span svg{width:100%;height:100%}.tile:hover>span{animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-7px) rotate(3deg)}}
+</style>
+<section class="s" id="home">
+<button id="prize"><span id="pT"></span><div class="pb"><i id="pB"></i></div><span id="pM"></span></button>
+<div class="tiles" id="tiles"></div>
+<button class="cta" id="start"></button>
+</section>
+
+<style>
+#levels{grid-template-rows:auto minmax(0,1fr) auto}#lI{text-align:center;font-size:17px;text-wrap:balance}
+.lg{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,minmax(0,130px));gap:12px;align-content:center}
+.lv{background:#fff;color:var(--ink);border-radius:22px;display:grid;place-content:center;justify-items:center;gap:4px;box-shadow:0 5px 0 #0004}.lv b{font-size:34px;font-weight:900;line-height:1}
+.lv.next{background:var(--sun)}.lv[aria-disabled=true]{background:#ffffff24;color:#fff;box-shadow:none}
+.stars{display:flex;gap:2px}
+#endless[aria-disabled=true]{background:#ffffff24;color:#fff;box-shadow:none}
+</style>
+<section class="s" id="levels" hidden><p id="lI"></p><div class="lg" id="lg"></div><button class="cta" id="endless"></button></section>
+
+<style>
+#brief .mid,#result .mid{display:grid;align-content:center;justify-items:center;text-align:center;gap:10px}
+#bM svg{height:min(30vh,210px);width:auto}#bM{animation:hop .7s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-10px)}}
+#brief h2{font-size:32px;font-weight:900;line-height:1.05}#bT{font-size:19px;max-width:20em;text-wrap:balance}.skill{background:#0003;border-radius:12px;padding:5px 14px;font-weight:700}
+</style>
+<section class="s" id="brief" hidden><div class="mid"><div id="bM"></div><h2 id="bN"></h2><p id="bT"></p><span class="skill" id="bS"></span></div><button class="cta" id="go">יאללה</button></section>
+
+<style>
+#play{grid-template-rows:auto auto minmax(0,1fr);padding-top:2px;gap:8px}#tip{background:#0004;border-radius:12px;padding:5px 12px;font-size:15px;font-weight:700;text-align:center;line-height:1.25;text-wrap:balance}#tip:empty{padding:0}
+.hud{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+#hearts{display:flex;gap:2px}#hearts svg{width:25px;height:25px;fill:#ff5470;stroke:#fff;stroke-width:1.5}#hearts svg.off{fill:#0004;stroke:#fff8}
+.gb{grid-column:2;height:14px;border-radius:7px;background:#0004;overflow:hidden}.gb i{display:block;height:100%;background:var(--sun);border-radius:7px;transition:width .2s}
+#score{grid-column:3;font-weight:900;font-size:22px;font-variant-numeric:tabular-nums;min-width:52px;text-align:end}
+#field{position:relative;min-height:0;touch-action:none}
+#combo{position:absolute;top:8px;inset-inline-end:10px;z-index:5;background:var(--sun);color:var(--ink);font-weight:900;font-size:20px;direction:ltr;border-radius:12px;padding:1px 11px;transform:rotate(-6deg);pointer-events:none}
+#ban{position:absolute;inset:0;z-index:9;display:grid;place-items:center;border-radius:24px;background:#1d1238c4;color:#fff}#ban div{background:var(--sun);color:var(--ink);border-radius:22px;padding:18px 22px;text-align:center;margin:16px;font-size:18px;font-weight:700;text-wrap:balance;transform:rotate(-2deg);animation:pop .25s}#ban strong{display:block;font-size:28px;font-weight:900;line-height:1.1}
+@keyframes pop{from{transform:scale(.6) rotate(-2deg)}}
+.fly{position:fixed;z-index:20;font-weight:900;font-size:25px;color:#fff;pointer-events:none;text-shadow:0 2px 0 #1d1238,0 0 6px #1d1238;white-space:nowrap}.dot{position:fixed;z-index:19;width:12px;height:12px;border-radius:4px;pointer-events:none}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}}
+/* club */
+.club{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
+.sign{background:#170a42;border:4px solid #ff7ad1;border-radius:20px;text-align:center;padding:7px 12px;line-height:1.15}.sign span{font-size:15px}.sign b{display:block;font-size:24px;font-weight:900;color:#ffd84d}.sign.sw{animation:sg .5s}@keyframes sg{40%{transform:scale(1.07);background:#ff7ad1}}
+.door{position:relative;border-radius:24px;background:#24106b;overflow:hidden}.door::before{content:"";position:absolute;inset:0;background:#4a2bb0;clip-path:polygon(42% 0,58% 0,92% 100%,8% 100%)}.door::after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:28%;border-radius:50%;background:#ffe9a3}
+#guest{position:absolute;inset:6% 0 7%;z-index:2;cursor:grab;touch-action:none}#guest svg{height:100%;width:100%}#guest.in{animation:gi .2s ease-out}@keyframes gi{from{transform:translateY(40%) scale(.5)}}
+.tm{position:absolute;z-index:3;left:14px;right:14px;top:10px;height:8px;border-radius:4px;background:#0006;overflow:hidden}.tm i{display:block;height:100%;background:#ffd84d;transform-origin:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{min-height:66px;border-radius:20px;font-weight:900;font-size:20px;color:var(--ink);display:flex;gap:8px;align-items:center;justify-content:center;box-shadow:0 5px 0 #0005}.two button:active{transform:translateY(4px);box-shadow:none}
+/* odd */
+.odd{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}.odd .tm{position:static;height:12px}
+.grid{display:grid;gap:7px;align-content:center;justify-content:center}.grid button{background:#e9fff8;border-radius:16px;display:grid;place-items:center;overflow:hidden}.grid svg{width:92%;height:92%}.grid .yes{background:var(--sun);animation:pop .25s}.grid .no{background:#ffb3a6}
+/* band */
+.band{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;text-align:center}.band h2{font-size:24px;font-weight:900;min-height:34px}#bD{display:flex;justify-content:center;gap:7px;height:14px}#bD i{width:14px;height:14px;border-radius:50%;background:#0004}#bD i.on{background:var(--sun)}#bD i:nth-child(3n+4){margin-inline-start:12px}#rep{min-height:46px;border-radius:16px;background:#0003;font-weight:700}#rep:disabled{opacity:.45;cursor:default}
+.pads{display:grid;gap:10px}
+.pads button{border-radius:24px;background:#8c1f0e;display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 0 #0004}.pads button svg{width:88%;height:88%;pointer-events:none}.pads .on{background:#fff3c4}.pads .on svg{animation:sing .26s}@keyframes sing{50%{transform:translateY(-8%) scale(1.13)}}
+.pads button:last-child:nth-child(3){grid-column:1/-1}
+/* air */
+.air{height:100%;position:relative;border-radius:24px;background:linear-gradient(#7fd0ff,#d9f3ff 82%);overflow:hidden}.air::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:conic-gradient(from 149deg at 50% 0,#14213f 62deg,#0000 0) 0 0/26px 22px repeat-x}
+.air button{position:absolute;top:0;left:0;touch-action:none}.air button svg{width:100%;height:100%;pointer-events:none;overflow:visible}.air .nx::before{content:"";position:absolute;inset:38% -5px -5px;border:4px solid #1d1238;border-radius:22px;background:#ffc92899;z-index:-1}
+/* shadows */
+.shd{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.45fr);gap:10px}.shd .tm{position:static;height:12px}.shd svg{width:100%;height:100%}#who{background:#7d1650;border-radius:24px;padding:4px}
+.opt{display:grid;gap:10px}.opt button{background:#ffe3f2;border-radius:20px;padding:3px;overflow:hidden;display:grid;place-items:center}.opt .yes{background:var(--sun)}.opt .no{background:#ffab9c}.opt g{transition:transform .7s ease-in-out}
+/* recipe */
+.rec{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}.rec .cta{min-height:52px}
+.say{background:#fff;color:var(--ink);border-radius:26px;padding:18px 20px;align-self:center;font-size:21px;font-weight:700;line-height:1.4;position:relative;text-wrap:balance}.say small{display:block;font-size:15px;font-weight:500;color:#5b5078;margin-bottom:4px}.say b{color:#b42c12;font-weight:900}.say p{padding:3px 0}
+.rb{display:grid;grid-template-rows:auto minmax(60px,1fr) auto;gap:8px}.rb h2{font-size:17px;font-weight:900;text-align:center;min-height:42px;line-height:1.25;display:grid;place-items:center;border-radius:14px;padding:3px 10px}.rb h2.chg{background:var(--sun);color:var(--ink);animation:pop .25s}
+#pre{display:grid;place-items:center;min-height:0}#pre svg{height:100%;max-height:190px}
+.pr{display:grid;gap:6px}.pr>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.pr button{min-height:44px;border-radius:13px;background:#ffe9cf;color:var(--ink);font-weight:700;font-size:15px;border:3px solid transparent;line-height:1.1}.pr [aria-pressed=true]{background:var(--sun);border-color:var(--ink)}.pr .good{background:#a5ebbd;border-color:#0c8a4d}.pr .bad{background:#ffab9c;border-color:#fff}
+.rf{display:grid;grid-template-columns:auto 1fr;gap:10px}.rf .ver{border-radius:18px;background:#0004;font-weight:700;padding:0 16px}.rec button:disabled{opacity:.45;cursor:default}
+/* machine */
+.mac{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;text-align:center}.mac h2{font-size:20px;font-weight:900;min-height:28px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{border-radius:24px;background:#17213f;display:grid;grid-template-rows:auto minmax(0,1fr);padding:8px;font-weight:700}.pair div+div{background:#fff;color:var(--ink)}.pair svg{width:100%;height:100%}.pair .zap svg{animation:sing .25s}
+#prs{display:flex;justify-content:center;gap:5px;align-items:center;min-height:24px;font-weight:700}#prs i{width:13px;height:13px;border-radius:50%;background:var(--sun)}#prs i.off{background:#ffffff2e}
+.kn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.kn button{height:78px;border-radius:20px;display:grid;place-items:center;box-shadow:0 6px 0 #0006}.kn button:active{transform:translateY(5px);box-shadow:none}.kn svg{width:34px;height:34px}.kn span{font-size:14px;font-weight:900;color:#1d1238;line-height:1.05}.pads .hint{outline:4px solid var(--sun)}.grid .out{opacity:.18}.grid button:active,.opt button:active{transform:scale(.92)}.grid .nah,.opt .nah{animation:sh .25s}#ex1{position:absolute;inset-inline-start:8px;top:50%;translate:0 -50%}#ex1 svg{width:44px;height:50px}.sign{position:relative}
+</style>
+<section class="s" id="play" hidden><div class="hud"><div id="hearts" role="img"></div><div class="gb"><i id="prog"></i></div><div id="score">0</div></div>
+<div id="tip"></div>
+<div id="field"><div id="game" style="height:100%"></div><div id="combo" hidden></div><div id="ban" hidden></div></div><div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div></section>
+
+<style>
+#rM svg{height:min(19vh,170px);width:auto}#rM.win{animation:hop .4s ease-in-out infinite alternate}#rH{font-size:30px;font-weight:900;line-height:1.05}#rS svg{width:46px;height:46px}#rS svg:nth-child(2){margin-top:-8px}#rS svg:not(.off){animation:pop .35s backwards}#rP{font-size:46px;font-weight:900;line-height:1}
+#rT{background:#0003;border-radius:16px;padding:10px 16px;text-wrap:balance;line-height:1.35}#rT:empty{display:none}#rU{background:#fff;color:var(--ink);border-radius:18px;padding:6px 16px;display:flex;align-items:center;gap:12px;font-weight:700;text-align:start}#rU svg{width:50px;height:54px}
+</style>
+<section class="s" id="result" hidden><div class="mid"><div id="rM"></div><h2 id="rH"></h2><div class="stars" id="rS"></div><div id="rP"></div><p id="rD"></p><div id="rU" hidden></div><span class="skill" id="rK"></span><p id="rT"></p></div><div class="foot"><button class="cta" id="next"></button><button class="alt" id="alt"></button></div></section>
+
+<style>
+.al{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,minmax(0,150px));gap:8px;align-content:center}.al div{background:#fff8;border-radius:18px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:5px;font-weight:700;font-size:15px}.al svg{height:100%;width:100%}.al .no svg{filter:brightness(0);opacity:.22}
+.card{background:#fff;border-radius:24px;padding:10px 18px;align-self:center;color:var(--ink)}
+.hw{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;padding:5px 0;line-height:1.25;font-size:15px}.hw svg{width:46px;height:50px}.hw b{display:block;font-weight:900;font-size:18px}
+.set{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-height:62px;cursor:pointer;font-weight:700}.set span span{display:block;font-weight:500;font-size:14px;color:#5b5078}
+.set input{appearance:none;width:58px;height:34px;border-radius:17px;background:#a79fc0;margin:0;position:relative;cursor:pointer}.set input::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.15s}.set input:checked{background:var(--ok)}.set input:checked::after{inset-inline-start:28px}
+</style>
+<style>
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:6px 14px;line-height:1.25}.row>svg:first-child{width:44px;height:50px}.row b{display:block;font-weight:900;font-size:17px}.row small{font-size:14px;color:#5b5078}.row em{font-style:normal;font-weight:700}
+#plan .mid,#prog2 .mid{display:grid;align-content:center;gap:9px}#plan h2{font-size:20px;font-weight:900}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:4px}.seg i{height:10px;border-radius:4px;background:#e4dff0}.seg i.on{background:var(--ok)}.seg i.b{box-shadow:0 0 0 2px var(--ink)}
+#prog2 .row{padding:4px 12px}#prog2 .row>svg:first-child{height:42px}#prog2 .row span>b,#prog2 .row span>small{display:inline}#prog2 .row small{margin-inline-start:7px;white-space:nowrap}#prog2 .row span{white-space:nowrap}#prog2 .row{gap:9px}@media(max-height:640px){#prog2 .mid{gap:6px}#prog2 .row{padding:1px 12px}#prog2 .note{display:none}.hw{padding:2px 0!important}.card{padding:6px 16px}}.sp{width:52px;height:30px}.note{font-size:14px;text-align:center;text-wrap:balance}
+#goals .go6{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:center;grid-auto-rows:minmax(0,120px)}#goals .go6 button{background:#fff;border-radius:20px;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:6px;font-weight:700;border:4px solid transparent}#goals .go6 svg{height:100%}#goals .go6 [aria-pressed=true]{border-color:var(--ink);background:#d9f7e2}
+#hi .mid{display:grid;align-content:center;justify-items:center;text-align:center;gap:12px}#hi .trio{display:flex;justify-content:center}#hi .trio svg{height:min(22vh,150px);width:auto;margin:0 -6px}#hi h2{font-size:32px;font-weight:900;line-height:1.05}#hi p{font-size:18px;max-width:20em;text-wrap:balance}
+</style>
+<section class="s" id="hi" hidden><div class="mid"><div class="trio" id="trio"></div><h2>נעים להכיר!</h2><p>שבעה משחקונים קצרים יראו לנו מאיפה להתחיל, ולפיהם נבנה תוכנית אימונים. זה לא מבחן, ואין פסילות.</p><span class="skill">בערך 7 דקות</span></div><div class="foot"><button class="cta" id="hiGo">מתחילים</button><button class="alt" id="hiNo">לדלג בינתיים</button></div></section>
+<section class="s" id="goals" hidden style="grid-template-rows:auto minmax(0,1fr) auto"><div style="text-align:center"><p style="font-size:18px;font-weight:700">מה הכי חשוב לכם לשפר?</p><p id="gN" aria-live="polite" style="font-size:15px"></p></div><div class="go6" id="go6"></div><button class="cta" id="gGo"></button></section>
+<section class="s" id="plan" hidden><div class="mid" id="plB"></div><div class="foot"><button class="cta" id="plGo"></button><div class="duo"><button class="alt" id="plAlt"></button><button class="alt" id="plG">איך להתאמן</button><button class="alt" id="plD">היומן שלי</button></div></div></section>
+<style>
+#diary{grid-template-rows:auto minmax(0,1fr) auto}#diary .tabs{grid-template-columns:1fr 1fr}#diary .mid{display:grid;align-content:center;gap:12px}
+.stp{display:grid;grid-template-columns:1fr 48px 44px 48px;gap:6px;align-items:center;padding:8px 0;font-weight:700;line-height:1.25}.stp button{height:48px;border-radius:15px;background:var(--sun);font-size:26px;font-weight:900;line-height:1}.stp button:disabled{opacity:.35}.stp output{text-align:center;font-size:25px;font-weight:900}
+.dbar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:14px;font-weight:700}.dbar div{height:64px;background:#f1ecfa;border-radius:8px;display:flex;align-items:end;overflow:hidden}.dbar i{display:block;width:100%;background:#d4301b}.dbar span{display:block}
+</style>
+<section class="s" id="diary" hidden><div class="tabs" id="dT"><button data-t="0">היום</button><button data-t="1">אתמול</button></div><div class="mid"><div class="card" style="align-self:auto"><div class="stp"><span id="dl0">הנחיות שקיבלתי</span><button data-d="0,1" aria-label="עוד הנחיה">+</button><output id="d0"></output><button data-d="0,-1" aria-label="פחות הנחיה">−</button></div><div class="stp"><span>מהן פספסתי פרט</span><button data-d="1,1" aria-label="עוד פספוס">+</button><output id="d1"></output><button data-d="1,-1" aria-label="פחות פספוס">−</button></div></div><div class="card" style="align-self:auto"><p style="font-weight:700;margin-bottom:6px">אחוז הפספוסים, 7 ימים</p><div class="dbar" id="dB"></div></div><p class="note" id="dN" style="font-size:16px;font-weight:700"></p></div><button class="cta" id="dGo">סיימתי</button></section>
+<style>
+.duo{display:grid;grid-template-columns:repeat(3,1fr)}.duo .alt{font-size:15px}#plan .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#plan .hd span{font-size:14px;font-weight:700}
+#guide{grid-template-rows:auto minmax(0,1fr) auto}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tabs button{min-height:46px;border-radius:14px;background:#1d12381a;font-weight:700;font-size:15px}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+#guB{display:grid;align-content:center;gap:8px}#guB .row{line-height:1.3}#guB .row span{font-size:15px}#guB .big{min-width:44px;text-align:center;font-size:25px;font-weight:900}@media(max-height:640px){#guB{gap:5px}#guB .row{padding:3px 12px}#guB .row span{font-size:14px;line-height:1.22}#guB .row>svg{height:40px}}
+</style>
+<section class="s" id="guide" hidden><div class="tabs" id="guT"><button data-t="0">כמה ומתי</button><button data-t="1">למה לצפות</button><button data-t="2">טיפים ליום</button></div><div id="guB"></div><button class="cta" id="guGo"></button></section>
+<section class="s" id="prog2" hidden><div class="mid" id="pgB"></div><button class="cta" id="pgGo"></button></section>
+<section class="s" id="album" hidden><div class="al" id="al"></div><button class="cta" data-n>לאסוף עוד כוכבים</button></section>
+<section class="s" id="how" hidden><div class="card" id="hw"></div><button class="cta" data-n>לשחק</button></section>
+<section class="s" id="settings" hidden><div class="card"><label class="set"><span>צלילים</span><input type="checkbox" id="snd"></label><label class="set"><span>קצב רגוע<span>יותר זמן בכל המשחקים</span></span><input type="checkbox" id="calm"></label><label class="set"><span>כל הרמות פתוחות<span>לבדיקת האב־טיפוס</span></span><input type="checkbox" id="open"></label></div><div class="foot"><button class="cta" id="done">סיום</button><button class="alt" id="reset">איפוס ההתקדמות</button></div></section>
+</main></div>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff}dialog::backdrop{background:#1d1238cc}
+#menu{margin:0 auto 0 0;inset:0 auto 0 0;height:100%;max-height:none;width:min(290px,82vw);padding:10px}#menu[open]{animation:dr .2s ease-out}@keyframes dr{from{transform:translateX(-100%)}}
+#menu nav button{display:block;width:100%;min-height:46px;text-align:start;font-size:18px;font-weight:700;padding:0 14px;border-radius:14px}#menu nav button:hover,#menu nav [aria-current]{background:#ffe9a3}
+#ask{border-radius:26px;padding:24px 20px 14px;width:min(350px,88vw);text-align:center}#ask h2{font-size:24px;font-weight:900;margin-bottom:6px}#ask p{margin-bottom:16px}#ask .cta{background:var(--sun);color:var(--ink)}
+</style>
+<dialog id="menu" aria-label="תפריט"><button class="ico" id="mx" aria-label="סגירת התפריט" style="margin-inline-start:auto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><nav id="nav"></nav></dialog>
+<dialog id="ask" aria-labelledby="aH"><h2 id="aH"></h2><p id="aP"></p><button class="cta" id="aNo"></button><button class="alt" id="aYes"></button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* one drawing function makes every monster */
+const COL=[['#ff5a4a','#c9301f'],['#3d9bff','#1b67c4'],['#ffcb2e','#d99a00'],['#58cf66','#2a9440'],['#ff8ad0','#cf4f9c'],['#ff9a3d','#cf6a12'],['#d9d2e6','#aaa0c2']];
+const BODY=['M50 22C78 22 86 44 84 66C83 84 74 90 50 90S17 84 16 66C14 44 22 22 50 22Z','M50 14C71 14 76 34 76 56V78C76 88 66 90 50 90S24 88 24 78V56C24 34 29 14 50 14Z','M32 24H68Q84 24 84 40V76Q84 90 70 90H30Q16 90 16 76V40Q16 24 32 24Z','M50 20C74 20 82 40 82 60V91L71 83 61 91 50 83 39 91 29 83 18 91V60C18 40 26 20 50 20Z'];
+function mon(m,inner){
+ const [c,d]=COL[m.c],s=m.s||0,t=[22,14,24,20][s],w=[20,13,22,18][s],K='#1d1238',e=m.e||2,dx=(m.l||0)*4;
+ const horn=`<path d="M${42-w} ${t+16}Q${38-w} ${t-10} ${47-w} ${t-15}Q${48-w} ${t-3} ${61-w} ${t+4}Z" fill="#fff1cf" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+ const ey=e==1?[[50,46,14]]:e==2?[[37,47,10],[63,47,10]]:[[31,49,8],[50,43,9],[69,49,8]];
+ const mo=[`<path d="M38 66Q50 78 62 66" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+  `<path d="M34 64H66Q64 82 50 82T34 64Z" fill="${K}"/><path d="M40 64h7v6h-7z${m.o?'M53 64h7v6h-7z':''}" fill="#fff"/>`,
+  `<ellipse cx="50" cy="71" rx="6" ry="7" fill="${K}"/>`,`<path d="M39 73Q50 64 61 73" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`][m.m||0];
+ const g=`<ellipse cx="35" cy="91" rx="10" ry="5" fill="${d}"/><ellipse cx="65" cy="91" rx="10" ry="5" fill="${d}"/>${m.h?horn+`<g transform="matrix(-1 0 0 1 100 0)">${horn}</g>`:''}<path d="${BODY[s]}" fill="${d}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="${BODY[s]}" transform="translate(1.5 2.5) scale(.93)" fill="${c}"/>${m.p?`<g fill="${d}"><circle cx="28" cy="70" r="5"/><circle cx="73" cy="64" r="4"/><circle cx="70" cy="76" r="5"/></g>`:''}${ey.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${x+dx*r/10}" cy="${y+1}" r="${r*.48}" fill="${K}"/>`).join('')}${mo}${m.t?`<path d="M36 ${t+5}L51 ${t-22} 64 ${t+5}Q50 ${t+11} 36 ${t+5}Z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M42 ${t-5}l16-2M39 ${t+1}l23-1" stroke="#ff4fa8" stroke-width="4"/><circle cx="51" cy="${t-21}" r="4.5" fill="#ff4fa8" stroke="${K}" stroke-width="2.5"/>`:''}`;
+ return inner?g:`<svg viewBox="4 -14 92 112" aria-hidden="true">${g}</svg>`}
+const some=()=>({c:rnd(6),s:rnd(4),e:1+rnd(3),m:rnd(4),h:rnd(2),p:rnd(2),l:rnd(3)-1,t:0,o:rnd(2)});
+const STAR=(on,d=0)=>`<svg width="22" height="22" viewBox="0 0 24 24" class="star ${on?'':'off'}" style="animation-delay:${d}ms"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>`;
+const ALB=[['פלופ',{c:3,s:0,e:1,m:0}],['זוזו',{c:4,s:1,e:2,m:1,h:1}],['גרגר',{c:1,s:2,e:3,m:1,o:1}],['בלופי',{c:2,s:3,e:2,m:2,t:1}],['קוצי',{c:0,s:0,e:2,m:3,h:1,p:1}],['ציפצי',{c:5,s:1,e:1,m:1,t:1}],['מוקי',{c:1,s:3,e:1,m:2,h:1}],['טוטי',{c:4,s:2,e:3,m:0,p:1}],['שנצי',{c:3,s:1,e:3,m:1,h:1,o:1}],['דובלה',{c:2,s:0,e:3,m:0,h:1,p:1}],['פיצי',{c:0,s:3,e:1,m:1,t:1,p:1}],['המלך בומבה',{c:5,s:2,e:3,m:1,h:1,t:1,o:1}]];
+
+const GM=[
+ {n:'מועדון המפלצות',sh:'מכניסים רק את מי שמתאים לשלט.',k:'גמישות',how:'מחליקים ימינה מי שמתאים לשלט, ושמאלה מי שלא. שימו לב: השלט מתחלף.',m:{c:4,s:0,e:2,m:1,h:1,t:1,o:1},
+  tw:['נכנסים רק מי שמתאים לשלט','השלט מתחלף מהר יותר','זהירות, יש שלטים עם ״בלי״ ו״לא״','יותר מהר, יותר החלפות','שני תנאים בשלט אחד','הכול ביחד, במלוא המהירות']},
+ {n:'המתחזה',sh:'מוצאים את המפלצת השונה.',k:'דיוק',how:'כולם נראים אותו דבר, חוץ מאחד. מצאו אותו לפני שנגמר הזמן.',m:{c:3,s:2,e:3,m:1},
+  tw:['אחד מהם לא כמו כולם','יותר מפלצות, אותו מתחזה','בודקים קרניים ופה','גם כתמים ועיניים שמביטות הצידה','ההבדלים קטנים מאוד','25 מפלצות. עיני נץ בלבד']},
+ {n:'להקת המפלצות',sh:'חוזרים על המנגינה.',k:'זיכרון',how:'המפלצות שרות לפי הסדר. חזרו אחריהן, והמנגינה מתארכת בכל פעם.',m:{c:2,s:3,e:2,m:2,h:1},
+  tw:['שלוש זמרות, מנגינה קצרה','המנגינה מתארכת','נוספה זמרת רביעית','אותן זמרות, קצב מהיר יותר','חמש זמרות','לפעמים חוזרים מהסוף. נגיד מראש']},
+ {n:'אף אחד לא נופל',sh:'מקפיצים לפני שהן נופלות.',k:'ריבוי משימות',how:'לוחצים על מפלצת כדי להקפיץ אותה. ככל שמצילים נמוך יותר, מרוויחים יותר.',m:{c:0,s:0,e:1,m:2,h:1},
+  tw:['שלוש מפלצות באוויר','מהר יותר, ולא לגעת בכדור הקוצני','ארבע באוויר, והקוצני חוזר','ארבע, קצת מהר יותר','חמש. לנשום עמוק','שש מפלצות']},
+ {n:'צללים',sh:'מוצאים את הצל שמתאים, גם כשהוא מסובב.',k:'ראייה מרחבית',how:'איזה צל שייך למפלצת? הצל הנכון זהה בצורה, אבל מסובב. זהירות מצללים הפוכים כמו במראה.',m:{c:1,s:3,e:2,m:0},
+  tw:['שני צללים, צורות פשוטות','שלושה צללים מסובבים','מפלצות ארוכות יותר','זהירות: אחד מהם הפוך כמו במראה','עכשיו גם סיבובים באלכסון','צורות גדולות והבדלים קטנים']},
+ {n:'המכונה המסתורית',sh:'מגלים לבד מה כל כפתור עושה.',k:'למידה מהירה',how:'אף אחד לא יודע מה הכפתורים עושים. לוחצים, מגלים, והופכים את המפלצת למה שהזמינו.',m:{c:5,s:2,e:1,m:1,h:1},
+  tw:['שני כפתורים. מה הם עושים?','שלושה כפתורים','המכונה מתבלבלת ומחליפה תפקידים','ארבעה כפתורים','יש כפתור שעושה שני דברים','חמישה כפתורים ושני כפולים']},
+ {n:'המתכון של המפלצת',sh:'זוכרים הוראה ובונים לפיה.',k:'הבנת הוראות',how:'קוראים את ההזמנה, היא נעלמת, ואז בונים את המפלצת. לא בטוחים? אפשר לוודא שוב.',m:{c:2,s:2,e:2,m:1,t:1},
+  tw:['הזמנה עם שני פרטים','שלושה פרטים','שימו לב למילה ״לא״','ארבעה פרטים במשפט אחד','ההזמנה משתנה באמצע','חמישה פרטים, וגם שינוי']}];
+const TIPS=[['אמרו את השלט בלב לפני כל מפלצת','כשהשלט מתחלף, עצרו לרגע','חפשו רק את הפרט שבשלט'],['סרקו שורה אחרי שורה, בלי לקפוץ','בחרו פרט אחד ובדקו אותו אצל כולן','קודם עיניים, אחר כך פה'],['חלקו את המנגינה לשלישיות','תנו לכל זמרת שם קצר','לוו כל צליל עם האצבע'],['חפשו תמיד מי הכי נמוכה','הקפצה אחת מספיקה, ועוברים לבאה','המבט במרכז, לא על מפלצת אחת'],['בחרו בליטה אחת ועקבו רק אחריה','ספרו מהעיניים עד הפנייה','בדקו לאיזה צד פונים, ימינה או שמאלה'],['לחצו על כל כפתור פעם אחת','אמרו בקול מה השתנה','מצאו קודם מה שונה בין שתי המפלצות'],['חזרו על ההזמנה במילים שלכם','ספרו כמה פרטים יש לפני שממשיכים','דמיינו את המפלצת כשהיא מוכנה']];
+const LIFE=[
+ ['ביום אחד בשבוע, עשו דבר מוכר בדרך חדשה','לפני שמתווכחים, נסחו את הצד השני במשפט','כשתוכנית משתבשת, רשמו שלוש חלופות'],
+ ['בדקו דבר חשוב אחרי הפסקה, לא מיד','הקריאו בקול לפני ששולחים','רשמו לעצמכם שלוש טעויות שחוזרות אצלכם'],
+ ['אחרי שיחה, שלפו ממנה שלוש נקודות בלי להציץ','חזרו על שם חדש פעמיים בתוך השיחה','חזרו על דבר חשוב גם למחרת ואחרי שבוע'],
+ ['לפני מעבר משימה, רשמו מה הצעד הבא','קבצו משימות דומות לזמן אחד','25 דקות על דבר אחד, הטלפון בחדר אחר'],
+ ['ציירו מהזיכרון מפה של דרך מוכרת','הרכיבו רהיט או דגם לפי תרשים','נווטו למקום מוכר בלי אפליקציה'],
+ ['הסבירו במילים פשוטות מה שלמדתם','נסו לבד לפני שמציצים בפתרון','אחרי ניסיון, שאלו: מה גיליתי עכשיו?'],
+ ['חזרו על ההנחיה: אז אני עושה כך, עד אז. נכון?','רשמו פעולה אחת בכל שורה','לפני הגשה, סמנו כל דרישה מול ההוראה המקורית']];
+const GD=[[['3','<b>ימים בשבוע, לא רצופים</b>במחקרים על בני גיל הזהב, יותר מזה לא עזר'],['15','<b>דקות בכל פעם</b>שניים עד ארבעה אימונים ברצף, כל עוד מרוכזים'],['4','<b>שבועות, ואז מבדק חוזר</b>בערך באותה שעה, כשאתם ערניים'],['1','<b>הרגל אחד מהחיים בכל שבוע</b>כאן נמצא רוב הסיכוי לשינוי ביומיום']],
+ [['1','<b>שבוע ראשון: קפיצה מהירה</b>בעיקר כי מכירים את המשחק'],['<bdi dir="ltr">2–4</bdi>','<b>שבועות: שיפור איטי ויציב</b>פחות טעויות ופחות צורך בעזרה'],['?','<b>בחיים עצמם: לא מובטח</b>ההשפעה מחוץ למשחקים קטנה, אם בכלל'],['✓','<b>איך תדעו שזה עוזר?</b>בחרו דבר אחד למדוד, כמו כמה פעמים ביום איבדתם ריכוז']]];
+let gt=0,gl=0;
+const AID=['קצב רגוע יותר, ודוגמה ליד השלט','יותר זמן, וחלק מהמפלצות ייעלמו','קצב איטי יותר, והאזנה חוזרת בלי הגבלה','מפלצת אחת פחות, וסימון למי שהכי נמוכה','יותר זמן, וקצוות צבועים שמראים את הכיוון','יותר לחיצות, והכפתורים יזכרו מה הם עושים','ההזמנה מחולקת לשורות, ואפשר לוודא שוב בלי הגבלה'];
+const CHEER=['אתם בדרך הנכונה','יופי של ניסיון','כל סיבוב מלמד משהו','ממשיכים, צעד אחר צעד'];
+const BG=['#3b1f8f','#007a6b','#cf361f','#1169bd','#ad2673','#2b3a67','#8a4300'];let PL=-1,TS=null;const TO=[0,1,3,4,2,5,6];
+const zero=()=>GM.map(()=>[0,0,0,0,0,0,0]);
+const P0=()=>({st:zero(),hi:zero(),seen:GM.map(()=>0),lvl:GM.map(()=>0),help:GM.map(()=>0),fail:GM.map(()=>0),base:null,days:[],di:{},goals:[],order:[3,4,5,1,0,2,6],ses:0,log:[],tested:0,n:0,snd:true,calm:false,open:false});
+/* progress saved when there were fewer games still loads */
+const fill=p=>{const z={...P0(),...p};for(const k of['st','hi'])z[k]=zero().map((a,i)=>z[k][i]||a);z.seen=GM.map((_,i)=>z.seen[i]||0);if(!p.lvl)z.lvl=z.st.map(a=>{let i=5;while(i>=0&&!a[i])i--;return Math.min(5,i+1)});for(const k of['lvl','help','fail'])z[k]=GM.map((_,i)=>z[k][i]||0);z.order=[...z.order,...GM.map((_,i)=>i).filter(i=>!z.order.includes(i))];return z};
+let P=P0(),stack=['home'],gm=0,lv=0,G=null;
+try{P=fill(JSON.parse(localStorage.getItem('mon1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('mon1',JSON.stringify(P))}catch(e){}};
+const total=()=>P.st.flat().reduce((a,b)=>a+b,0),got=()=>Math.min(12,Math.floor(total()/5));
+const free=i=>P.open||i<=Math.max(2,P.lvl[gm])||P.st[gm][i-1]>0||P.st[gm][i-2]==3||(i==6&&P.st[gm][2]>0);
+const nextLv=g=>P.lvl[g];
+/* up to two goals: both every session plus two that rotate. three or four goals: three of them in turn plus one other */
+const plan=()=>{const o=[...P.order].sort((a,b)=>P.goals.includes(b)-P.goals.includes(a)),i=P.ses*2,n=P.goals.length;if(n>2){const g=o.slice(0,n),x=o.slice(n);if(n>3)g.splice(3-P.ses%4,1);return[...g,x[P.ses%x.length]]}const x=o.slice(2);return[o[0],x[i%x.length],o[1],x[(i+1)%x.length]]};
+const order=()=>{P.order=GM.map((_,i)=>i).sort((a,b)=>P.lvl[a]-P.lvl[b]-(P.goals.includes(a)?10:0)+(P.goals.includes(b)?10:0))};
+const today=(b=0)=>{const d=new Date;d.setDate(d.getDate()-b);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const week=()=>{const from=new Date;from.setHours(0,0,0,0);from.setDate(from.getDate()-6);return P.days.filter(x=>{const [y,m,d]=x.split('-');return new Date(y,m-1,d)>=from}).length};
+const note=()=>{P.log.push([...P.lvl]);if(P.log.length>60)P.log.splice(1,1)};
+const lname=i=>i==6?'ללא סוף':'רמה '+(i+1);
+
+/* sound */
+let AC=null;
+addEventListener('pointerdown',()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()?.catch?.(()=>{})}catch(e){}},true);
+function tone(f,d=.14,type='triangle',v=.16,at=0){if(!P.snd||!AC)return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const SC=[523,587,659,784,880,1047,1175,1319,1568,1760],buzz=n=>{try{navigator.vibrate?.(n)}catch(e){}};
+
+/* screens */
+const cur=()=>stack[stack.length-1],TT={home:'מפלצות בראש',album:'האוסף שלי',how:'איך משחקים',settings:'הגדרות',plan:'התוכנית שלי',guide:'איך להתאמן',diary:'היומן שלי',prog2:'ההתקדמות שלי',hi:'מפלצות בראש',goals:'המטרות שלי'};
+function show(focus=true){
+ const s=cur(),g=GM[gm];
+ for(const e of document.querySelectorAll('main>section'))e.hidden=e.id!=s;
+ if(!['brief','play','result'].includes(s)){PL=-1;TS=null}
+ if(['levels','brief','play','result'].includes(s))document.body.dataset.g=gm;else delete document.body.dataset.g;
+ $('back').hidden=s=='home';$('ttl').textContent=TT[s]||(s=='levels'||s=='brief'?g.n:g.n+', '+lname(lv));
+ if(s=='home'){
+  const n=got(),t=total();
+  $('pT').textContent=n<12?`עוד ${(n+1)*5-t} כוכבים למפלצת חדשה`:'כל המפלצות נאספו';$('pB').style.width=(n<12?(t%5)*20:100)+'%';$('pM').innerHTML=mon(ALB[Math.min(n,11)][1]);$('pM').className=n<12?'lock':'';
+  $('tiles').innerHTML=GM.map((g,i)=>`<button class="tile" data-g="${i}" style="background:${BG[i]}"><strong>${g.n}</strong><small>${g.k}</small><em>${P.st[i].reduce((a,b)=>a+b,0)}/18 ${STAR(1)}</em><span>${mon(g.m)}</span></button>`).join('');
+  $('start').textContent=P.tested==1?'לאימון של היום':'למבדק הפתיחה'}
+ if(s=='levels'){$('lI').textContent=g.how;const nx=nextLv(gm);
+  $('lg').innerHTML=[0,1,2,3,4,5].map(i=>{const f=free(i);return `<button class="lv ${f&&i==nx?'next':''}" data-l="${i}" aria-disabled="${!f}" aria-label="רמה ${i+1}, ${f?P.st[gm][i]+' מתוך 3 כוכבים':'נעולה'}"><b>${i+1}</b>${f?`<span class="stars">${[0,1,2].map(k=>STAR(k<P.st[gm][i])).join('')}</span>`:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>`}).join('');
+  $('endless').setAttribute('aria-disabled',!free(6));$('endless').textContent=free(6)?'ללא סוף'+(P.hi[gm][6]?`, שיא ${P.hi[gm][6]}`:''):'ללא סוף, נפתח אחרי רמה 3'}
+ if(s=='brief'){$('bM').innerHTML=mon(g.m);$('bN').textContent=g.n;$('bT').textContent=g.how;$('bS').textContent=TS?`מבדק, משחקון ${TS.i+1} מתוך 7`:'מאמן: '+g.k}
+ if(s=='hi')$('trio').innerHTML=[GM[1],GM[0],GM[5]].map(g=>mon(g.m)).join('');
+ if(s=='goals'){gNote();$('go6').innerHTML=GM.map((g,i)=>`<button data-i="${i}" aria-pressed="${P.goals.includes(i)}">${mon(g.m)}<span>${g.k}</span></button>`).join('');$('gGo').textContent=G0?'לשמור':'למבדק'}
+ if(s=='plan'){const n=P.ses%10,due=P.ses>0&&n==0;
+  $('plB').innerHTML=`<div class="hd"><h2>${due?'השלמתם 10 אימונים!':'אימון '+(n+1)+' מתוך 10'}</h2><span>${week()<3?`השבוע: ${week()} מתוך 3 ימים`:'השלמתם את השבוע'}</span></div><div class="pb"><i style="width:${due?100:n*10}%"></i></div>`+plan().map((g,i)=>`<div class="row">${mon(GM[g].m)}<span><b>${GM[g].n}</b><small>${GM[g].k}, ${P.goals.includes(g)?'מטרה שלכם':i%2?'לאיזון':'לחיזוק'}</small></span><em>רמה ${P.lvl[g]+1}</em></div>`).join('');
+  $('plGo').textContent=due?'למבדק חוזר':'להתחיל, בערך 5 דקות';$('plGo').onclick=due?startTest:auto;$('plAlt').textContent=due?'להמשיך באימונים':'לשנות מטרות';$('plAlt').onclick=due?auto:()=>{G0=1;go('goals')};$('plG').onclick=()=>go('guide');$('plD').onclick=()=>go('diary')}
+ if(s=='diary')diary();
+ if(s=='guide'){for(const b of $('guT').children)b.setAttribute('aria-pressed',+b.dataset.t==gt);
+  $('guB').innerHTML=gt<2?GD[gt].map(([n,t])=>`<div class="row" style="grid-template-columns:52px 1fr"><div class="big">${n}</div><span>${t}</span></div>`).join(''):[0,1,2,3,4].map(j=>{const x=(gl*5+j)%(GM.length*3),i=[6,...P.order.filter(o=>o!=6)][x%GM.length],g=GM[i];return `<div class="row" style="grid-template-columns:44px 1fr">${mon(g.m)}<span><b>${g.k}</b>${LIFE[i][x/GM.length|0]}</span></div>`}).join('');
+  $('guGo').textContent=gt<2?'הבנתי, לתוכנית שלי':'עוד טיפים';$('guGo').onclick=()=>{if(gt<2)return go(P.tested==1?'plan':'hi');gl=(gl+1)%5;show(false)}}
+ if(s=='prog2'){const b=P.base;$('pgB').innerHTML=GM.map((g,i)=>{const v=P.lvl[i],l=P.log.map(x=>x[i]).filter(x=>x!=null),d=b&&b[i]!=null?v-b[i]:0;
+   return `<div class="row">${mon(g.m)}<span><b>${g.k}</b><small>רמה ${v+1}${d>0?` <bdi dir="ltr" style="color:var(--ok);font-weight:900">+${d}</bdi>`:''}</small><div class="seg">${[0,1,2,3,4,5].map(k=>`<i class="${k<=v?'on':''} ${b&&b[i]==k?'b':''}"></i>`).join('')}</div></span>${l.length>1?`<svg class="sp" viewBox="-3 -3 58 34" aria-hidden="true"><polyline points="${l.map((y,x)=>(x/(l.length-1)*52).toFixed(1)+','+(28-y/5*28).toFixed(1)).join(' ')}" fill="none" stroke="#0c8a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`:'<span></span>'}</div>`}).join('')+`<p class="note">${b?'המסגרת מסמנת את תוצאת המבדק. ':''}אימונים שהושלמו: ${P.ses}</p>`;$('pgGo').textContent=P.tested==1?'לתוכנית שלי':'למבדק הפתיחה';$('pgGo').onclick=()=>P.tested==1?go('plan'):go('hi')}
+ if(s=='album')$('al').innerHTML=ALB.map(([n,m],i)=>`<div class="${i<got()?'':'no'}">${mon(m)}<span>${i<got()?n:(i+1)*5+' כוכבים'}</span></div>`).join('');
+ if(s=='how')$('hw').innerHTML=GM.map(g=>`<div class="hw">${mon(g.m)}<p><b>${g.n}</b>${g.sh}</p></div>`).join('');
+ if(s=='settings'){$('snd').checked=P.snd;$('calm').checked=P.calm;$('open').checked=P.open}
+ if(focus)$('ttl').focus({preventScroll:true})}
+const go=s=>{stack=s=='home'?['home']:['home',s];show()};
+const launch=(g,i)=>{gm=g;lv=i;if(P.seen[g])return begin();stack=['home','levels','brief'];show()};
+let onYes=null;const paused=()=>$('menu').open||$('ask').open||document.hidden;
+function ask(h,p,no,yes,f){$('aH').textContent=h;$('aP').textContent=p;$('aNo').textContent=no;$('aYes').textContent=yes;onYes=f;$('ask').showModal()}
+$('aNo').onclick=()=>$('ask').close();$('aYes').onclick=()=>{$('ask').close();onYes&&onYes()};
+const leave=f=>G?ask('לעצור באמצע?','הניקוד בסיבוב הזה לא יישמר.','להמשיך לשחק','לצאת',()=>{G=null;f()}):f();
+$('back').onclick=()=>leave(()=>{stack.pop();show()});
+$('burger').onclick=()=>{$('nav').innerHTML=[['home','בית'],['plan',TT.plan],['prog2',TT.prog2],['guide',TT.guide],['diary',TT.diary],['album',TT.album],['how',TT.how],['settings',TT.settings]].map(([k,t])=>`<button data-m="${k}" ${cur()==k||cur()=='levels'&&k=='g'+gm?'aria-current="page"':''}>${t}</button>`).join('');$('menu').showModal()};
+$('mx').onclick=()=>$('menu').close();
+$('menu').onclick=e=>{if(e.target==$('menu')){if(e.clientX>$('menu').getBoundingClientRect().right)$('menu').close();return}const b=e.target.closest('[data-m]');if(b){$('menu').close();const k=b.dataset.m;leave(()=>{if(/^g\d/.test(k)){gm=+k[1];go('levels')}else go(k)})}};
+$('prize').onclick=()=>go('album');$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(b){gm=+b.dataset.g;go('levels')}};
+let G0=0;const auto=()=>{PL=0;const g=plan()[0];launch(g,nextLv(g))};
+const gNote=()=>{$('gN').textContent=P.goals.length?`נבחרו ${P.goals.length} מתוך 4. פחות מטרות = יותר תרגול לכל אחת`:'עד 4 מטרות. פחות מטרות = יותר תרגול לכל אחת'};
+$('guT').onclick=e=>{const b=e.target.closest('button');if(b){gt=+b.dataset.t;show(false)}};
+let dt=0;
+function diary(){for(const b of $('dT').children)b.setAttribute('aria-pressed',+b.dataset.t==dt);const e=P.di[today(dt)]||[0,0];$('d0').textContent=e[0];$('d1').textContent=e[1];
+ for(const b of document.querySelectorAll('.stp button')){const [i,v]=b.dataset.d.split(',').map(Number);b.disabled=v<0?e[i]<=(i?0:e[1]):i&&e[1]>=e[0]}
+ $('dB').innerHTML=[6,5,4,3,2,1,0].map(b=>{const x=P.di[today(b)],q=x&&x[0]?Math.round(x[1]/x[0]*100):null,d=new Date;d.setDate(d.getDate()-b);return `<span><div><i style="height:${q||0}%"></i></div>${q==null?'–':q+'%'}<br>${'אבגדהוש'[d.getDay()]}׳</span>`}).join('');
+ const ks=Object.keys(P.di).filter(k=>P.di[k][0]).map(k=>{const [y,m,d]=k.split('-');return[+new Date(y,m-1,d),P.di[k]]}).sort((a,b)=>a[0]-b[0]),t0=ks.length?ks[0][0]:Date.now(),wk=Math.floor((Date.now()-t0)/6048e5),pc=a=>{const n=a.reduce((x,y)=>x+y[1][0],0);return n?Math.round(a.reduce((x,y)=>x+y[1][1],0)/n*100):null};
+ const a=pc(ks.filter(k=>k[0]<t0+6.9*864e5)),c=pc(ks.filter(k=>k[0]>Date.now()-7*864e5));
+ $('dN').textContent=wk<1?'שבוע ראשון: רק סופרים, בלי לשנות כלום':'ההרגל: לכתוב, לחזור במילים שלי, לאשר.'+(a!=null&&c!=null?` שבוע ראשון ${a}%, עכשיו ${c}%`:'')}
+$('dT').onclick=e=>{const b=e.target.closest('button');if(b){dt=+b.dataset.t;diary()}};$('dGo').onclick=()=>go('home');
+for(const b of document.querySelectorAll('.stp button'))b.onclick=()=>{const [i,v]=b.dataset.d.split(',').map(Number),k=today(dt),e=[...(P.di[k]||[0,0])];e[i]=Math.max(0,e[i]+v);e[1]=Math.min(e[1],e[0]);P.di[k]=e;save();diary()};
+const testBrief=()=>{gm=TO[TS.i];stack=['home','brief'];show()};
+const startTest=()=>{TS={i:0,res:[]};testBrief()};
+$('hiGo').onclick=()=>{G0=0;go('goals')};$('hiNo').onclick=()=>{P.tested=P.tested||2;save();go('home')};
+$('go6').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=P.goals;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length>3){$('gN').textContent='כבר נבחרו 4. כדי להחליף, בטלו אחת';return}else a.push(i);save();gNote();for(const x of $('go6').children)x.setAttribute('aria-pressed',a.includes(+x.dataset.i))};
+$('gGo').onclick=()=>{if(G0){G0=0;order();save();go('plan')}else startTest()};
+$('start').onclick=()=>go(P.tested==1?'plan':'hi');for(const b of document.querySelectorAll('[data-n]'))b.onclick=auto;
+$('lg').onclick=e=>{const b=e.target.closest('.lv');if(b&&free(+b.dataset.l))launch(gm,+b.dataset.l)};
+$('endless').onclick=()=>free(6)&&launch(gm,6);$('go').onclick=()=>begin();
+for(const k of['snd','calm','open'])$(k).onchange=e=>{P[k]=e.target.checked;save()};
+$('done').onclick=()=>go('home');$('reset').onclick=()=>ask('לאפס הכול?','הכוכבים והמפלצות יימחקו ואי אפשר לשחזר אותם.','להשאיר','לאפס',()=>{P={...P0(),snd:P.snd,calm:P.calm,open:P.open};save();go('hi')});
+
+/* shared arcade engine */
+const at=(ms,f)=>G.q.push([ms,f]);
+/* a pause that a tap can cut short */
+const rest=(ms,f)=>{let d=0;const g=G,t=performance.now(),run=()=>{if(d||G!=g)return;d=1;g.adv=null;f()};g.adv=()=>{if(performance.now()-t>350)run()};at(ms,run)};
+/* one handler per press, also where only click arrives (keyboard, some in-app browsers) */
+const press=(el,f)=>{let p=false;el.onpointerdown=e=>{p=true;f(e)};el.onclick=e=>{const was=p;p=false;if(!was||e.detail===0)f(e)}};
+const again=(b,c)=>{b.classList.remove(c);void b.offsetWidth;b.classList.add(c)};
+const hlp=()=>G.help,slow=()=>(P.calm?1.6:1)*(1+.22*G.help);
+const K=()=>G.test?G.k:G.lv<6?G.lv:Math.min(5,G.prog/(gm==3?12:6)|0);
+const mult=()=>Math.min(5,1+(G.combo/4|0));
+function begin(){
+ P.seen[gm]=1;save();const T=!!TS;if(T)lv=0;
+ G={lv,test:T,k:1,ks:[],run:0,help:T||lv==6?0:P.help[gm],hp:3,score:0,combo:0,top:0,prog:0,goal:lv==6?Infinity:0,q:[],up:null,busy:true,t:performance.now(),d:{}};
+ stack=T?['home','brief','play']:['home','levels','play'];show();if(T)$('ttl').textContent='מבדק: '+GM[gm].n;$('ban').hidden=true;$('game').onpointerdown=$('game').onclick=null;$('hearts').hidden=T;tip(hlp()?pick(TIPS[gm]):'');SET[gm]();if(T)G.goal=[14,8,6,32,7,6,5][gm];hud();
+ const hp=hlp()>0;banner(T?'מוכנים?':lname(lv),T?'פשוט משחקים. הקושי יתאים את עצמו אליכם.':lv==6?'ממשיכים עד שנגמרים הלבבות':GM[gm].tw[lv]+(hp?`<p style="margin-top:8px;font-weight:500">הפעם עם עזרה: ${AID[gm]}</p>`:''),hp?3600:1900,()=>{G.busy=false;G.start()});raf=raf||requestAnimationFrame(tick)}
+function tip(t){$('tip').textContent=t?'טיפ: '+t:''}
+/* opening check: two right in a row go up, a mistake goes down */
+function trial(ok){G.ks.push(G.k);if(ok){if(++G.run>1){G.run=0;G.k=Math.min(5,G.k+1)}}else{G.run=0;G.k=Math.max(0,G.k-1)}}
+function banner(a,b,ms,f){$('ban').innerHTML=`<div><strong>${a}</strong>${b}</div>`;$('ban').hidden=false;$('live').textContent=a+'. '+b;let done=0;const end=()=>{if(done)return;done=1;$('ban').hidden=true;f()};at(ms,end);$('ban').onclick=()=>!paused()&&end()}
+let raf=0;function tick(t){raf=0;const g=G;if(!g)return;raf=raf||requestAnimationFrame(tick);const d=Math.min(t-g.t,60);g.t=t;
+ if(!paused()){const due=[];g.q=g.q.filter(x=>(x[0]-=d)>0||(due.push(x[1]),false));for(const f of due)if(G==g)f();if(G==g&&!g.busy&&g.up)g.up(d)}}
+function hud(){$('hearts').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<G.hp?'':'off'}"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg>`).join('');$('hearts').setAttribute('aria-label',G.hp+' לבבות');
+ $('score').textContent=G.score;$('prog').style.width=G.goal==Infinity?'100%':Math.min(100,G.prog/G.goal*100)+'%';const m=mult();$('combo').hidden=m<2;$('combo').textContent='×'+m}
+function fx(el,txt,cols){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,s=document.createElement('div');s.className='fly';s.textContent=txt;s.dir=txt[0]=='+'?'ltr':'rtl';document.body.append(s);s.style.left=Math.max(6,Math.min(innerWidth-s.offsetWidth-6,x-s.offsetWidth/2))+'px';s.style.top=y-20+'px';
+ s.animate([{transform:'translateY(0) scale(.6)'},{transform:'translateY(-22px) scale(1.15)',offset:.3},{transform:`translateY(${still?-22:-70}px)`,opacity:0}],{duration:800}).onfinish=()=>s.remove();
+ if(cols&&!still)for(let i=0;i<12;i++){const p=document.createElement('i'),a=i/12*6.28,k=50+rnd(60);p.className='dot';p.style.cssText=`left:${x}px;top:${y}px;background:${pick(cols)}`;document.body.append(p);p.animate([{transform:'none'},{transform:`translate(${Math.cos(a)*k}px,${Math.sin(a)*k}px) rotate(200deg) scale(.2)`}],{duration:520,easing:'cubic-bezier(.1,.7,.4,1)'}).onfinish=()=>p.remove()}}
+const CC=['#ffc928','#ff5a4a','#3d9bff','#58cf66','#ff8ad0','#fff'];
+function hit(n,el,step=1){const m0=mult();G.combo++;G.top=Math.max(G.top,G.combo);const p=n*mult();G.score+=p;G.prog+=step;if(G.test&&step)trial(true);fx(el,'+'+p,CC);tone(SC[Math.min(9,G.combo)],.16);if(mult()>m0){tone(1568,.25,'square',.05,.08);buzz(25)}hud();if(G.prog>=G.goal)over(true)}
+function miss(el,txt){if(G.over)return;G.combo=0;fx(el,txt);tone(247,.2,'triangle',.14);tone(196,.25,'triangle',.12,.1);buzz(40);if(G.test){trial(false);if(gm!=3)G.prog++}else{G.hp--;if(G.hp==1&&!G.help&&G.lv<6){G.help=1;tip(pick(TIPS[gm]))}}const f=$('game');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');$('live').textContent=txt;hud();if(G.test?G.prog>=G.goal:G.hp<=0)over(G.test)}
+function over(win){if(G.over)return;G.over=true;G.busy=true;G.q=[];if(win)[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',.16,i*.1));else[392,440,523].forEach((f,i)=>tone(f,.3,'triangle',.14,i*.14));at(750,()=>G.test?testDone():finish(win))}
+function testDone(){
+ const g=G,a=g.ks.slice(g.ks.length>>1);G=null;
+ TS.res[gm]=gm==2?Math.max(0,Math.min(5,g.d.best-4)):a.length?Math.floor(a.reduce((x,y)=>x+y)/a.length+.25):0;
+ if(++TS.i<TO.length)return testBrief();
+ P.lvl=TS.res.slice();if(!P.base||!P.log.length)P.base=P.lvl.slice();P.help=P.help.map(()=>0);P.fail=P.fail.map(()=>0);if(P.tested==1&&P.ses%10==0&&P.ses)P.ses++;P.tested=1;order();note();save();go('prog2');$('ttl').textContent=P.log.length>1?'ההתקדמות שלי':'נקודת הפתיחה שלי'}
+function finish(win){
+ const g=G,e=g.lv==6,b=got(),old=P.hi[gm][g.lv],stars=win?g.hp:0;G=null;P.n++;
+ if(!e)P.st[gm][g.lv]=Math.max(P.st[gm][g.lv],stars);P.hi[gm][g.lv]=Math.max(old,g.score);
+ let down=false;if(!e){if(win){P.fail[gm]=0;P.lvl[gm]=Math.min(5,Math.max(P.lvl[gm],g.lv+(stars>1?1:0)));if(stars==1)P.help[gm]=Math.max(1,P.help[gm]);if(stars==3)P.help[gm]=Math.max(0,P.help[gm]-1)}
+  else{P.help[gm]=Math.min(3,P.help[gm]+1);if(++P.fail[gm]>1){P.fail[gm]=0;if(g.lv>0){down=true;P.lvl[gm]=g.lv-1}}}}if(!e&&P.tested==1&&P.base&&P.base[gm]==null)P.base[gm]=P.lvl[gm];save();const hard=!win&&!e;
+ const rec=g.score>old&&old>0,a=got();
+ $('rM').innerHTML=mon({...GM[gm].m,m:win||e?1:0});$('rM').className=win||e?'win':'';
+ $('rH').textContent=e?(rec?'שיא חדש!':'איזה סיבוב'):win?['כל הכבוד, עברתם!','יפה מאוד!','מושלם!'][stars-1]:g.prog/g.goal>.7?'כמעט שם!':pick(CHEER);
+ $('rS').hidden=e||hard;$('rK').hidden=hard;$('rP').hidden=hard;$('rT').innerHTML=hard||win&&stars==1?`<b>${down?'עוברים לרמה נוחה יותר, עם עזרה':'בסיבוב הבא נעזור'}:</b> ${AID[gm]}.<br><b>טיפ:</b> ${pick(TIPS[gm])}.`:'';$('rS').innerHTML=[0,1,2].map(i=>STAR(i<stars,i*160)).join('');$('rP').textContent=g.score;
+ $('rD').textContent=[rec&&!e?'שיא חדש':'שיא: '+P.hi[gm][g.lv],'רצף הכי ארוך: '+g.top].join(' · ');if(hard)$('rD').textContent=gm==3?`החזקתם אותן באוויר ${Math.round(g.prog)} שניות`:g.prog?`הצלחתם ${g.prog} מתוך ${g.goal}`:'ההתחלה היא החלק הקשה. עכשיו יהיה קל יותר';
+ $('rU').hidden=a<=b;$('rM').hidden=a>b;if(a>b)$('rU').innerHTML=mon(ALB[a-1][1])+`<span>מפלצת חדשה באוסף: ${ALB[a-1][0]}</span>`;
+ $('rK').textContent=g.stat();
+ const nx=win&&lv<5,jump=nx&&stars==3&&!g.help&&lv<4;$('next').textContent=jump?'לקפוץ לרמה '+(lv+3):nx?'לרמה '+(lv+2):'עוד פעם';if(win&&!nx)$('next').textContent='למצב ללא סוף';
+ $('next').onclick=()=>{if(jump)lv+=2;else if(nx)lv++;else if(win)lv=6;begin()};
+ const again=win&&stars<3;$('alt').textContent=again?'שוב, בשביל 3 כוכבים':jump?'לרמה '+(lv+2):'כל הרמות';$('alt').onclick=()=>{if(again)begin();else if(jump){lv++;begin()}else go('levels')};
+ if(hard){$('next').textContent=down?'לרמה '+lv+', עם עזרה':'שוב, עם עזרה';$('next').onclick=()=>{if(down)lv--;begin()};$('alt').textContent='כל הרמות';$('alt').onclick=()=>go('levels')}
+ if(PL>=0){const last=PL>2,b=hard?$('alt'):$('next'),nx=plan()[PL+1];b.textContent=last?'סיימתי את האימון':'הבא: '+GM[nx].n;b.onclick=()=>{if(last){P.ses++;if(!P.days.includes(today()))P.days=[...P.days,today()].slice(-60);note();save();return go('prog2')}PL++;launch(nx,nextLv(nx))};if(!hard){$('alt').textContent='שוב את המשחק הזה';$('alt').onclick=()=>begin()}}
+ stack=['home','levels','result'];show()}
+const avg=a=>a.length?(a.reduce((x,y)=>x+y)/a.length/1000).toFixed(1):'–';
+
+/* 1. club: sort by a rule that keeps changing */
+const CN=['אדומים','כחולים','צהובים','ירוקים'];
+function mkRule(k,old){
+ const col=()=>{const i=rnd(4);return{t:CN[i],f:m=>m.c==i}},h={t:'עם קרניים',f:m=>m.h},t={t:'עם כובע',f:m=>m.t},e={t:'עם עין אחת',f:m=>m.e==1};
+ const no=()=>{const i=rnd(4);return pick([{t:'בלי קרניים',f:m=>!m.h},{t:'בלי כובע',f:m=>!m.t},{t:'לא '+CN[i],f:m=>m.c!=i}])};
+ const two=()=>{const a=col(),b=pick([h,t,{t:'בלי כובע',f:m=>!m.t},{t:'בלי קרניים',f:m=>!m.h}]);return pick([{t:a.t+' '+b.t,f:m=>a.f(m)&&b.f(m)},{t:'עם קרניים ובלי כובע',f:m=>m.h&&!m.t},{t:'עם כובע ובלי קרניים',f:m=>m.t&&!m.h}])};
+ let r;do r=k<2?pick([col,()=>h,()=>t,()=>e])():k<4?pick([no,no,col,()=>h,()=>e])():k==4?pick([two,no])():pick([two,two,no])();while(old&&r.t==old.t);return r}
+function club(){
+ const D=G.d={i:0,ms:[],sw:0,swOk:0};if(G.goal!=Infinity)G.goal=[12,14,16,18,18,22][lv];
+ $('game').innerHTML=`<div class="club"><div class="sign" id="sign"><span>היום נכנסים רק</span><b id="sT"></b><div id="ex1"></div></div><div class="door"><div class="tm"><i id="tm"></i></div><div id="guest"></div></div><div class="two"><button id="yes" style="background:#6fe08a">להכניס<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button id="no" style="background:#ff9c8f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>לא היום</button></div></div>`;
+ const every=()=>[7,5,5,4,4,3][K()],el=$('guest');D.rule=mkRule(K());$('sT').textContent=D.rule.t;D.since=0;
+ const deal=()=>{
+  if(D.since>=every()){D.old=D.rule;D.rule=mkRule(K(),D.old);D.since=0;$('sT').textContent=D.rule.t;const s=$('sign');s.classList.remove('sw');void s.offsetWidth;s.classList.add('sw');tone(880,.1,'square',.06);tone(660,.16,'square',.06,.11);$('live').textContent='השלט התחלף: '+D.rule.t;el.innerHTML='';$('ex1').innerHTML='';D.on=false;return at(hlp()*400+[1100,1000,900,800,900,700][K()],put)}put()};
+ const put=()=>{const want=rnd(2)==1;let m;for(let i=0;i<300;i++){m={...some(),c:rnd(4),t:rnd(2)};if(!!D.rule.f(m)==want&&(!D.old||D.since>1||!!D.old.f(m)!=want))break}
+  D.m=m;D.after=D.old&&D.since<2;if(hlp()){let x;do x={...some(),c:rnd(4),t:rnd(2)};while(!D.rule.f(x));if(D.exr!=D.rule){D.exr=D.rule;$('ex1').innerHTML=mon(x)}}D.since++;el.style.transform='';el.style.transition='none';el.innerHTML=mon(m);el.classList.remove('in');void el.offsetWidth;el.classList.add('in');D.full=D.left=[5000,4000,3600,3000,3400,2600][K()]*slow();D.on=true};
+ const ans=v=>{if(!D.on||G.busy||paused())return;D.on=false;const ok=v===!!D.rule.f(D.m);if(D.after){D.sw++;if(ok)D.swOk++}
+  if(v!==null){el.classList.remove('in');el.style.transition='transform .2s ease-in';el.style.transform=`translateX(${v?120:-120}%) rotate(${v?25:-25}deg)`}
+  if(ok){D.ms.push(D.full-D.left);hit(10,$('sign').nextElementSibling)}else miss($('sign').nextElementSibling,v===null?'נגמר הזמן':v?'לא מתאים לשלט':'דווקא מתאים');if(!G.over)at(ok?230:700,deal)};
+ G.start=put;G.up=d=>{if(!D.on)return;D.left-=d;$('tm').style.transform=`scaleX(${Math.max(0,D.left/D.full)})`;if(D.left<=0)ans(null)};
+ $('yes').onclick=()=>ans(true);$('no').onclick=()=>ans(false);G.key=ans;
+ let x0=null;el.onpointerdown=e=>{x0=e.clientX;el.setPointerCapture(e.pointerId);el.style.transition='none';el.classList.remove('in')};el.onpointermove=e=>{if(x0!==null&&D.on){const x=e.clientX-x0;el.style.transform=`translateX(${x}px) rotate(${x/12}deg)`}};
+ el.onpointerup=el.onpointercancel=e=>{if(x0===null)return;const x=e.clientX-x0;x0=null;if(D.on){if(Math.abs(x)>55&&e.type=='pointerup')ans(x>0);else{el.style.transition='transform .15s';el.style.transform=''}}};
+ G.stat=()=>D.sw?`אחרי החלפת שלט: ${D.swOk} מתוך ${D.sw} נכון`:`זמן תגובה: ${avg(D.ms)} שניות`}
+
+/* 2. odd one out */
+function odd(){
+ const D=G.d={ms:[]};if(G.goal!=Infinity)G.goal=[6,7,8,8,9,10][lv];
+ $('game').innerHTML='<div class="odd"><div class="tm"><i id="tm"></i></div><div class="grid" id="gr"></div></div>';
+ const deal=()=>{const k=K(),n=[4,9,12,16,20,25][k],w=[2,3,3,4,4,5][k],kind=pick([['c','e','t'],['c','e','h','m'],['h','m','m'],['m','p','l'],['p','l','o'],['l','o','p']][k]);
+  const a={...some(),t:0};if(kind=='o')a.m=1;const b={...a};
+  if(kind=='c')b.c=(a.c+1+rnd(5))%6;else if(kind=='e')b.e=a.e%3+1;else if(kind=='m')b.m=(a.m+1+rnd(3))%4;else if(kind=='l'){a.l=pick([-1,1]);b.l=-a.l}else b[kind]=a[kind]?0:1;
+  D.at=rnd(n);const gr=$('gr'),r=gr.getBoundingClientRect(),rows=Math.ceil(n/w),z=Math.floor(Math.min((r.width-(w-1)*7)/w,(r.height-(rows-1)*7)/rows,170));
+  gr.style.gridTemplateColumns=`repeat(${w},${z}px)`;gr.style.gridAutoRows=z+'px';gr.innerHTML=Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-label="מפלצת ${i+1}">${mon(i==D.at?b:a)}</button>`).join('');
+  D.full=D.left=[9000,9000,9000,10000,12000,12000][k]*slow();D.on=true;D.hint=0};
+ const next=(ok)=>{D.on=false;$('gr').children[D.at].classList.add('yes');if(!G.over)ok?at(280,deal):rest(1200,deal)};
+ const near=e=>{const b=e.target.closest('button');if(b)return b;let m=null,md=26;for(const x of $('gr').children){const q=x.getBoundingClientRect(),d=Math.hypot(Math.max(q.left-e.clientX,0,e.clientX-q.right),Math.max(q.top-e.clientY,0,e.clientY-q.bottom));if(d<md){md=d;m=x}}return m};
+ press($('gr'),e=>{if(G.busy||paused())return;if(!D.on)return G.adv?.();const b=near(e);if(!b)return;if(+b.dataset.i==D.at){D.ms.push(D.full-D.left);hit(10+Math.ceil(D.left/D.full*10),b);next(true)}else if(!b.classList.contains('no')){b.classList.add('no');miss(b,'זה לא המתחזה');if(G.over)next()}else again(b,'nah')});
+ G.start=deal;G.up=d=>{if(!D.on)return;D.left-=d;$('tm').style.transform=`scaleX(${Math.max(0,D.left/D.full)})`;if(hlp()&&!D.hint&&D.left/D.full<.45+hlp()*.12){D.hint=1;const w=shuf([...$('gr').children].filter((_,i)=>i!=D.at));w.slice(0,Math.ceil(w.length/2)).forEach(b=>b.classList.add('out'))}if(D.left<=0){miss($('gr').children[D.at],'הנה המתחזה');next(false)}};
+ G.stat=()=>`זמן ממוצע למציאת מתחזה: ${avg(D.ms)} שניות`}
+
+/* 3. band */
+function band(){
+ const D=G.d={best:0},k0=G.test?2:lv<6?lv:4,n=[3,3,4,4,5,5][k0];if(G.goal!=Infinity)G.goal=[3,4,4,4,4,4][lv];
+ const ms=[{c:2,s:0,e:2,m:2},{c:3,s:1,e:1,m:2,h:1},{c:1,s:2,e:3,m:2},{c:4,s:3,e:2,m:2,h:1},{c:0,s:2,e:2,m:2,t:1}],N=[392,494,587,784,988];
+ $('game').innerHTML=`<div class="band"><h2 id="bH">מקשיבים</h2><div id="bD" aria-hidden="true"></div><div class="pads" id="pads" style="grid-template-columns:repeat(${n<5?2:3},1fr);grid-template-rows:repeat(2,minmax(0,1fr))">${ms.slice(0,n).map((m,i)=>`<button data-i="${i}" aria-label="זמרת ${i+1}">${mon(m)}</button>`).join('')}</div><button id="rep" disabled>לשמוע שוב</button></div>`;
+ const pads=$('pads').children,sing=(i,d)=>{const b=pads[i];b.classList.remove('on');void b.offsetWidth;b.classList.add('on');tone(N[i],.32,'triangle',.22);at(d,()=>b.classList.remove('on'))};
+ const dots=k=>$('bD').innerHTML=seq.map((_,i)=>`<i class="${i<k?'on':''}"></i>`).join('');
+ let seq=[];const grow=()=>{let x;do x=rnd(n);while(x==seq[seq.length-1]);seq.push(x);D.rep=1;D.soft=1;D.rev=!G.test&&K()>4&&rnd(2)==1};
+ /* notes come in groups of three, with a breath between groups */
+ const play=()=>{D.on=false;$('rep').disabled=true;$('bH').textContent=D.rev?'מקשיבים, ואז חוזרים מהסוף':'מקשיבים';dots(0);const gap=[760,720,680,600,620,600][K()]*D.soft*(P.calm?1.3:1)*(1+.13*hlp());for(const b of pads)b.classList.remove('hint');let t=D.rev?900:400;
+  seq.forEach((x,i)=>{if(i&&i%3==0)t+=gap*.7;at(t,()=>{sing(x,gap*.65);dots(i+1)});t+=gap});
+  at(t,()=>{D.want=D.rev?[...seq].reverse():seq;D.p=0;D.on=true;dots(0);$('rep').disabled=!D.rep&&!hlp();if(hlp()>1)pads[D.want[0]].classList.add('hint');$('bH').textContent=$('live').textContent=D.rev?'תורכם, מהסוף להתחלה':'תורכם'})};
+ for(let i=0;i<(G.test?1:[1,1,2,2,2,3][k0]);i++)grow();
+ G.start=()=>{grow();play()};
+ $('rep').onclick=()=>{if(D.on&&(D.rep||hlp())&&!G.busy){D.rep=0;play()}};
+ const tap=b=>{if(!b||!D.on||G.busy)return;const i=+b.dataset.i;for(const x of pads)x.classList.remove('hint');sing(i,200);if(i!=D.want[D.p]){D.on=false;$('rep').disabled=true;miss(b,'לא הצליל הזה');if(!G.over){if(seq.length>2)seq.pop();D.soft=1.25;D.rep=1;at(900,play)}return}
+  dots(++D.p);if(D.p==D.want.length){D.on=false;$('rep').disabled=true;D.best=Math.max(D.best,seq.length);$('bH').textContent='איזה ביצוע!';hit(10*seq.length,b);if(!G.over)at(750,()=>{grow();play()})}};
+ press($('pads'),e=>tap(e.target.closest('button')));
+ G.stat=()=>D.best?`המנגינה הארוכה ביותר שזכרתם: ${D.best}`:'הטיפ: לזכור שלישיות, לא צליל צליל'}
+
+/* 4. keep them in the air */
+function air(){
+ const D=G.d={it:[],sp:0,saves:0,bt:5000};if(G.goal!=Infinity)G.goal=[20,25,30,35,40,45][lv];
+ $('game').innerHTML='<div class="air" id="air"></div>';const A=$('air'),cnt=()=>Math.max(2,[3,3,4,4,5,6][K()]-(hlp()?1:0));let W,H,Z;
+ const size=()=>{W=A.clientWidth;H=A.clientHeight;Z=Math.min(84,W/Math.max(4,cnt())-3)};size();
+ const lay=()=>D.it.forEach((o,i)=>{const n=D.it.length;o.x=(i+.5)/n*W-Z/2});
+ const pal=[0,3,2,4,5,1];
+ const add=()=>{const b=document.createElement('button'),i=D.it.length,m={...some(),c:pal[i],m:2,t:0};b.setAttribute('aria-label','מפלצת עם בלון');b.innerHTML=`<svg viewBox="4 -72 92 172"><path d="M50 22Q56-2 50-22" stroke="#1d1238" stroke-width="3" fill="none"/><ellipse cx="50" cy="-44" rx="24" ry="27" fill="${COL[(m.c+2)%6][0]}" stroke="#1d1238" stroke-width="3"/><path d="M38-54q4-9 12-9" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>${mon(m,true)}</svg>`;
+  const o={b,y:.05+i*.13%.4,v:0};press(b,e=>{e.preventDefault();if(G.busy||paused())return;const low=o.y;o.v=-.62;tone(330+low*300,.09,'sine',.14);if(low>.5){D.saves++;hit(low>.75?20:10,b,0)}});A.append(b);D.it.push(o)};
+ const put=o=>{o.b.style.width=Z+'px';o.b.style.height=Z*1.87+'px';o.b.style.transform=`translate(${o.x}px,${o.y*(H-Z*1.87)}px)`};
+ for(let i=0;i<cnt();i++)add();size();lay();D.it.forEach(put);G.start=()=>{};
+ G.up=d=>{const s=d/1000,k=K(),q=1/slow(),vm=[.21,.24,.22,.25,.24,.25][k]*q;G.prog+=s;hudT(d);if(D.it.length<cnt()){add();size();lay()}else if(D.it.length>cnt()){D.it.pop().b.remove();lay()}
+  if(G.test){D.cl=(D.cl||0)+s;D.se=(D.se||0)+s;if(D.se>1){D.se=0;G.ks.push(G.k)}if(D.cl>5){D.cl=0;G.k=Math.min(5,G.k+1)}}const lo=hlp()?D.it.reduce((a,b)=>b.y>a.y?b:a):null;
+  for(const o of D.it){o.v=Math.min(vm*(1+Math.min(.45,G.prog/110)),o.v+1.15*q*s);o.y+=o.v*s;if(o.y<0){o.y=0;o.v=Math.max(0,o.v)}o.b.classList.toggle('nx',o==lo);
+   if(o.y>=1){o.y=0;o.v=0;D.cl=0;miss(o.b,'קורה, היא חוזרת');if(G.over)return}put(o)}
+  if(k>0){D.bt-=d;if(D.bt<0&&!D.sb){D.bt=[0,5500,5500,5000,5000,4000][k];const b=document.createElement('button');b.setAttribute('aria-label','כדור קוצני, לא לגעת');const z=Math.max(56,Z*.8);b.style.cssText=`width:${z}px;height:${z}px;z-index:3`;b.innerHTML=`<svg viewBox="0 0 100 100"><path d="${Array.from({length:24},(_,i)=>{const r=i%2?31:48,a=i/24*6.283;return(i?'L':'M')+(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)}).join('')}Z" fill="#1d1238"/><path d="M30 38l16 8M70 38l-16 8" stroke="#ff5a4a" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="52" r="5" fill="#fff"/><circle cx="60" cy="52" r="5" fill="#fff"/><path d="M38 68h24" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="5 6"/></svg>`;
+    const sb=D.sb={b,x:rnd(W-z),y:-z};b.onpointerdown=()=>{if(G.busy||paused())return;miss(b,'לא לגעת בקוצני');b.remove();D.sb=null};A.append(b)}
+   if(D.sb){D.sb.y+=H*.24*q*s;D.sb.b.style.transform=`translate(${D.sb.x}px,${D.sb.y}px)`;if(D.sb.y>H){D.sb.b.remove();D.sb=null}}}
+  if(G.prog>=G.goal)over(true)};
+ let hz=0;const hudT=d=>{hz+=d;if(hz>250){hz=0;$('prog').style.width=G.goal==Infinity?'100%':G.prog/G.goal*100+'%'}};
+ G.stat=()=>`${Math.round(G?.prog??D.t)} שניות באוויר, ${D.saves} הצלות`;const st=G;G.stat=()=>`${Math.round(st.prog)} שניות באוויר, ${D.saves} הצלות`}
+
+/* 5. shadows: mental rotation of noodle-shaped monsters */
+const rot=c=>c.map(([x,y])=>[-y,x]),norm=c=>{const a=Math.min(...c.map(p=>p[0])),b=Math.min(...c.map(p=>p[1]));return c.map(([x,y])=>(x-a)+','+(y-b)).sort().join(' ')};
+const canon=c=>{const o=[];for(let i=0;i<4;i++){o.push(norm(c));c=rot(c)}return o.sort()[0]},flip=c=>c.map(([x,y])=>[-x,y]);
+const nb=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])==1;
+function poly(n){for(;;){const c=[[0,0]];while(c.length<n){const [x,y]=pick(c),[p,q]=pick([[1,0],[-1,0],[0,1],[0,-1]]),z=[x+p,y+q];if(!c.some(o=>o[0]==z[0]&&o[1]==z[1])&&c.filter(o=>nb(o,z)).length==1)c.push(z)}if(canon(c)!=canon(flip(c)))return c}}
+function shape(c,R,a,col,mk){const mx=(Math.min(...c.map(p=>p[0]))+Math.max(...c.map(p=>p[0])))/2,my=(Math.min(...c.map(p=>p[1]))+Math.max(...c.map(p=>p[1])))/2,q=c.map(([x,y])=>[(x-mx)*24,(y-my)*24]);
+ let d='';c.forEach((a,i)=>c.forEach((b,j)=>{if(i<j&&nb(a,b))d+=`M${q[i]}L${q[j]}`}));const L=(w,f)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const en=q.filter((_,i)=>c.filter(o=>nb(o,c[i])).length==1),h=en[0],z=en[en.length-1],MK=mk?`<circle cx="${h[0]}" cy="${h[1]}" r="8.5" fill="#ffc928"/><circle cx="${z[0]}" cy="${z[1]}" r="8.5" fill="#22d3ee"/>`:'';
+ return `<svg viewBox="${-R} ${-R} ${2*R} ${2*R}" aria-hidden="true"><g style="transform:rotate(${a}deg)">${col==null?L(24,'#1d1238')+MK:L(25,'#1d1238')+L(19,COL[col][0])+MK+[-4.6,4.6].map(x=>`<circle cx="${h[0]+x}" cy="${h[1]-1}" r="4.4" fill="#fff" stroke="#1d1238" stroke-width="1.3"/><circle cx="${h[0]+x}" cy="${h[1]}" r="2" fill="#1d1238"/>`).join('')+`<path d="M${h[0]-3} ${h[1]+5.5}q3 3 6 0" fill="none" stroke="#1d1238" stroke-width="1.5" stroke-linecap="round"/>`}</g></svg>`}
+function shadows(){
+ const D=G.d={ms:[],mir:0};if(G.goal!=Infinity)G.goal=[6,7,8,8,9,10][lv];
+ $('game').innerHTML='<div class="shd"><div class="tm"><i id="tm"></i></div><div id="who"></div><div class="opt" id="op"></div></div>';
+ const deal=()=>{const k=K(),n=[4,4,5,5,5,6][k],m=Math.max(2,[2,3,3,4,4,4][k]-(hlp()>1?1:0)),c=poly(n),used=new Set([canon(c)]),bad=[];
+  used.add(canon(flip(c)));if(k>2)bad.push(flip(c))
+  for(let t=0;bad.length<m-1;t++){let z;if(k>3&&t<60){z=c.slice();const i=rnd(n),o=z.filter((_,j)=>j!=i),b=pick(o),v=pick([[1,0],[-1,0],[0,1],[0,-1]]),w=[b[0]+v[0],b[1]+v[1]];if(o.some(p=>p[0]==w[0]&&p[1]==w[1]))continue;z=[...o,w];const seen=[z[0]];for(const p of seen)for(const q of z)if(nb(p,q)&&!seen.includes(q))seen.push(q);if(seen.length<n)continue}else z=poly(n);
+   const h=canon(z);if(!used.has(h)||(n==4&&t>200)){if(used.has(h)&&h==canon(c))continue;used.add(h);bad.push(z)}}
+  const o=shuf([{c,ok:1},...bad.map((c,i)=>({c,mir:k>2&&!i}))]),R=Math.max(...o.map(x=>{const xs=x.c.map(p=>p[0]),ys=x.c.map(p=>p[1]);return Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys))*12}))+15;
+  D.o=o;D.at=o.findIndex(x=>x.ok);const A=[[0,90,270],[90,180,270],[90,180,270],[90,180,270],[45,135,225,315,90,180],[45,135,225,315,90,180,270]][k];
+  $('who').innerHTML=shape(c,R,0,hlp()?pick([0,3,4]):rnd(6),hlp());$('op').style.cssText=`grid-template-columns:repeat(${m==3?3:2},1fr);grid-template-rows:repeat(${m==4?2:1},minmax(0,1fr))`;$('op').innerHTML=o.map((x,i)=>`<button data-i="${i}" aria-label="צל ${i+1}">${shape(x.c,R,pick(A),null,hlp())}</button>`).join('');
+  D.full=D.left=[18000,18000,20000,21000,22000,24000][k]*slow();D.on=true};
+ const next=ok=>{D.on=false;const b=$('op').children[D.at];b.classList.add('yes');const g=b.querySelector('g');g.style.transform='rotate(0deg)';if(!G.over)rest(ok?800:1700,deal)};
+ press($('op'),e=>{if(G.busy||paused())return;if(!D.on)return G.adv?.();const b=e.target.closest('button');if(!b)return;const x=D.o[b.dataset.i];if(x.ok){D.ms.push(D.full-D.left);hit(10+Math.ceil(D.left/D.full*10),b);next(true)}else{if(x.mir)D.mir++;b.classList.add('no');miss(b,x.mir?'זה הפוך, כמו במראה':'צורה אחרת');next(false)}});
+ G.start=deal;G.up=d=>{if(!D.on)return;D.left-=d;$('tm').style.transform=`scaleX(${Math.max(0,D.left/D.full)})`;if(D.left<=0){miss($('op').children[D.at],'זה הצל הנכון');next(false)}};
+ G.stat=()=>D.mir?`בלבול עם צל הפוך: ${D.mir} פעמים`:`זמן ממוצע לזיהוי צל: ${avg(D.ms)} שניות`}
+
+/* 6. mystery machine: work out what each button does, then use it */
+const SY=['<path d="M12 3l9.5 17h-19z"/>','<circle cx="12" cy="12" r="9"/>','<rect x="3.5" y="3.5" width="17" height="17" rx="3"/>','<path d="M12 2l3 7 7.5.6-5.7 5 1.8 7.4L12 18l-6.6 4 1.8-7.4-5.7-5L9 9z"/>','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],KC=['#ffc928','#ff8ad0','#7fe39a','#8fc7ff','#ffab6b'];
+function machine(){
+ const D=G.d={a:[],b:[]},bits=6;if(G.goal!=Infinity)G.goal=[5,6,7,8,8,9][lv];
+ $('game').innerHTML='<div class="mac"><h2 id="mH"></h2><div class="pair"><div id="now"></div><div id="wish"></div></div><div id="prs"></div><div class="kn" id="kn"></div></div>';
+ const BN=['צבע','קרניים','כובע','כתמים','עיניים','פה'],lab=()=>{if(hlp())[...$('kn').children].forEach((b,i)=>{if(D.kn.has(i)&&!b.querySelector('span')){const e=document.createElement('span');e.textContent=BN.filter((_,j)=>D.f[i]>>j&1).join(' + ');b.append(e)}})};
+ const look=v=>{const b=D.base;return mon({...b,c:v&1?b.c2:b.c,h:v>>1&1,t:v>>2&1,p:v>>3&1,e:v>>4&1?1:3,m:v>>5&1?1:0})};
+ const draw=z=>{$('now').innerHTML='<span>עכשיו</span>'+look(D.v);if(z){$('now').classList.remove('zap');void $('now').offsetWidth;$('now').classList.add('zap')}$('prs').innerHTML='<span>לחיצות:</span>'+Array.from({length:D.max},(_,i)=>`<i class="${i<D.left?'':'off'}"></i>`).join('')};
+ const wire=()=>{const k=K(),n=[2,3,3,4,4,5][k],w=shuf([1,2,4,8,16,32]).slice(0,n);D.f=w.slice();for(let i=0;i<[0,0,0,0,1,2][k];i++)D.f[i]|=w[n-1];shuf(D.f);D.r=0;D.n=n;D.kn=new Set;
+  $('kn').innerHTML=D.f.map((_,i)=>`<button data-i="${i}" aria-label="כפתור ${i+1}" style="background:${KC[i]}"><svg viewBox="0 0 24 24" fill="#1d1238">${SY[i]}</svg></button>`).join('')};
+ const deal=()=>{const k=K();
+  if(!D.f||D.r>=[5,4,3,3,3,3][k]){const first=!D.f;wire();if(!first){$('mH').textContent='המכונה התבלבלה! הכול התחלף';const f=$('game');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');tone(220,.3,'sawtooth',.07);tone(330,.3,'square',.05,.15);return at(1300,round)}}round()};
+ const round=()=>{D.base={c:rnd(6),s:rnd(4),l:0,o:1};D.base.c2=(D.base.c+2+rnd(2))%6;D.v=rnd(64);const set=shuf(D.f.map((_,i)=>i)).slice(0,Math.min(D.n,1+rnd(Math.min(3,1+D.r))));D.w=D.v;for(const i of set)D.w^=D.f[i];
+  D.opt=set.length;D.used=0;D.max=D.left=D.opt+(D.r?3:D.n+2)+hlp();D.r++;$('mH').textContent=D.r==1?'מכונה חדשה. נסו ותגלו':'עכשיו כבר יודעים';$('wish').innerHTML='<span>ההזמנה</span>'+look(D.w);draw();lab();D.on=true};
+ press($('kn'),e=>{const b=e.target.closest('button');if(!b||!D.on||G.busy)return;D.v^=D.f[b.dataset.i];D.left--;D.used++;D.kn.add(+b.dataset.i);lab();tone(300+b.dataset.i*90,.1,'square',.06);draw(true);
+  if(D.v==D.w){D.on=false;const x=D.used-D.opt;(D.r==1?D.a:D.b).push(x);$('mH').textContent=x?'יצא!':'בול, בלי לחיצה מיותרת';hit(x?10:20,$('wish'));if(!G.over)at(850,deal)}
+  else if(D.left<=0){D.on=false;(D.r==1?D.a:D.b).push(D.used-D.opt);miss($('now'),'מנסים הזמנה חדשה');if(!G.over)at(1200,deal)}});
+ G.start=deal;const m=a=>a.length?(a.reduce((x,y)=>x+y)/a.length).toFixed(1):'–';
+ G.stat=()=>`לחיצות מיותרות: ${m(D.a)} בהתחלה, ${m(D.b)} אחרי שלמדתם`}
+
+/* 7. recipe: read an order, hold it in mind, build it */
+const PT={c:{o:[0,1,2,3],b:['אדום','כחול','צהוב','ירוק'],t:['אדומה','כחולה','צהובה','ירוקה']},e:{o:[1,2,3],b:['עין אחת','שתיים','שלוש'],t:['עם עין אחת','עם שתי עיניים','עם שלוש עיניים']},h:{o:[1,0],b:['עם קרניים','בלי קרניים']},t:{o:[1,0],b:['עם כובע','בלי כובע']},m:{o:[0,1],b:['פה סגור','פה פתוח'],t:['עם פה סגור','עם פה פתוח']},p:{o:[1,0],b:['עם כתמים','בלי כתמים']}};
+function recipe(){
+ const D=G.d={ok:0,all:0};if(G.goal!=Infinity)G.goal=[4,5,5,5,6,6][lv];const g=$('game');
+ const cond=(k,no)=>{const p=PT[k],t=p.t||p.b;if(no&&p.o.length>2){const x=shuf([...p.o]).slice(0,p.o.length-2);return{k,f:v=>v!=null&&!x.includes(v),t:x.map(v=>'לא '+t[p.o.indexOf(v)]).join(' ו')}}const v=pick(p.o);return{k,v,f:z=>z===v,t:t[p.o.indexOf(v)]}};
+ const deal=()=>{const k=K(),n=Math.max(2,[2,3,3,4,4,5][k]-(hlp()>1?1:0)),ks=shuf(Object.keys(PT)).slice(0,n);if((k==2||k==5)&&!ks.includes('c')&&!ks.includes('e'))ks[0]=pick(['c','e']);let neg=k==2||k==5;
+  D.c=ks.map(x=>{const no=neg&&PT[x].o.length>2;if(no)neg=false;return cond(x,no)});D.rows=Object.keys(PT).filter(x=>ks.includes(x));D.v={};D.s=rnd(4);D.look=0;D.on=false;D.chg=k>3;read(true)};
+ const say=()=>{const c=D.c,l=c.length-1;return K()<3||hlp()?c.map((x,i)=>`<p>${i==l&&l?'<b>והכי חשוב: '+x.t+'</b>':x.t}</p>`).join(''):`<p>אני רוצה מפלצת ${c.slice(0,l).map(x=>x.t).join(', ')}. <b>והכי חשוב: ${c[l].t}</b>.</p>`};
+ const read=first=>{D.st='read';g.innerHTML=`<div class="rec"><div class="say"><small>${first?'ההזמנה':'עוד פעם, ברוגע'}</small>${say()}</div><button class="cta" id="got">${first?'זכרתי, לבנות':'לחזור לבנייה'}</button></div>`;$('live').textContent=$('game').querySelector('.say').innerText;$('got').onclick=()=>{if(!G.busy&&!paused())build()}};
+ const build=()=>{D.st='build';g.innerHTML=`<div class="rec"><div class="rb"><h2 id="rh">בונים מהזיכרון</h2><div id="pre"></div><div class="pr" id="pr">${D.rows.map(k=>`<div>${PT[k].o.map((v,i)=>`<button data-k="${k}" data-v="${v}" aria-pressed="false">${PT[k].b[i]}</button>`).join('')}</div>`).join('')}</div></div><div class="rf"><button class="ver" id="ver">לוודא שוב</button><button class="cta" id="snd2">להגיש</button></div></div>`;
+  D.on=!D.chg;paint();$('ver').onclick=()=>{if(D.on&&!G.busy&&!paused()&&(!D.look||hlp())){D.look++;read(false)}};$('snd2').onclick=send;
+  $('pr').onclick=e=>{const b=e.target.closest('button');if(!b||D.st!='build'||paused())return;D.v[b.dataset.k]=+b.dataset.v;tone(520,.07,'sine',.1);paint()};
+  if(D.chg){D.chg=false;at(900,()=>{const i=rnd(D.c.length),o=D.c[i];let z;do z=cond(o.k);while(o.v!=null?z.v===o.v:o.f(z.v));D.c[i]=z;const h=$('rh');h.className='chg';h.textContent=$('live').textContent='רגע, שינוי! עכשיו רוצים: '+z.t;tone(880,.12,'square',.06);tone(660,.16,'square',.06,.12);at(hlp()?6000:4000,()=>{if($('rh')==h&&D.st=='build'){h.className='';h.textContent='בונים, עם השינוי'}});D.on=true;paint()})}};
+ const paint=()=>{const v=D.v;$('pre').innerHTML=mon({s:D.s,c:v.c??6,e:v.e??2,h:v.h||0,t:v.t||0,p:v.p||0,m:v.m||0,o:1});for(const b of $('pr').querySelectorAll('button'))b.setAttribute('aria-pressed',v[b.dataset.k]===+b.dataset.v);$('snd2').disabled=!D.on||D.rows.some(k=>v[k]==null);$('ver').disabled=!D.on||D.look>0&&!hlp()};
+ const send=()=>{if(D.st!='build'||G.busy||paused())return;D.st='done';const n=D.c.length,ok=D.c.filter(c=>c.f(D.v[c.k])).length;D.ok+=ok;D.all+=n;D.on=false;$('snd2').disabled=$('ver').disabled=true;
+  for(const c of D.c)for(const b of $('pr').querySelectorAll(`[data-k=${c.k}]`)){const v=+b.dataset.v,on=D.v[c.k]===v;if(c.f(v)&&(on||!c.f(D.v[c.k])))b.classList.add('good');else if(on)b.classList.add('bad')}
+  const h=$('rh');h.className='';if(ok==n){h.textContent='בדיוק מה שהזמינו!';hit(10*n,$('pre'))}else{h.textContent=`${ok} מתוך ${n} פרטים נכונים. הירוק הוא מה שביקשו`;miss($('pre'),'כמעט!')}
+  if(!G.over)rest(ok==n?1000:3200,deal)};
+ press(g,()=>{if(D.st=='done')G.adv?.()});
+ G.start=deal;G.stat=()=>`פרטים נכונים: ${D.ok} מתוך ${D.all}`}
+const SET=[club,odd,band,air,shadows,machine,recipe];
+addEventListener('keydown',e=>{if($('menu').open||$('ask').open||e.repeat)return;if(G?.key&&e.key=='ArrowRight')G.key(true);else if(G?.key&&e.key=='ArrowLeft')G.key(false);else if(e.key=='Escape'&&cur()!='home')$('back').click()});
+
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P}));
+if(!P.tested)stack=['home','hi'];show(false);if(hot?.ready)hot.ready(d=>{if(d?.P&&!G){P=fill(d.P);if(['home','hi'].includes(cur())){stack=P.tested?['home']:['home','hi'];show(false)}}});
+}
+</script></body></html>
