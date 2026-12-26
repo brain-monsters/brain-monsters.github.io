@@ -82,9 +82,9 @@ const url = "file:///" + path.resolve(process.argv[2] || path.join(__dirname, ".
   await p.waitForTimeout(200);
   ok("unexpected error shows the Hebrew message", await p.isVisible("#oops") && (await p.textContent("#oops")).includes("משהו השתבש"), null);
   ok("error details saved for diagnosis", ((await p.evaluate(() => localStorage.getItem("mon1_err"))) || "").includes("test boom"), null);
-  // dark-mode phones must not repaint the game (2026-12-26: Samsung turned yellow to brown, white to grey)
+  // dark-mode phones must not repaint the game (2026-12-26: Samsung turned yellow to brown, white to grey). The design is dark itself.
   const cs = await p.evaluate(() => ({ meta: document.querySelector('meta[name="color-scheme"]')?.content, css: getComputedStyle(document.documentElement).colorScheme }));
-  ok("browsers told not to repaint in dark mode", cs.meta === "light dark" && /light/.test(cs.css) && /dark/.test(cs.css), cs);
+  ok("browsers told not to repaint in dark mode", cs.meta === "dark" && cs.css === "dark", cs);
   ok("no leftover claude.ai hook", !(await p.content()).includes("claude?.hot"), null);
   await b.close();
   console.log(fails ? `\n${fails} FAILED` : "\nALL PASS");

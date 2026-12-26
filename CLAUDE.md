@@ -15,6 +15,14 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
   static file to everyone.
 - Hosting: GitHub Pages from `main`. Repo `brain-monsters/brain-monsters.github.io` (organization "brain-monsters", owner = the user). Live: https://brain-monsters.github.io/
 
+## Design ("Graphite & Sky", chosen by the user 2026-12-26)
+- Dark by design (also so phone dark modes never repaint it). All colors come from the tokens in `:root`:
+  `--bg` page, `--s1`/`--s2` surfaces, `--on` text, `--mu` muted text, `--ac` sky accent (buttons, progress),
+  `--ink` dark text on accent/light, `--line` = the thin white outline the user asked for on every button/card.
+- New UI uses these tokens, never new hard-coded colors. Each game keeps its own color only as the tile stripe (`--gc`)
+  and a faint tint of its game screen (`body[data-g]`).
+- Exception on purpose: the shadows game's answer cards stay light, because the shadow shapes are drawn dark.
+
 ## Map of the code (inside `index.html`)
 - `mon(m)` is the **only** function that draws a monster (SVG). Add looks there, never a second drawer.
 - `GM[]` = the 7 games (name, skill, how-to, per-level texts). `SET[]` = their builder functions, same order.
