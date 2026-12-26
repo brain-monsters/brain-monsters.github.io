@@ -14,9 +14,9 @@
 - [x] Removed window.claude.hot leftover
 - [x] smoke.js 23 checks ALL PASS; phone + desktop screenshots checked
 
-## Stage 2 - publish
-- [ ] Public GitHub repo ludavedmed-code/brain-monsters + GitHub Pages from main
-- [ ] Live check: page loads, no errors, same content as local
+## Stage 2 - publish (DONE 2026-12-26)
+- [x] Public GitHub repo ludavedmed-code/brain-monsters + GitHub Pages from main
+- [x] Live check: index/favicon/og identical to local (sha256, CR ignored); live browser: opening check plays, Rubik loads, no errors
 
 ## Stage 3 - game registry refactor (see plan file nifty-mapping-spark)
 - [ ] tests/logic.js snapshot before touching code
