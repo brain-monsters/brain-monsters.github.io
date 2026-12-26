@@ -51,10 +51,10 @@ main{min-height:0}.s{height:100%;display:grid;grid-template-rows:minmax(0,1fr) a
 .pb{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);border-radius:7px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,minmax(0,150px));gap:10px;align-content:center}
 /* --gc = the game's own color, shown as a stripe on the start edge */
-.tile{border-radius:24px;color:var(--on);background:var(--s1);border:1px solid var(--line);padding:12px 14px;position:relative;overflow:hidden;text-align:start;display:flex;flex-direction:column;align-items:flex-start;box-shadow:inset -6px 0 0 var(--gc),0 5px 0 #0005}.tile:active{transform:translateY(4px);box-shadow:inset -6px 0 0 var(--gc),0 1px 0 #0005}
-.tile:last-child,#goals .go6 button:last-child{grid-column:1/-1}.tile:last-child>span{width:26%}@media(max-height:720px){.tile{padding:8px 12px}.tile small{display:none}.tile strong{font-size:17px!important}.tile em{bottom:7px!important}}
-.tile strong{max-width:66%;font-weight:900;font-size:18px;line-height:1.05;position:relative;z-index:1}.tile small{color:var(--mu);font-size:14px;line-height:1.2;margin-top:3px;position:relative;z-index:1}
-.tile em{position:absolute;bottom:9px;inset-inline-start:12px;z-index:1;font-style:normal;font-weight:700;font-size:15px;background:rgba(0,0,0,.35);border-radius:10px;padding:2px 7px;display:flex;align-items:center;gap:3px}.tile em svg{width:17px;height:17px}
+.tile{border-radius:24px;color:var(--on);background:var(--s1);border:1px solid var(--line);padding:12px 14px;position:relative;overflow:hidden;text-align:start;display:block;box-shadow:inset -6px 0 0 var(--gc),0 5px 0 #0005}.tile:active{transform:translateY(4px);box-shadow:inset -6px 0 0 var(--gc),0 1px 0 #0005}
+.tile:last-child,#goals .go6 button:last-child{grid-column:1/-1}.tile:last-child>span{width:26%}@media(max-height:720px){.tile{padding:8px 12px}.tile small{font-size:12.5px}.tile strong{font-size:17px!important}}@media(max-height:690px){.tiles .tile small{display:none}}
+.tile strong{display:block;font-weight:900;font-size:18px;line-height:1.05;position:relative;z-index:1}.tile i{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ac);border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-top:5px;position:relative;z-index:1}.tile small{display:block;max-width:58%;color:var(--mu);font-size:13.5px;line-height:1.2;margin-top:4px;position:relative;z-index:1}
+.tile .tx{height:100%}.tile em{float:inline-end;margin:-3px 0 4px;margin-inline:12px -5px;position:relative;z-index:1;font-style:normal;font-weight:700;font-size:13px;background:rgba(0,0,0,.35);border-radius:10px;padding:1px 5px;display:flex;align-items:center;gap:2px}.tile em svg{width:14px;height:14px}
 .tile>span{position:absolute;inset:auto auto -7% -3%;width:42%;height:74%}.tile>span svg{width:100%;height:100%}.tile:hover>span{animation:bob .5s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-7px) rotate(3deg)}}
 </style>
@@ -216,19 +216,19 @@ const STAR=(on,d=0)=>`<svg width="22" height="22" viewBox="0 0 24 24" class="sta
 const ALB=[['פלופ',{c:3,s:0,e:1,m:0}],['זוזו',{c:4,s:1,e:2,m:1,h:1}],['גרגר',{c:1,s:2,e:3,m:1,o:1}],['בלופי',{c:2,s:3,e:2,m:2,t:1}],['קוצי',{c:0,s:0,e:2,m:3,h:1,p:1}],['ציפצי',{c:5,s:1,e:1,m:1,t:1}],['מוקי',{c:1,s:3,e:1,m:2,h:1}],['טוטי',{c:4,s:2,e:3,m:0,p:1}],['שנצי',{c:3,s:1,e:3,m:1,h:1,o:1}],['דובלה',{c:2,s:0,e:3,m:0,h:1,p:1}],['פיצי',{c:0,s:3,e:1,m:1,t:1,p:1}],['המלך בומבה',{c:5,s:2,e:3,m:1,h:1,t:1,o:1}]];
 
 const GM=[
- {n:'מועדון המפלצות',sh:'מכניסים רק את מי שמתאים לשלט.',k:'גמישות',how:'מחליקים ימינה מי שמתאים לשלט, ושמאלה מי שלא. שימו לב: השלט מתחלף.',m:{c:4,s:0,e:2,m:1,h:1,t:1,o:1},
+ {n:'מועדון המפלצות',sh:'מכניסים רק את מי שמתאים לשלט.',k:'גמישות',b:'לעבור מהר בין משימות',how:'מחליקים ימינה מי שמתאים לשלט, ושמאלה מי שלא. שימו לב: השלט מתחלף.',m:{c:4,s:0,e:2,m:1,h:1,t:1,o:1},
   tw:['נכנסים רק מי שמתאים לשלט','השלט מתחלף מהר יותר','זהירות, יש שלטים עם ״בלי״ ו״לא״','יותר מהר, יותר החלפות','שני תנאים בשלט אחד','הכול ביחד, במלוא המהירות']},
- {n:'המתחזה',sh:'מוצאים את המפלצת השונה.',k:'דיוק',how:'כולם נראים אותו דבר, חוץ מאחד. מצאו אותו לפני שנגמר הזמן.',m:{c:3,s:2,e:3,m:1},
+ {n:'המתחזה',sh:'מוצאים את המפלצת השונה.',k:'דיוק',b:'לשים לב לפרטים',how:'כולם נראים אותו דבר, חוץ מאחד. מצאו אותו לפני שנגמר הזמן.',m:{c:3,s:2,e:3,m:1},
   tw:['אחד מהם לא כמו כולם','יותר מפלצות, אותו מתחזה','בודקים קרניים ופה','גם כתמים ועיניים שמביטות הצידה','ההבדלים קטנים מאוד','25 מפלצות. עיני נץ בלבד']},
- {n:'להקת המפלצות',sh:'חוזרים על המנגינה.',k:'זיכרון',how:'המפלצות שרות לפי הסדר. חזרו אחריהן, והמנגינה מתארכת בכל פעם.',m:{c:2,s:3,e:2,m:2,h:1},
+ {n:'להקת המפלצות',sh:'חוזרים על המנגינה.',k:'זיכרון',b:'להחזיק כמה דברים בראש',how:'המפלצות שרות לפי הסדר. חזרו אחריהן, והמנגינה מתארכת בכל פעם.',m:{c:2,s:3,e:2,m:2,h:1},
   tw:['שלוש זמרות, מנגינה קצרה','המנגינה מתארכת','נוספה זמרת רביעית','אותן זמרות, קצב מהיר יותר','חמש זמרות','לפעמים חוזרים מהסוף. נגיד מראש']},
- {n:'אף אחד לא נופל',sh:'מקפיצים לפני שהן נופלות.',k:'ריבוי משימות',how:'לוחצים על מפלצת כדי להקפיץ אותה. ככל שמצילים נמוך יותר, מרוויחים יותר.',m:{c:0,s:0,e:1,m:2,h:1},
+ {n:'אף אחד לא נופל',sh:'מקפיצים לפני שהן נופלות.',k:'ריבוי משימות',b:'לנהל כמה דברים יחד',how:'לוחצים על מפלצת כדי להקפיץ אותה. ככל שמצילים נמוך יותר, מרוויחים יותר.',m:{c:0,s:0,e:1,m:2,h:1},
   tw:['שלוש מפלצות באוויר','מהר יותר, ולא לגעת בכדור הקוצני','ארבע באוויר, והקוצני חוזר','ארבע, קצת מהר יותר','חמש. לנשום עמוק','שש מפלצות']},
- {n:'צללים',sh:'מוצאים את הצל שמתאים, גם כשהוא מסובב.',k:'ראייה מרחבית',how:'איזה צל שייך למפלצת? הצל הנכון זהה בצורה, אבל מסובב. זהירות מצללים הפוכים כמו במראה.',m:{c:1,s:3,e:2,m:0},
+ {n:'צללים',sh:'מוצאים את הצל שמתאים, גם כשהוא מסובב.',k:'ראייה מרחבית',b:'לסובב צורות בדמיון',how:'איזה צל שייך למפלצת? הצל הנכון זהה בצורה, אבל מסובב. זהירות מצללים הפוכים כמו במראה.',m:{c:1,s:3,e:2,m:0},
   tw:['שני צללים, צורות פשוטות','שלושה צללים מסובבים','מפלצות ארוכות יותר','זהירות: אחד מהם הפוך כמו במראה','עכשיו גם סיבובים באלכסון','צורות גדולות והבדלים קטנים']},
- {n:'המכונה המסתורית',sh:'מגלים לבד מה כל כפתור עושה.',k:'למידה מהירה',how:'אף אחד לא יודע מה הכפתורים עושים. לוחצים, מגלים, והופכים את המפלצת למה שהזמינו.',m:{c:5,s:2,e:1,m:1,h:1},
+ {n:'המכונה המסתורית',sh:'מגלים לבד מה כל כפתור עושה.',k:'למידה מהירה',b:'לגלות חוקים חדשים מהר',how:'אף אחד לא יודע מה הכפתורים עושים. לוחצים, מגלים, והופכים את המפלצת למה שהזמינו.',m:{c:5,s:2,e:1,m:1,h:1},
   tw:['שני כפתורים. מה הם עושים?','שלושה כפתורים','המכונה מתבלבלת ומחליפה תפקידים','ארבעה כפתורים','יש כפתור שעושה שני דברים','חמישה כפתורים ושני כפולים']},
- {n:'המתכון של המפלצת',sh:'זוכרים הוראה ובונים לפיה.',k:'הבנת הוראות',how:'קוראים את ההזמנה, היא נעלמת, ואז בונים את המפלצת. לא בטוחים? אפשר לוודא שוב.',m:{c:2,s:2,e:2,m:1,t:1},
+ {n:'המתכון של המפלצת',sh:'זוכרים הוראה ובונים לפיה.',k:'הבנת הוראות',b:'לבצע הוראות מורכבות',how:'קוראים את ההזמנה, היא נעלמת, ואז בונים את המפלצת. לא בטוחים? אפשר לוודא שוב.',m:{c:2,s:2,e:2,m:1,t:1},
   tw:['הזמנה עם שני פרטים','שלושה פרטים','שימו לב למילה ״לא״','ארבעה פרטים במשפט אחד','ההזמנה משתנה באמצע','חמישה פרטים, וגם שינוי']}];
 const TIPS=[['אמרו את השלט בלב לפני כל מפלצת','כשהשלט מתחלף, עצרו לרגע','חפשו רק את הפרט שבשלט'],['סרקו שורה אחרי שורה, בלי לקפוץ','בחרו פרט אחד ובדקו אותו אצל כולן','קודם עיניים, אחר כך פה'],['חלקו את המנגינה לשלישיות','תנו לכל זמרת שם קצר','לוו כל צליל עם האצבע'],['חפשו תמיד מי הכי נמוכה','הקפצה אחת מספיקה, ועוברים לבאה','המבט במרכז, לא על מפלצת אחת'],['בחרו בליטה אחת ועקבו רק אחריה','ספרו מהעיניים עד הפנייה','בדקו לאיזה צד פונים, ימינה או שמאלה'],['לחצו על כל כפתור פעם אחת','אמרו בקול מה השתנה','מצאו קודם מה שונה בין שתי המפלצות'],['חזרו על ההזמנה במילים שלכם','ספרו כמה פרטים יש לפני שממשיכים','דמיינו את המפלצת כשהיא מוכנה']];
 const LIFE=[
@@ -282,7 +282,7 @@ function show(focus=true){
  if(s=='home'){
   const n=got(),t=total();
   $('pT').textContent=n<12?`עוד ${(n+1)*5-t} כוכבים למפלצת חדשה`:'כל המפלצות נאספו';$('pB').style.width=(n<12?(t%5)*20:100)+'%';$('pM').innerHTML=mon(ALB[Math.min(n,11)][1]);$('pM').className=n<12?'lock':'';
-  $('tiles').innerHTML=GM.map((g,i)=>`<button class="tile" data-g="${i}" style="--gc:${BG[i]}"><strong>${g.n}</strong><small>${g.k}</small><em>${P.st[i].reduce((a,b)=>a+b,0)}/18 ${STAR(1)}</em><span>${mon(g.m)}</span></button>`).join('');
+  $('tiles').innerHTML=GM.map((g,i)=>`<button class="tile" data-g="${i}" style="--gc:${BG[i]}"><div class="tx"><em>${P.st[i].reduce((a,b)=>a+b,0)}/18 ${STAR(1)}</em><strong>${g.n}</strong><i>${g.k}</i><small>${g.b}</small></div><span>${mon(g.m)}</span></button>`).join('');
   $('start').textContent=P.tested==1?'לאימון של היום':'למבדק הפתיחה'}
  if(s=='levels'){$('lI').textContent=g.how;const nx=nextLv(gm);
   $('lg').innerHTML=[0,1,2,3,4,5].map(i=>{const f=free(i);return `<button class="lv ${f&&i==nx?'next':''}" data-l="${i}" aria-disabled="${!f}" aria-label="רמה ${i+1}, ${f?P.st[gm][i]+' מתוך 3 כוכבים':'נעולה'}"><b>${i+1}</b>${f?`<span class="stars">${[0,1,2].map(k=>STAR(k<P.st[gm][i])).join('')}</span>`:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</button>`}).join('');

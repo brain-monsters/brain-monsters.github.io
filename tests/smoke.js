@@ -16,6 +16,8 @@ const url = "file:///" + path.resolve(process.argv[2] || path.join(__dirname, ".
   ok("first visit opens the welcome screen", await p.isVisible("#hi"), await p.title());
   await p.click("#hiNo");
   ok("home shows 7 game tiles", (await p.$$(".tile")).length === 7, (await p.$$(".tile")).length);
+  const sk = await p.$$eval(".tile", ts => ts.map(t => [(t.querySelector("i") || {}).textContent, (t.querySelector("small") || {}).textContent]));
+  ok("every tile shows its skill and what it improves", sk.every(([k, b]) => k && b && b !== "undefined"), sk);
 
   for (let g = 0; g < 7; g++) {
     await p.click(`.tile[data-g="${g}"]`);
