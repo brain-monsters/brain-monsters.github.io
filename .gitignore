@@ -3,3 +3,4 @@ screens/
 *.tmp.png
 node_modules/
 .env*
+tests/shots/
