@@ -1,7 +1,17 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <title>מפלצות בראש</title>
-<meta name="claude:search" content="Playable Hebrew mobile brain-training arcade with fourteen quick games in eight skill categories, an opening check, a personal training plan, progress tracking and help that grows when a round is hard, starring little cartoon monsters: a swipe-to-sort club door with changing rules, a spot-the-odd-one-out grid, a repeat-the-melody band a balloon juggling game, a rotated-shadow matching puzzle a mystery machine whose buttons must be figured out, a build-from-instructions recipe game, a sinking-island strategy duel, a plan-ahead ice sliding maze, a fenced trail to draw, a house-planning puzzle with rooms and furniture, a monster crowd to search, a pairs memory card game and a pick-up-where-you-left-off interruption game. Also has a small daily diary of instructions missed. Bright flat colours, combos, hearts, stars and a monster collection. Also: focus game, memory game, Simon, attention training.">
+<meta name="description" content="14 משחקונים קצרים עם מפלצות מצוירות לאימון זיכרון, ריכוז, גמישות מחשבתית, חשיבה אסטרטגית והבנת הוראות. מבדק פתיחה, תוכנית אימונים אישית ומעקב התקדמות. בחינם, בלי הרשמה.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="מפלצות בראש: אימון מוח קצר וכיפי">
+<meta property="og:description" content="14 משחקונים קצרים עם מפלצות מצוירות לאימון זיכרון, ריכוז, גמישות מחשבתית, חשיבה אסטרטגית והבנת הוראות. מבדק פתיחה, תוכנית אימונים אישית ומעקב התקדמות. בחינם, בלי הרשמה.">
+<meta property="og:url" content="https://brain-monsters.github.io/">
+<meta property="og:image" content="https://brain-monsters.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
@@ -38,12 +48,14 @@
 <section class="s" id="prog2" hidden><div id="pgB"></div><p class="note" id="pgN"></p><button class="cta" id="pgGo"></button></section>
 <section class="s" id="album" hidden><div class="al" id="al"></div><button class="cta" data-n>לאסוף עוד כוכבים</button></section>
 <section class="s" id="how" hidden><div id="hw"></div><button class="cta" data-n>לשחק</button></section>
-<section class="s" id="settings" hidden><div class="card"><label class="set"><span>צלילים</span><input type="checkbox" id="snd"></label><label class="set"><span>קצב רגוע<span>יותר זמן בכל המשחקים</span></span><input type="checkbox" id="calm"></label><label class="set"><span>כל הרמות פתוחות<span>לבדיקת האב־טיפוס</span></span><input type="checkbox" id="open"></label></div><div class="foot"><button class="cta" id="done">סיום</button><button class="alt" id="reset">איפוס ההתקדמות</button></div></section>
+<section class="s" id="settings" hidden><div class="card"><label class="set"><span>צלילים</span><input type="checkbox" id="snd"></label><label class="set"><span>קצב רגוע<span>יותר זמן בכל המשחקים</span></span><input type="checkbox" id="calm"></label><label class="set" id="devOpen" hidden><span>כל הרמות פתוחות<span>לבדיקת האב־טיפוס</span></span><input type="checkbox" id="open"></label></div><div class="foot"><button class="cta" id="done">סיום</button><button class="alt" id="reset">איפוס ההתקדמות</button></div></section>
 </main></div>
 
 <dialog id="menu" aria-label="תפריט"><button class="ico" id="mx" aria-label="סגירת התפריט" style="margin-inline-start:auto"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><nav id="nav"></nav></dialog>
 <dialog id="ask" aria-labelledby="aH"><h2 id="aH"></h2><p id="aP"></p><button class="cta" id="aNo"></button><button class="alt" id="aYes"></button></dialog>
 
+<div id="oops" role="alertdialog" aria-labelledby="oH" hidden><div><h2 id="oH">משהו השתבש</h2><p>ההתקדמות שלכם שמורה. רעננו את הדף כדי להמשיך לשחק.</p><button class="cta" onclick="location.reload()">לרענן</button><button class="alt" onclick="this.closest('#oops').hidden=true">לנסות להמשיך</button></div></div>
+<script src="js/safety.js"></script>
 <!-- core: shared by everything -->
 <script src="js/art.js"></script>
 <script src="js/registry.js"></script>

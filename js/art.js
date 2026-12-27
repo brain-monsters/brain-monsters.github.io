@@ -27,6 +27,29 @@ window.MB = window.MB || {};
     "M32 24H68Q84 24 84 40V76Q84 90 70 90H30Q16 90 16 76V40Q16 24 32 24Z",
     "M50 20C74 20 82 40 82 60V91L71 83 61 91 50 83 39 91 29 83 18 91V60C18 40 26 20 50 20Z",
   ];
+  /* Samsung Internet's dark mode repaints every site and ignores color-scheme. It squeezes small drawn
+     shapes to mid-grey (pupils, spots, mouth vanish) but keeps LARGE HTML backgrounds dark. So on Samsung
+     (or with ?hd to test) those details are painted as HTML backgrounds inside the drawing. Measured on a
+     real phone, colortest pages 2-6, 2026-12-26. Other browsers draw exactly as before. */
+  const HD = /SamsungBrowser/.test(navigator.userAgent) || /[?&]hd\b/.test(location.search);
+  const FO = (x, y, w, h, css) =>
+    `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" style="width:100%;height:100%;${css}"></div></foreignObject>`;
+  const DOTS = (d) =>
+    d.length
+      ? FO(
+          4,
+          -14,
+          92,
+          112,
+          "background:" +
+            d
+              .map(
+                ([x, y, rx, ry, c]) =>
+                  `radial-gradient(${rx}px ${ry}px at ${(x - 4).toFixed(2)}px ${(y + 14).toFixed(2)}px,${c} 92%,transparent 100%)`,
+              )
+              .join(","),
+        )
+      : "";
   function mon(m, inner) {
     const [c, d] = COL[m.c],
       s = m.s || 0,
@@ -36,6 +59,7 @@ window.MB = window.MB || {};
       e = m.e || 2,
       dx = (m.l || 0) * 4;
     const horn = `<path d="M${42 - w} ${t + 16}Q${38 - w} ${t - 10} ${47 - w} ${t - 15}Q${48 - w} ${t - 3} ${61 - w} ${t + 4}Z" fill="#fff1cf" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`;
+    const dots = [];
     const ey =
       e == 1
         ? [[50, 46, 14]]
@@ -51,11 +75,14 @@ window.MB = window.MB || {};
             ];
     const mo = [
       `<path d="M38 66Q50 78 62 66" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
-      `<path d="M34 64H66Q64 82 50 82T34 64Z" fill="${K}"/><path d="M40 64h7v6h-7z${m.o ? "M53 64h7v6h-7z" : ""}" fill="#fff"/>`,
-      `<ellipse cx="50" cy="71" rx="6" ry="7" fill="${K}"/>`,
+      (HD
+        ? FO(34, 64, 32, 18, `border-radius:0 0 16px 16px/0 0 18px 18px;background:${K}`)
+        : `<path d="M34 64H66Q64 82 50 82T34 64Z" fill="${K}"/>`) +
+        `<path d="M40 64h7v6h-7z${m.o ? "M53 64h7v6h-7z" : ""}" fill="#fff"/>`,
+      HD ? "" : `<ellipse cx="50" cy="71" rx="6" ry="7" fill="${K}"/>`,
       `<path d="M39 73Q50 64 61 73" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
     ][m.m || 0];
-    const g = `<ellipse cx="35" cy="91" rx="10" ry="5" fill="${d}"/><ellipse cx="65" cy="91" rx="10" ry="5" fill="${d}"/>${m.h ? horn + `<g transform="matrix(-1 0 0 1 100 0)">${horn}</g>` : ""}<path d="${BODY[s]}" fill="${d}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="${BODY[s]}" transform="translate(1.5 2.5) scale(.93)" fill="${c}"/>${m.p ? `<g fill="${d}"><circle cx="28" cy="70" r="5"/><circle cx="73" cy="64" r="4"/><circle cx="70" cy="76" r="5"/></g>` : ""}${ey.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${x + (dx * r) / 10}" cy="${y + 1}" r="${r * 0.48}" fill="${K}"/>`).join("")}${mo}${m.t ? `<path d="M36 ${t + 5}L51 ${t - 22} 64 ${t + 5}Q50 ${t + 11} 36 ${t + 5}Z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M42 ${t - 5}l16-2M39 ${t + 1}l23-1" stroke="#ff4fa8" stroke-width="4"/><circle cx="51" cy="${t - 21}" r="4.5" fill="#ff4fa8" stroke="${K}" stroke-width="2.5"/>` : ""}`;
+    const g = `<ellipse cx="35" cy="91" rx="10" ry="5" fill="${d}"/><ellipse cx="65" cy="91" rx="10" ry="5" fill="${d}"/>${m.h ? horn + `<g transform="matrix(-1 0 0 1 100 0)">${horn}</g>` : ""}<path d="${BODY[s]}" fill="${d}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="${BODY[s]}" transform="translate(1.5 2.5) scale(.93)" fill="${c}"/>${m.p ? (HD ? (dots.push([28, 70, 5, 5, d], [73, 64, 4, 4, d], [70, 76, 5, 5, d]), "") : `<g fill="${d}"><circle cx="28" cy="70" r="5"/><circle cx="73" cy="64" r="4"/><circle cx="70" cy="76" r="5"/></g>`) : ""}${ey.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="2.5"/>${HD ? (dots.push([x + (dx * r) / 10, y + 1, r * 0.48, r * 0.48, K]), "") : `<circle cx="${x + (dx * r) / 10}" cy="${y + 1}" r="${r * 0.48}" fill="${K}"/>`}`).join("")}${mo}${HD ? DOTS(m.m == 2 ? [...dots, [50, 71, 6, 7, K]] : dots) : ""}${m.t ? `<path d="M36 ${t + 5}L51 ${t - 22} 64 ${t + 5}Q50 ${t + 11} 36 ${t + 5}Z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M42 ${t - 5}l16-2M39 ${t + 1}l23-1" stroke="#ff4fa8" stroke-width="4"/><circle cx="51" cy="${t - 21}" r="4.5" fill="#ff4fa8" stroke="${K}" stroke-width="2.5"/>` : ""}`;
     return inner ? g : `<svg viewBox="4 -14 92 112" aria-hidden="true">${g}</svg>`;
   }
   const some = () => ({

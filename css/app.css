@@ -1262,3 +1262,33 @@ dialog::backdrop {
   background: var(--sun);
   color: var(--ink);
 }
+/* the safety-net window (js/safety.js) */
+#oops {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 12, 16, 0.75);
+  padding: 20px;
+}
+#oops[hidden] {
+  display: none !important;
+}
+#oops div {
+  background: var(--s1);
+  color: var(--on);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 24px 20px 16px;
+  width: min(350px, 100%);
+  text-align: center;
+}
+#oops h2 {
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+#oops p {
+  margin-bottom: 16px;
+}

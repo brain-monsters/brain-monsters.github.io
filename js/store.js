@@ -29,6 +29,8 @@
     calm: false,
     open: false,
   });
+  /* the "all levels open" switch is a testing tool: it only counts with ?dev in the address */
+  const DEV = /[?&]dev\b/.test(location.search);
   /* progress from before games had ids: lists in this fixed order */
   const IDS = ["club", "odd", "band", "air", "shadows", "machine", "recipe"],
     CATS = ["flex", "detail", "memory", "multi", "space", "learn", "orders"];
@@ -85,7 +87,7 @@
     total: () => Object.values(S.P.g).reduce((a, g) => a + (g.st || []).reduce((x, y) => x + y, 0), 0),
     free(id, i) {
       const g = S.g(id);
-      return S.P.open || i <= Math.max(2, g.lvl) || g.st[i - 1] > 0 || g.st[i - 2] == 3 || (i == 6 && g.st[2] > 0);
+      return (DEV && S.P.open) || i <= Math.max(2, g.lvl) || g.st[i - 1] > 0 || g.st[i - 2] == 3 || (i == 6 && g.st[2] > 0);
     },
     /* a category's level is the average of its games that were really played or checked */
     cat(c) {
