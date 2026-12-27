@@ -55,7 +55,36 @@
     });
     return z;
   }
-  const load = (p) => (!p || typeof p != "object" ? P0() : p.v == 2 ? { ...P0(), ...p } : p.st ? old(p) : P0());
+  /* a saved value is kept only if it has the same kind as the default (a list of 7 numbers stays one),
+     so a damaged or hand-edited save cannot break a screen: anything else falls back to the default */
+  const kind = (v) => (v === null ? "null" : Array.isArray(v) ? "list" : typeof v);
+  const fit = (def, x) => {
+    const z = def;
+    if (!x || kind(x) != "object") return z;
+    for (const k in def) {
+      const v = x[k],
+        d = def[k];
+      if (k == "base") z[k] = typeof v == "number" ? v : null;
+      else if (kind(d) == "list" && d.length == 7)
+        z[k] = kind(v) == "list" && v.length == 7 && v.every((n) => typeof n == "number") ? v : d;
+      else if (kind(v) == kind(d)) z[k] = v;
+    }
+    return z;
+  };
+  function clean(p) {
+    const z = fit(P0(), p);
+    z.v = 2;
+    z.goals = z.goals.filter((c) => typeof c == "string");
+    z.log = z.log.filter((x) => kind(x) == "object");
+    z.days = z.days.filter((d) => typeof d == "string");
+    z.g = Object.fromEntries(
+      Object.entries(z.g)
+        .filter(([, g]) => kind(g) == "object")
+        .map(([id, g]) => [id, fit(G0(), g)]),
+    );
+    return z;
+  }
+  const load = (p) => (!p || typeof p != "object" ? P0() : p.v == 2 ? clean(p) : p.st ? old(p) : P0());
   const read = (k) => {
     try {
       return JSON.parse(localStorage.getItem(k) || "null");
@@ -87,7 +116,9 @@
     total: () => Object.values(S.P.g).reduce((a, g) => a + (g.st || []).reduce((x, y) => x + y, 0), 0),
     free(id, i) {
       const g = S.g(id);
-      return (DEV && S.P.open) || i <= Math.max(2, g.lvl) || g.st[i - 1] > 0 || g.st[i - 2] == 3 || (i == 6 && g.st[2] > 0);
+      return (
+        (DEV && S.P.open) || i <= Math.max(2, g.lvl) || g.st[i - 1] > 0 || g.st[i - 2] == 3 || (i == 6 && g.st[2] > 0)
+      );
     },
     /* a category's level is the average of its games that were really played or checked */
     cat(c) {
