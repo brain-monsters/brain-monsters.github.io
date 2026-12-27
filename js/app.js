@@ -19,8 +19,7 @@
     replay = false,
     day = 0,
     onYes = null;
-  const HEX = "#ffc928",
-    CHEER = ["אתם בדרך הנכונה", "יופי של ניסיון", "כל סיבוב מלמד משהו", "ממשיכים, צעד אחר צעד"];
+  const CHEER = ["אתם בדרך הנכונה", "יופי של ניסיון", "כל סיבוב מלמד משהו", "ממשיכים, צעד אחר צעד"];
   const TT = {
     home: "מפלצות בראש",
     album: "האוסף שלי",
@@ -53,7 +52,7 @@
   const cur = () => stack[stack.length - 1],
     lname = (i) => (i == 6 ? "ללא סוף" : "רמה " + (i + 1)),
     got = () => Math.min(ALB.length, Math.floor(S.total() / 5)),
-    color = (g) => R.cat(g.cat).color;
+    tint = (g) => R.cat(g.cat).bg;
   const checks = () => R.cats.map((c) => R.of(c.id).find((g) => g.test)).filter(Boolean);
 
   /* lays out any number of items: as many as fit the screen, the rest on further pages */
@@ -123,7 +122,7 @@
         $("tiles"),
         R.cats.map((c) => {
           const g = R.of(c.id);
-          return `<button class="tile" data-c="${c.id}" style="background:${c.color}"><strong>${c.n}</strong><small>${g.map((x) => x.n).join(", ")}</small><em>${g.reduce((a, x) => a + S.stars(x.id), 0)}/${g.length * 18} ${STAR(1)}</em><span>${mon(c.mon)}</span></button>`;
+          return `<button class="tile" data-c="${c.id}" style="--gc:${c.color}"><strong>${c.n}</strong><small>${g.map((x) => x.n).join(", ")}</small><em>${g.reduce((a, x) => a + S.stars(x.id), 0)}/${g.length * 18} ${STAR(1)}</em><span>${mon(c.mon)}</span></button>`;
         }),
         { cols: 2, min: 76, max: 150 },
       );
@@ -243,7 +242,7 @@
             c.mon,
             `<span><b>${c.n}</b><small>רמה ${v + 1}${d > 0 ? ` <bdi dir="ltr" style="color:var(--ok);font-weight:900">+${d}</bdi>` : ""}</small><div class="seg">${[0, 1, 2, 3, 4, 5].map((k) => `<i class="${k <= v ? "on" : ""} ${b == k ? "b" : ""}"></i>`).join("")}</div></span>`,
             l.length > 1
-              ? `<svg class="sp" viewBox="-3 -3 58 34" aria-hidden="true"><polyline points="${l.map((y, x) => ((x / (l.length - 1)) * 52).toFixed(1) + "," + (28 - (y / 5) * 28).toFixed(1)).join(" ")}" fill="none" stroke="#0c8a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+              ? `<svg class="sp" viewBox="-3 -3 58 34" aria-hidden="true"><polyline points="${l.map((y, x) => ((x / (l.length - 1)) * 52).toFixed(1) + "," + (28 - (y / 5) * 28).toFixed(1)).join(" ")}" fill="none" stroke="#3DBE7C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`
               : undefined,
           );
         }),
@@ -348,7 +347,9 @@
       check = null;
     }
     document.body.classList.toggle("game", inGame);
-    document.body.style.setProperty("--bg", inGame ? color(game) : HEX);
+    /* in a game: graphite with a hint of its category's color; elsewhere the page color from css */
+    if (inGame && tint(game)) document.body.style.setProperty("--bg", tint(game));
+    else document.body.style.removeProperty("--bg");
     cat = game.cat;
     $("back").hidden = s == "home";
     $("ttl").textContent = TT[s] || "";

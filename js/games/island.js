@@ -108,10 +108,10 @@
     up: 1,
     css: `
 .isl{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;text-align:center}.isl h2{font-size:19px;font-weight:900;min-height:30px;line-height:1.2}
-.sea{background:#1b87c9;border-radius:26px;display:grid;place-content:center;gap:6px;min-height:0;overflow:hidden}
+.sea{background:#1b6fa6;border:1px solid var(--line);border-radius:26px;display:grid;place-content:center;gap:6px;min-height:0;overflow:hidden}
 .sea button{border-radius:14px;background:#ffe2a0;box-shadow:0 5px 0 #c9923a;position:relative;display:grid;place-items:center;font-weight:900;font-size:19px;color:#6b4708}
 .sea button:disabled{cursor:default}.sea .gone{background:#ffffff1c;box-shadow:none}.sea .now{animation:sink .45s ease-in}@keyframes sink{from{background:#ffe2a0;transform:none}to{background:#ffffff1c;transform:scale(.35) rotate(14deg)}}
-.sea .can{background:var(--sun);outline:4px solid #1d1238;outline-offset:-4px}.sea .cut{outline:3px dashed #a8321a;outline-offset:-5px}.sea svg{width:88%;height:88%;pointer-events:none}.sea .step svg{animation:pop .22s}
+.sea .can{background:#ffc928;outline:4px solid #1d1238;outline-offset:-4px}.sea .cut{outline:3px dashed #a8321a;outline-offset:-5px}.sea svg{width:88%;height:88%;pointer-events:none}.sea .step svg{animation:pop .22s}
 .vs{display:flex;justify-content:space-between;font-weight:700;font-size:15px}`,
     start(G) {
       const { $, at, rest, press, hit, miss, K, hlp, paused, tone } = G.kit,

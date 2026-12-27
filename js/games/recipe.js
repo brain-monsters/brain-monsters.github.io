@@ -85,11 +85,11 @@
     test: 5,
     css: `
 .rec{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px}.rec .cta{min-height:52px}
-.say{background:#fff;color:var(--ink);border-radius:26px;padding:18px 20px;align-self:center;font-size:21px;font-weight:700;line-height:1.4;position:relative;text-wrap:balance}.say small{display:block;font-size:15px;font-weight:500;color:#5b5078;margin-bottom:4px}.say b{color:#b42c12;font-weight:900}.say p{padding:3px 0}
-.rb{display:grid;grid-template-rows:auto minmax(60px,1fr) auto;gap:8px}.rb h2{font-size:17px;font-weight:900;text-align:center;min-height:42px;line-height:1.25;display:grid;place-items:center;border-radius:14px;padding:3px 10px}.rb h2.chg{background:var(--sun);color:var(--ink);animation:pop .25s}
+.say{background:var(--s1);color:var(--on);border:1px solid var(--line);border-radius:26px;padding:18px 20px;align-self:center;font-size:21px;font-weight:700;line-height:1.4;position:relative;text-wrap:balance}.say small{display:block;font-size:15px;font-weight:500;color:var(--mu);margin-bottom:4px}.say b{color:#FF9E8A;font-weight:900}.say p{padding:3px 0}
+.rb{display:grid;grid-template-rows:auto minmax(60px,1fr) auto;gap:8px}.rb h2{font-size:17px;font-weight:900;text-align:center;min-height:42px;line-height:1.25;display:grid;place-items:center;border-radius:14px;padding:3px 10px}.rb h2.chg{background:var(--ac);color:var(--ink);animation:pop .25s}
 #pre{display:grid;place-items:center;min-height:0}#pre svg{height:100%;max-height:190px}
-.pr{display:grid;gap:6px}.pr>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.pr button{min-height:44px;border-radius:13px;background:#ffe9cf;color:var(--ink);font-weight:700;font-size:15px;border:3px solid transparent;line-height:1.1}.pr [aria-pressed=true]{background:var(--sun);border-color:var(--ink)}.pr .good{background:#a5ebbd;border-color:#0c8a4d}.pr .bad{background:#ffab9c;border-color:#fff}
-.rf{display:grid;grid-template-columns:auto 1fr;gap:10px}.rf .ver{border-radius:18px;background:#0004;font-weight:700;padding:0 16px}.rec button:disabled{opacity:.45;cursor:default}`,
+.pr{display:grid;gap:6px}.pr>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.pr button{min-height:44px;border-radius:13px;background:var(--s1);color:var(--on);font-weight:700;font-size:15px;border:1px solid var(--line);line-height:1.1}.pr [aria-pressed=true]{background:var(--ac);color:var(--ink);border-color:#fff}.pr .good{background:#a5ebbd;color:var(--ink);border-color:#0c8a4d}.pr .bad{background:#ffab9c;color:var(--ink);border-color:#fff}
+.rf{display:grid;grid-template-columns:auto 1fr;gap:10px}.rf .ver{border-radius:18px;background:var(--s1);border:1px solid var(--line);font-weight:700;padding:0 16px}.rec button:disabled{opacity:.45;cursor:default}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,
         lv = G.lv;

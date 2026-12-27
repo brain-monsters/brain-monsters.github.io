@@ -85,8 +85,8 @@
     endlessStep: 12 /* progress is seconds in the air */,
     hard: (G) => `החזקתם אותן באוויר ${Math.round(G.prog)} שניות`,
     css: `
-.air{height:100%;position:relative;border-radius:24px;background:linear-gradient(#7fd0ff,#d9f3ff 82%);overflow:hidden}.air::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:conic-gradient(from 149deg at 50% 0,#14213f 62deg,#0000 0) 0 0/26px 22px repeat-x}
-.air button{position:absolute;top:0;left:0;touch-action:none}.air button svg{width:100%;height:100%;pointer-events:none;overflow:visible}.air .nx::before{content:"";position:absolute;inset:38% -5px -5px;border:4px solid #1d1238;border-radius:22px;background:#ffc92899;z-index:-1}`,
+.air{height:100%;position:relative;border-radius:24px;background:linear-gradient(#24344d,#3b5878 82%);border:1px solid var(--line);overflow:hidden}.air::after{content:"";position:absolute;inset:auto 0 0;height:22px;background:conic-gradient(from 149deg at 50% 0,#14213f 62deg,#0000 0) 0 0/26px 22px repeat-x}
+.air button{position:absolute;top:0;left:0;touch-action:none}.air button svg{width:100%;height:100%;pointer-events:none;overflow:visible}.air .nx::before{content:"";position:absolute;inset:38% -5px -5px;border:3px solid #fff;border-radius:22px;background:rgba(108,199,255,.45);z-index:-1}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,
         lv = G.lv;

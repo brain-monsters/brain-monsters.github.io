@@ -76,8 +76,8 @@
     goals: [6, 8, 6, 8, 8, 10],
     css: `
 .prs{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;text-align:center}.prs h2{font-size:19px;font-weight:900;min-height:28px}
-.drs{display:grid;gap:8px;place-content:center}.drs button{border-radius:18px;background:#8c1f0e;box-shadow:0 5px 0 #0004;display:grid;place-items:center;overflow:hidden}
-.drs svg{width:90%;height:90%;pointer-events:none}.drs .op{background:#fff3c4;animation:fl .2s}@keyframes fl{from{transform:scaleX(.1)}}.drs .ok{background:#bdf0cb;box-shadow:none;opacity:.55}`,
+.drs{display:grid;gap:8px;place-content:center}.drs button{border-radius:18px;background:var(--s1);border:1px solid var(--line);box-shadow:0 5px 0 #0004;display:grid;place-items:center;overflow:hidden}
+.drs svg{width:90%;height:90%;pointer-events:none}.drs .op{background:var(--ac);animation:fl .2s}@keyframes fl{from{transform:scaleX(.1)}}.drs .ok{background:#7CCF98;box-shadow:none;opacity:.55}`,
     start(G) {
       const { $, at, rest, press, hit, miss, K, hlp, slow, paused, tone } = G.kit,
         D = (G.d = { kc: 0, kh: 0, slip: 0 });

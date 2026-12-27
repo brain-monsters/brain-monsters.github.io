@@ -84,11 +84,11 @@
     test: 6,
     testLevel: (G) => G.d.best - 4,
     css: `
-.band{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;text-align:center}.band h2{font-size:24px;font-weight:900;min-height:34px}#bD{display:flex;justify-content:center;gap:7px;height:14px}#bD i{width:14px;height:14px;border-radius:50%;background:#0004}#bD i.on{background:var(--sun)}#bD i:nth-child(3n+4){margin-inline-start:12px}#rep{min-height:46px;border-radius:16px;background:#0003;font-weight:700}#rep:disabled{opacity:.45;cursor:default}
+.band{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:10px;text-align:center}.band h2{font-size:24px;font-weight:900;min-height:34px}#bD{display:flex;justify-content:center;gap:7px;height:14px}#bD i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.15)}#bD i.on{background:var(--ac)}#bD i:nth-child(3n+4){margin-inline-start:12px}#rep{min-height:46px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:700}#rep:disabled{opacity:.45;cursor:default}
 .pads{display:grid;gap:10px}
-.pads button{border-radius:24px;background:#8c1f0e;display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 0 #0004}.pads button svg{width:88%;height:88%;pointer-events:none}.pads .on{background:#fff3c4}.pads .on svg{animation:sing .26s}@keyframes sing{50%{transform:translateY(-8%) scale(1.13)}}
+.pads button{border-radius:24px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:0 5px 0 #0004}.pads button svg{width:88%;height:88%;pointer-events:none}.pads .on{background:var(--ac)}.pads .on svg{animation:sing .26s}@keyframes sing{50%{transform:translateY(-8%) scale(1.13)}}
 .pads button:last-child:nth-child(3){grid-column:1/-1}
-.pads .hint{outline:4px solid var(--sun)}`,
+.pads .hint{outline:4px solid var(--ac)}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,
         lv = G.lv;

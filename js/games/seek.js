@@ -182,9 +182,9 @@
     goals: [4, 4, 6, 6, 6, 6],
     css: `
 .sk{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:7px;text-align:center}.top{min-height:56px;display:grid;align-content:center;gap:2px;position:relative}.top h2{font-size:19px;font-weight:900;line-height:1.2}.top p{font-size:15px;font-weight:700}
-.ls{display:flex;justify-content:center;gap:5px}.ls span{display:flex;align-items:center;gap:3px;background:#fff;color:var(--ink);border-radius:13px;padding:2px 7px 2px 3px;font-size:20px;font-weight:900}.ls svg{width:34px;height:42px}.ls .z{opacity:.35}
-.vw{position:relative;border-radius:24px;overflow:hidden;touch-action:none}.vw .tm{top:8px;z-index:900}.bg{position:absolute;inset:0;width:100%;height:100%}.it{position:absolute;left:0;top:0;pointer-events:none}.it svg{width:100%;height:100%;position:relative}
-.it.f::before{content:"";position:absolute;left:-7%;right:-7%;bottom:-4%;aspect-ratio:1/1.1;border-radius:50%;background:#ffc928;border:3px solid #1d1238}.it.d{opacity:.28}.it.w svg{animation:wg .45s 5}@keyframes wg{25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
+.ls{display:flex;justify-content:center;gap:5px}.ls span{display:flex;align-items:center;gap:3px;background:var(--s1);color:var(--on);border:1px solid var(--line);border-radius:13px;padding:2px 7px 2px 3px;font-size:20px;font-weight:900}.ls svg{width:34px;height:42px}.ls .z{opacity:.35}
+.vw{position:relative;border-radius:24px;border:1px solid var(--line);overflow:hidden;touch-action:none}.vw .tm{top:8px;z-index:900}.bg{position:absolute;inset:0;width:100%;height:100%}.it{position:absolute;left:0;top:0;pointer-events:none}.it svg{width:100%;height:100%;position:relative}
+.it.f::before{content:"";position:absolute;left:-7%;right:-7%;bottom:-4%;aspect-ratio:1/1.1;border-radius:50%;background:var(--ac);border:3px solid #1d1238}.it.d{opacity:.28}.it.w svg{animation:wg .45s 5}@keyframes wg{25%{transform:rotate(-15deg)}75%{transform:rotate(15deg)}}
 .it.mv{animation:mv 3.4s ease-in-out infinite alternate}@keyframes mv{from{margin-left:-9px}to{margin-left:9px}}`,
     start(G) {
       const { $, at, rest, press, again, hit, miss, K, hlp, slow, paused, tone } = G.kit,

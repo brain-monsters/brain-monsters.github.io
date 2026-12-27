@@ -76,7 +76,7 @@
     test: 8,
     css: `
 .odd{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px}.odd .tm{position:static;height:12px}
-.grid{display:grid;gap:7px;align-content:center;justify-content:center}.grid button{background:#e9fff8;border-radius:16px;display:grid;place-items:center;overflow:hidden}.grid svg{width:92%;height:92%}.grid .yes{background:var(--sun);animation:pop .25s}.grid .no{background:#ffb3a6}
+.grid{display:grid;gap:7px;align-content:center;justify-content:center}.grid button{background:var(--s2);border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;overflow:hidden}.grid svg{width:92%;height:92%}.grid .yes{background:var(--ac);animation:pop .25s}.grid .no{background:#F0A196}
 .grid .out{opacity:.18}.grid button:active{transform:scale(.92)}.grid .nah{animation:sh .25s}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,

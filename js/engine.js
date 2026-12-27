@@ -97,8 +97,8 @@
   }
   /* every game lives in its own shadow root, so its styles and ids cannot reach the app or another game */
   const BASE = `*{box-sizing:border-box;min-width:0}h2,p{margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}svg{display:block}[hidden]{display:none!important}
-.cta{display:block;width:100%;min-height:60px;border-radius:20px;font-weight:900;font-size:20px;padding:8px 14px;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #0005}.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
-.tm{position:absolute;z-index:3;left:14px;right:14px;top:10px;height:8px;border-radius:4px;background:#0006;overflow:hidden}.tm i{display:block;height:100%;background:#ffd84d;transform-origin:right}
+.cta{display:block;width:100%;min-height:60px;border-radius:20px;font-weight:900;font-size:20px;padding:8px 14px;background:var(--ac);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 0 #0005}.cta:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
+.tm{position:absolute;z-index:3;left:14px;right:14px;top:10px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.tm i{display:block;height:100%;background:var(--ac);transform-origin:right}
 .shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}}@keyframes pop{from{transform:scale(.6) rotate(-2deg)}}@keyframes sing{50%{transform:translateY(-8%) scale(1.13)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}`;
   function mount(css) {

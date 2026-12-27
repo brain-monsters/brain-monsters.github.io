@@ -96,9 +96,9 @@
     test: 6,
     css: `
 .mac{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;text-align:center}.mac h2{font-size:20px;font-weight:900;min-height:28px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{border-radius:24px;background:#17213f;display:grid;grid-template-rows:auto minmax(0,1fr);padding:8px;font-weight:700}.pair div+div{background:#fff;color:var(--ink)}.pair svg{width:100%;height:100%}.pair .zap svg{animation:sing .25s}
-#prs{display:flex;justify-content:center;gap:5px;align-items:center;min-height:24px;font-weight:700}#prs i{width:13px;height:13px;border-radius:50%;background:var(--sun)}#prs i.off{background:#ffffff2e}
-.kn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.kn button{height:78px;border-radius:20px;display:grid;place-items:center;box-shadow:0 6px 0 #0006}.kn button:active{transform:translateY(5px);box-shadow:none}.kn svg{width:34px;height:34px}.kn span{font-size:14px;font-weight:900;color:#1d1238;line-height:1.05}`,
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{border-radius:24px;background:var(--s1);border:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);padding:8px;font-weight:700}.pair div+div{background:var(--s2)}.pair svg{width:100%;height:100%}.pair .zap svg{animation:sing .25s}
+#prs{display:flex;justify-content:center;gap:5px;align-items:center;min-height:24px;font-weight:700}#prs i{width:13px;height:13px;border-radius:50%;background:var(--ac)}#prs i.off{background:#ffffff2e}
+.kn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:9px}.kn button{height:78px;border-radius:20px;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 6px 0 #0006}.kn button:active{transform:translateY(5px);box-shadow:none}.kn svg{width:34px;height:34px}.kn span{font-size:14px;font-weight:900;color:#1d1238;line-height:1.05}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,
         lv = G.lv;

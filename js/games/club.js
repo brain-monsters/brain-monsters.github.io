@@ -112,17 +112,17 @@
     test: 14,
     css: `
 .club{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px}
-.sign{background:#170a42;border:4px solid #ff7ad1;border-radius:20px;text-align:center;padding:7px 12px;line-height:1.15}.sign span{font-size:15px}.sign b{display:block;font-size:24px;font-weight:900;color:#ffd84d}.sign.sw{animation:sg .5s}@keyframes sg{40%{transform:scale(1.07);background:#ff7ad1}}
-.door{position:relative;border-radius:24px;background:#24106b;overflow:hidden}.door::before{content:"";position:absolute;inset:0;background:#4a2bb0;clip-path:polygon(42% 0,58% 0,92% 100%,8% 100%)}.door::after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:28%;border-radius:50%;background:#ffe9a3}
+.sign{background:var(--s1);border:3px solid var(--ac);border-radius:20px;text-align:center;padding:7px 12px;line-height:1.15}.sign span{font-size:15px}.sign b{display:block;font-size:24px;font-weight:900;color:var(--ac)}.sign.sw{animation:sg .5s}@keyframes sg{40%{transform:scale(1.07);background:var(--s2)}}
+.door{position:relative;border-radius:24px;background:var(--s1);border:1px solid var(--line);overflow:hidden}.door::before{content:"";position:absolute;inset:0;background:var(--s2);clip-path:polygon(42% 0,58% 0,92% 100%,8% 100%)}.door::after{content:"";position:absolute;left:8%;right:8%;bottom:-9%;height:28%;border-radius:50%;background:rgba(108,199,255,.2)}
 #guest{position:absolute;inset:6% 0 7%;z-index:2;cursor:grab;touch-action:none}#guest svg{height:100%;width:100%}#guest.in{animation:gi .2s ease-out}@keyframes gi{from{transform:translateY(40%) scale(.5)}}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{min-height:66px;border-radius:20px;font-weight:900;font-size:20px;color:var(--ink);display:flex;gap:8px;align-items:center;justify-content:center;box-shadow:0 5px 0 #0005}.two button:active{transform:translateY(4px);box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two button{min-height:66px;border-radius:20px;border:1px solid var(--line);font-weight:900;font-size:20px;color:var(--ink);display:flex;gap:8px;align-items:center;justify-content:center;box-shadow:0 5px 0 #0005}.two button:active{transform:translateY(4px);box-shadow:none}
 .sign{position:relative}#ex1{position:absolute;inset-inline-start:8px;top:50%;translate:0 -50%}#ex1 svg{width:44px;height:50px}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,
         lv = G.lv;
       const D = (G.d = { i: 0, ms: [], sw: 0, swOk: 0 });
       $("game").innerHTML =
-        `<div class="club"><div class="sign" id="sign"><span>היום נכנסים רק</span><b id="sT"></b><div id="ex1"></div></div><div class="door"><div class="tm"><i id="tm"></i></div><div id="guest"></div></div><div class="two"><button id="yes" style="background:#6fe08a">להכניס<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button id="no" style="background:#ff9c8f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>לא היום</button></div></div>`;
+        `<div class="club"><div class="sign" id="sign"><span>היום נכנסים רק</span><b id="sT"></b><div id="ex1"></div></div><div class="door"><div class="tm"><i id="tm"></i></div><div id="guest"></div></div><div class="two"><button id="yes" style="background:#7CCF98">להכניס<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button id="no" style="background:#F0A196"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M11 5l-7 7 7 7"/></svg>לא היום</button></div></div>`;
       const every = () => [7, 5, 5, 4, 4, 3][K()],
         el = $("guest");
       D.rule = mkRule(K());

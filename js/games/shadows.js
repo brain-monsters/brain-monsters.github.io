@@ -136,8 +136,8 @@
     goals: [6, 7, 8, 8, 9, 10],
     test: 7,
     css: `
-.shd{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.45fr);gap:10px}.shd .tm{position:static;height:12px}.shd svg{width:100%;height:100%}#who{background:#7d1650;border-radius:24px;padding:4px}
-.opt{display:grid;gap:10px}.opt button{background:#ffe3f2;border-radius:20px;padding:3px;overflow:hidden;display:grid;place-items:center}.opt .yes{background:var(--sun)}.opt .no{background:#ffab9c}.opt g{transition:transform .7s ease-in-out}
+.shd{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) minmax(0,1.45fr);gap:10px}.shd .tm{position:static;height:12px}.shd svg{width:100%;height:100%}#who{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:4px}
+.opt{display:grid;gap:10px}.opt button{background:#E8EBF3;border:1px solid var(--line);border-radius:20px;padding:3px;overflow:hidden;display:grid;place-items:center}.opt .yes{background:var(--ac)}.opt .no{background:#F0A196}.opt g{transition:transform .7s ease-in-out}
 .opt button:active{transform:scale(.92)}`,
     start(G) {
       const { $, tone, at, rest, press, again, hit, miss, over, K, hlp, slow, paused, avg, bar } = G.kit,

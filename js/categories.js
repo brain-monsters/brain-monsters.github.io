@@ -1,8 +1,9 @@
-/* Skills. To add one, add an entry. It shows up in the app once some game belongs to it. */
+/* Skills. To add one, add an entry. color: its stripe and own color; bg: the game screens' background, graphite with a hint of color. It shows up in the app once some game belongs to it. */
 MB.category({
   id: "flex",
   n: "גמישות",
   color: "#3b1f8f",
+  bg: "#221d33",
   mon: { c: 4, s: 0, e: 2, m: 1, h: 1, t: 1, o: 1 },
   life: [
     "ביום אחד בשבוע, עשו דבר מוכר בדרך חדשה",
@@ -14,6 +15,7 @@ MB.category({
   id: "detail",
   n: "דיוק",
   color: "#007a6b",
+  bg: "#16282a",
   mon: { c: 3, s: 2, e: 3, m: 1 },
   life: ["בדקו דבר חשוב אחרי הפסקה, לא מיד", "הקריאו בקול לפני ששולחים", "רשמו לעצמכם שלוש טעויות שחוזרות אצלכם"],
 });
@@ -21,6 +23,7 @@ MB.category({
   id: "memory",
   n: "זיכרון",
   color: "#cf361f",
+  bg: "#2c1e1e",
   mon: { c: 2, s: 3, e: 2, m: 2, h: 1 },
   life: [
     "אחרי שיחה, שלפו ממנה שלוש נקודות בלי להציץ",
@@ -32,6 +35,7 @@ MB.category({
   id: "multi",
   n: "ריבוי משימות",
   color: "#1169bd",
+  bg: "#18243a",
   mon: { c: 0, s: 0, e: 1, m: 2, h: 1 },
   life: ["לפני מעבר משימה, רשמו מה הצעד הבא", "קבצו משימות דומות לזמן אחד", "25 דקות על דבר אחד, הטלפון בחדר אחר"],
 });
@@ -39,6 +43,7 @@ MB.category({
   id: "space",
   n: "ראייה מרחבית",
   color: "#ad2673",
+  bg: "#2a1c28",
   mon: { c: 1, s: 3, e: 2, m: 0 },
   life: ["ציירו מהזיכרון מפה של דרך מוכרת", "הרכיבו רהיט או דגם לפי תרשים", "נווטו למקום מוכר בלי אפליקציה"],
 });
@@ -46,6 +51,7 @@ MB.category({
   id: "learn",
   n: "למידה מהירה",
   color: "#2b3a67",
+  bg: "#1d2233",
   mon: { c: 5, s: 2, e: 1, m: 1, h: 1 },
   life: ["הסבירו במילים פשוטות מה שלמדתם", "נסו לבד לפני שמציצים בפתרון", "אחרי ניסיון, שאלו: מה גיליתי עכשיו?"],
 });
@@ -53,6 +59,7 @@ MB.category({
   id: "orders",
   n: "הבנת הוראות",
   color: "#8a4300",
+  bg: "#2a2219",
   mon: { c: 2, s: 2, e: 2, m: 1, t: 1 },
   life: [
     "חזרו על ההנחיה: אז אני עושה כך, עד אז. נכון?",
@@ -64,6 +71,7 @@ MB.category({
   id: "plan",
   n: "חשיבה אסטרטגית",
   color: "#4f6410",
+  bg: "#20261a",
   mon: { c: 3, s: 0, e: 2, m: 0, h: 1, p: 1 },
   life: [
     "לפני החלטה, שאלו: ומה יקרה אחר כך?",

@@ -125,12 +125,12 @@
     goals: [4, 5, 5, 5, 5, 6],
     css: `
 .sl{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:9px;text-align:center}.sl h2{font-size:18px;font-weight:900;min-height:26px;line-height:1.25}
-.wr{display:grid;place-items:center;min-height:0;touch-action:none}.ice{position:relative;direction:ltr;background:#8ccdf2;border-radius:18px;box-shadow:0 6px 0 #0004;overflow:hidden}
+.wr{display:grid;place-items:center;min-height:0;touch-action:none}.ice{position:relative;direction:ltr;background:#8ccdf2;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 0 #0004;overflow:hidden}
 .ice>div{position:absolute;left:0;top:0}.ice .t{border-radius:9px;background:#e3f5ff}.ice .t.b{background:#d0ecfd}.ice svg{width:100%;height:100%}.ice .x{padding:3px}.ice .me{z-index:3;transition:transform .23s cubic-bezier(.35,0,.6,1);padding:1px}.ice .key.got{opacity:0;transition:opacity .2s}
 .ice .ln{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
-.pl{display:grid;grid-template-columns:1fr 52px;gap:8px}.sq{display:flex;gap:5px;justify-content:center;align-items:center;background:#0004;border-radius:16px;padding:5px;min-height:50px}.sq i{flex:0 1 38px;height:38px;border-radius:11px;border:2px dashed #ffffff80;display:grid;place-items:center}.sq i svg{width:70%;height:70%}.sq .f{background:#fff;border:0}.sq .on{background:var(--sun)}
-.pl button,.ar button{border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 5px 0 #0005;font-weight:900}.pl button:active,.ar button:active{transform:translateY(4px);box-shadow:none}.sl button:disabled{opacity:.45;cursor:default}
-.ar{display:grid;direction:ltr;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:7px}.ar button{height:58px}.ar .go{background:var(--sun);font-size:19px}`,
+.pl{display:grid;grid-template-columns:1fr 52px;gap:8px}.sq{display:flex;gap:5px;justify-content:center;align-items:center;background:rgba(255,255,255,.08);border-radius:16px;padding:5px;min-height:50px}.sq i{flex:0 1 38px;height:38px;border-radius:11px;border:2px dashed #ffffff80;display:grid;place-items:center}.sq i svg{width:70%;height:70%}.sq .f{background:#E8EBF3;border:0}.sq .on{background:var(--ac)}
+.pl button,.ar button{border-radius:16px;background:var(--s1);color:var(--on);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 5px 0 #0005;font-weight:900}.pl button:active,.ar button:active{transform:translateY(4px);box-shadow:none}.sl button:disabled{opacity:.45;cursor:default}
+.ar{display:grid;direction:ltr;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.6fr);gap:7px}.ar button{height:58px}.ar .go{background:var(--ac);color:var(--ink);font-size:19px}`,
     start(G) {
       const { $, at, rest, press, hit, miss, K, hlp, paused, tone } = G.kit,
         D = (G.d = { first: 0, all: 0 });
