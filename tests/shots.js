@@ -32,7 +32,7 @@ async function take(name) {
       if (!fs.existsSync(key)) { const res = await r.fetch(); fs.mkdirSync(path.dirname(key), { recursive: true }); fs.writeFileSync(key, await res.body()); fs.writeFileSync(key + ".type", res.headers()["content-type"] || ""); }
       await r.fulfill({ body: fs.readFileSync(key), contentType: fs.readFileSync(key + ".type", "utf8"), headers: { "access-control-allow-origin": "*" } });
     });
-    const p = await ctx.newPage(); p.on("pageerror", e => errs.push(e.message));
+    const p = await ctx.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", e => errs.push(e.message));
     await p.clock.install({ time: new Date("2026-12-26T12:00:00") }); await p.clock.pauseAt(new Date("2026-12-26T12:00:00"));
     await p.goto(url + mode);
     // wait for every Rubik weight: a picture taken while the font is still downloading differs at random
