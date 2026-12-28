@@ -88,6 +88,9 @@ const CATS = ["flex", "detail", "memory", "multi", "space", "learn", "orders", "
   await p.click('[data-m="settings"]');
   ok("'all levels open' switch hidden for players", !(await p.isVisible("#devOpen")), null);
   await p.click("#done"); await p.click('.tile[data-c="flex"]');
+  // every skill opens its page of games (one card size everywhere), even with one game
+  ok("a skill with one game still opens its games page", await p.isVisible("#games"), null);
+  await p.click(".gc");
   ok("a saved 'open' does not unlock level 6", await p.getAttribute('.lv[data-l="5"]', "aria-disabled") === "true", await p.getAttribute('.lv[data-l="5"]', "aria-disabled"));
   await p.goto(url + "?dev"); await p.waitForTimeout(300);
   await p.evaluate(() => { document.getElementById("burger").click(); });

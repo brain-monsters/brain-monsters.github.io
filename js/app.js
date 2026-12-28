@@ -47,8 +47,8 @@
       ["✓", "<b>איך תדעו שזה עוזר?</b>בחרו דבר אחד למדוד, כמו כמה פעמים ביום איבדתם ריכוז"],
     ],
   ];
-  /* the way back from a game: its levels, and the category's list of games when it has more than one */
-  const way = () => [...(R.of(game.cat).length > 1 ? ["games"] : []), "levels"];
+  /* the way back from a game: its levels, then the category's page of games */
+  const way = () => ["games", "levels"];
   const cur = () => stack[stack.length - 1],
     lname = (i) => (i == 6 ? "ללא סוף" : "רמה " + (i + 1)),
     got = () => Math.min(ALB.length, Math.floor(S.total() / 5)),
@@ -56,18 +56,20 @@
   const checks = () => R.cats.map((c) => R.of(c.id).find((g) => g.test)).filter(Boolean);
 
   /* lays out any number of items: as many as fit the screen, the rest on further pages */
-  function pager(host, items, { cols = 1, min = 50, max = 150, gap = 10, cls = "" }) {
+  /* fixed: a set number of rows per page, all the same size, even when a page has fewer items */
+  function pager(host, items, { cols = 1, min = 50, max = 150, gap = 10, cls = "", fixed = 0 }) {
     const H = host.clientHeight,
       fit = (h) => Math.max(1, Math.floor((h - 5 + gap) / (min + gap)));
-    let rows = fit(H);
+    let rows = fixed || fit(H);
     const need = Math.ceil(items.length / cols),
       many = need > rows;
-    if (many) rows = fit(H - 50);
+    if (many && !fixed) rows = fit(H - 50);
     const per = rows * cols,
       n = Math.ceil(items.length / per);
     host.innerHTML = `<div class="pager"><div class="pgs">${Array.from({ length: n }, (_, i) => {
       const a = items.slice(i * per, i * per + per);
-      return `<div class="pg ${cls}" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${Math.ceil(a.length / cols)},minmax(${min}px,${max}px));gap:${gap}px">${a.join("")}</div>`;
+      const tr = fixed ? `repeat(${rows},minmax(0,1fr));align-content:stretch` : `repeat(${Math.ceil(a.length / cols)},minmax(${min}px,${max}px))`;
+      return `<div class="pg ${cls}" style="grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:${tr};gap:${gap}px">${a.join("")}</div>`;
     }).join(
       "",
     )}</div>${many ? `<div class="pgn"><button data-p="-1" aria-label="הקודם"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><span></span><button data-p="1" aria-label="הבא"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>` : ""}</div>`;
@@ -189,18 +191,17 @@
       );
       $("gGo").textContent = editing ? "לשמור" : "למבדק";
     },
-    /* the games of a category, big and inviting. levels wait inside each game */
+    /* the games of a category: always 6 to a page (2 by 3), every card the same size in every category */
     games() {
       const all = R.of(cat);
       $("ttl").textContent = R.cat(cat).n;
-      const two = all.length > 3;
       pager(
         $("gl"),
         all.map(
           (g) =>
             `<button class="gc" data-id="${g.id}"><div class="cv">${cover(g)}</div><span><strong>${g.n}</strong><small>${g.sh}</small><em>${S.stars(g.id)}/18 ${STAR(1)}</em></span>${S.g(g.id).seen ? "" : '<i class="new">חדש</i>'}</button>`,
         ),
-        { cols: two ? 2 : 1, min: two ? 165 : 150, max: two ? 250 : 240, gap: 14, cls: two ? "two" : "" },
+        { cols: 2, gap: 14, cls: "two", fixed: 3 },
       );
     },
     plan() {
@@ -721,7 +722,7 @@
       cat = b.dataset.c;
       const a = R.of(cat);
       game = a[0];
-      go(a.length > 1 ? "games" : "levels");
+      go("games");
     }
   };
   $("gl").onclick = (e) => {

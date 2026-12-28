@@ -76,7 +76,7 @@ async function take(name) {
       }
     }
     // the "stop in the middle?" question, a round that broke (the result screen), and the safety-net window
-    await menu("home"); await run(() => document.querySelector('.tile[data-c="flex"]').click()); await p.click('#lg [data-l="0"]');
+    await menu("home"); await run(() => document.querySelector('.tile[data-c="flex"]').click()); await p.click(".gc"); await p.click('#lg [data-l="0"]');
     await p.click("#ban"); await p.click("#back"); await snap("ask"); await p.click("#aNo");
     await run(m => dispatchEvent(new ErrorEvent("error", { error: new Error(m), message: m })), "photo test: inside a round"); await p.clock.runFor(900); await snap("result-crash");
     await run(m => dispatchEvent(new ErrorEvent("error", { error: new Error(m), message: m })), "photo test: outside a round"); await snap("oops");
