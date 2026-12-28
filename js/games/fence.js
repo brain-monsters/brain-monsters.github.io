@@ -25,20 +25,20 @@
     cat: "plan",
     n: "שביל בטוח",
     sh: "בונים שביל מגודר בשטח פתוח.",
-    how: "מציירים שביל חופשי עד הבית. עוברים אצל כל מי שחובה, מתרחקים ממי שאסור, ועוקפים שיחים ובריכות. הגדר מוגבלת, אז מתכננים.",
+    how: "מציירים שביל חופשי עד הבית. עוברים אצל כל מי שחובה, מתרחקים ממי שאסור, ועוקפים שיחים ובריכות. הגדר מספיקה רק לדרך קצרה, אז מתכננים לפני שמציירים.",
     m: { c: 4, s: 0, e: 2, m: 0, t: 1 },
     tw: [
-      "שני חברים ומכשול ראשון",
+      "שני חברים ומכשול ראשון, ויש גדר רזרבית",
       "יותר סוגים, גם כאלה שלא משנים",
-      "יש דומים, ופחות גדר",
+      "יש דומים, והגדר קצרה יותר",
       "עכשיו גם לפי הסדר",
-      "שלושה סוגים לפי הסדר",
-      "המון שיחים, וגדר מדויקת",
+      "שלושה סוגים לפי הסדר, כמעט בלי רזרבה",
+      "המון שיחים, והגדר רק לדרך הקצרה",
     ],
     tips: [
       "החליטו על סדר הביקורים לפני הקו הראשון",
       "הסתכלו קודם איפה השיחים חוסמים",
-      "נגמרה הגדר? חפשו סיבוב מיותר",
+      "נגמרה הגדר? ״צעד אחורה״ מחזיר אותה. חפשו סיבוב מיותר",
       "מי שלא מופיע למעלה לא משנה, אפשר לעבור דרכו",
     ],
     aid: "יותר גדר, והאסורות מסומנות בעיגול",
@@ -117,18 +117,33 @@
           ),
           "לא נוגעים במי שאסור. הגענו הביתה? יאללה!",
         ],
+        [
+          S.stage(
+            "#8fd06c",
+            hd,
+            p("M44 52C40 150 120 176 176 128"),
+            h,
+            w(F, 136, 78),
+            w(ME, 24, 26),
+            S.box(150, 8, 142, 40, "#252935", 'stroke="#fff" stroke-width="1.5"'),
+            S.say("נגמרה הגדר", 221, 27, 15, "#f0786a"),
+            S.box(162, 34, 118, 7, "#0006"),
+            S.box(268, 34, 12, 7, "#f0786a"),
+          ),
+          "הגדר מוגבלת. נגמרה? ״צעד אחורה״ מחזיר גדר, ומחפשים דרך קצרה יותר",
+        ],
       ];
     },
     goals: [3, 3, 4, 4, 4, 5],
     css: `
 .fn{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;text-align:center}.rl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rl>div{min-height:61px;border-radius:15px;padding:3px 6px;color:var(--ink);background:#7CCF98}.rl>div+div{background:#F0A196}.rl small{display:block;font-size:14px;font-weight:900;line-height:1.15}.rl span{display:flex;justify-content:center;gap:3px;align-items:center}.rl svg{width:32px;height:38px}.rl b{font-size:16px;font-weight:900}
 .wr{position:relative;min-height:0;touch-action:none;border-radius:22px;background:#8fd06c;border:1px solid var(--line);overflow:hidden;box-shadow:0 5px 0 #0004}.fd{position:absolute;left:0;top:0;direction:ltr;transform-origin:0 0}.fd>div{position:absolute;left:0;top:0;pointer-events:none}.fd svg{width:100%;height:100%}.fd>svg{position:absolute;left:0;top:0;pointer-events:none}.fd .bad svg{animation:sh .3s 3}.fd .me{z-index:5}.fd .got svg{animation:sing .3s}
-.bt{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.bt button{min-height:54px;border-radius:18px;background:var(--s1);color:var(--on);border:1px solid var(--line);font-weight:900;font-size:16px;line-height:1.1;box-shadow:0 5px 0 #0005}.bt .go{background:var(--ac);color:var(--ink);font-size:20px}.bt button:active{transform:translateY(4px);box-shadow:none}.bt button:disabled{opacity:.45;cursor:default}.bt p{border-radius:18px;background:rgba(255,255,255,.08);padding:6px 8px;font-weight:900;font-size:14px;line-height:1.2;display:grid;align-content:center;gap:4px}.bt i{display:block;height:11px;border-radius:6px;background:#0005;overflow:hidden}.bt i u{display:block;height:100%;background:var(--ac)}`,
+.bt{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}.bt button{min-height:54px;border-radius:18px;background:var(--s1);color:var(--on);border:1px solid var(--line);font-weight:900;font-size:16px;line-height:1.1;box-shadow:0 5px 0 #0005}.bt .go{background:var(--ac);color:var(--ink);font-size:20px}.bt button:active{transform:translateY(4px);box-shadow:none}.bt button:disabled{opacity:.45;cursor:default}.bt p{border-radius:18px;background:rgba(255,255,255,.08);padding:6px 8px;font-weight:900;font-size:14px;line-height:1.2;display:grid;align-content:center;gap:4px}.bt i{display:block;height:11px;border-radius:6px;background:#0005;overflow:hidden}.bt i u{display:block;height:100%;background:var(--ac);transition:background .2s}.bt .out{color:var(--red)}`,
     start(G) {
       const { $, at, rest, press, again, hit, miss, K, hlp, paused, tone } = G.kit,
         D = (G.d = { first: 0, all: 0 });
       $("game").innerHTML =
-        '<div class="fn"><div class="rl" id="rl"><div></div><div></div></div><div class="wr" id="wr"><div class="fd" id="fd"></div></div><div class="bt"><p>גדר<i><u id="lf"></u></i></p><button id="del">צעד אחורה</button><button class="go" id="run">יאללה</button></div></div>';
+        '<div class="fn"><div class="rl" id="rl"><div></div><div></div></div><div class="wr" id="wr"><div class="fd" id="fd"></div></div><div class="bt"><p id="fb"><span id="fl">גדר</span><i><u id="lf"></u></i></p><button id="del">צעד אחורה</button><button class="go" id="run">יאללה</button></div></div>';
       const hy = Math.hypot,
         seg = (x, y, h) => {
           const dx = h.x2 - h.x1,
@@ -299,13 +314,36 @@
         M.len = best;
         M.sol = [[M.a.x, M.a.y]];
         let c = 0;
+        /* keep: where the route reaches each friend, in visiting order */
+        const keep = new Set();
         for (const j of bo) {
           const w = [];
           for (let q = N[j]; q != N[c] && q >= 0; q = F[c].pr[q]) w.unshift([(q % M.w) * Q, ((q / M.w) | 0) * Q]);
           M.sol.push(...w);
+          keep.add(M.sol.length - 1);
           c = j;
         }
         M.sol.push([M.z.x, M.z.y]);
+        keep.add(M.sol.length - 1);
+        /* the net only goes in 8 directions, so its route zigzags and is ~5% longer than a hand needs.
+           Cut its corners where the way stays as clear as the net demands, but keep each friend stop on it.
+           The fence limit is measured from this straighter route. */
+        const S = M.sol,
+          free = (x, y) => !wall(M, x, y, 10) && !M.e.some((e) => hy(e.x - x, e.y - y) < M.R + 5),
+          clear = (a, b) => {
+            const d = hy(b[0] - a[0], b[1] - a[1]);
+            for (let s = 2; s < d; s += 2) if (!free(a[0] + ((b[0] - a[0]) * s) / d, a[1] + ((b[1] - a[1]) * s) / d)) return false;
+            return true;
+          };
+        const T = [S[0]];
+        for (let i = 0; i < S.length - 1; ) {
+          let j = i + 1;
+          while (!keep.has(j) && j + 1 < S.length && clear(S[i], S[j + 1])) j++;
+          T.push(S[j]);
+          i = j;
+        }
+        M.sol = T;
+        M.len = len(T);
         return M;
       };
       const len = (p) => {
@@ -331,7 +369,7 @@
         D.M = b;
         D.all++;
         D.try = 0;
-        D.max = b.len * (1 + [0.5, 0.36, 0.28, 0.22, 0.17, 0.13][k] + hlp() * 0.12);
+        D.max = b.len * (1 + [0.25, 0.2, 0.15, 0.11, 0.08, 0.06][k] + hlp() * 0.12);
         D.path = [[b.a.x, b.a.y]];
         D.cuts = [];
         D.st = "plan";
@@ -393,8 +431,14 @@
                   " ",
                 )}" fill="none" stroke="${K0}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10"/>`
             : "");
-        const u = len(D.path);
-        $("lf").style.width = Math.max(0, 1 - u / D.max) * 100 + "%";
+        /* the fence left: sky, orange at a quarter, red at a tenth, and a clear word when it is gone */
+        const u = len(D.path),
+          f = Math.max(0, 1 - u / D.max);
+        if (u + 6 <= D.max) D.out = 0;
+        $("lf").style.width = f * 100 + "%";
+        $("lf").style.background = f <= 0.1 ? "var(--red)" : f <= 0.25 ? "var(--warn)" : "";
+        $("fl").textContent = D.out ? "נגמרה הגדר" : "גדר";
+        $("fb").classList.toggle("out", !!D.out);
         $("del").disabled = D.st != "plan" || D.path.length < 2;
         $("run").disabled = D.st != "plan" || !home();
       };
@@ -412,8 +456,17 @@
           const d = hy(x - p[0], y - p[1]);
           if (d < 5) break;
           const n = [p[0] + ((x - p[0]) / d) * Math.min(6, d), p[1] + ((y - p[1]) / d) * Math.min(6, d)];
-          if (u + 6 > D.max || wall(M, n[0], n[1], 5) || (hlp() && M.e.some((e) => hy(e.x - n[0], e.y - n[1]) < M.R)))
+          if (u + 6 > D.max) {
+            /* once, not on every move of the finger: it comes back after a step back */
+            if (!D.out) {
+              D.out = 1;
+              tone(180, 0.22, "square", 0.08);
+              again($("fb"), "shake");
+              $("live").textContent = "נגמרה הגדר. צעד אחורה מחזיר גדר";
+            }
             break;
+          }
+          if (wall(M, n[0], n[1], 5) || (hlp() && M.e.some((e) => hy(e.x - n[0], e.y - n[1]) < M.R))) break;
           D.path.push(n);
           p = n;
           u += 6;

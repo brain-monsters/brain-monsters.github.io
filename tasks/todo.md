@@ -29,4 +29,53 @@ refactor/game-registry branch is kept only as a backup and is not merged.
 - [x] 5. tests/smoke.js rewritten for the registry; CLAUDE.md map + "how to add a game"; README
 - [ ] merge to main and publish: only with the user's OK, then compare live files
 
+## Stage 4 - tighter fence + 4 new games (branch feature/more-games, from feature/14-games, 2026-12-28)
+Brief: tasks/prompt-new-games.md. Nothing is merged or published without the user's OK.
+After every step that works: a small commit. After each game: tests + photos -> user OK -> next game.
+
+### Task 1 - "שביל בטוח" (fence.js): the fence length is the challenge
+- [x] 1a. Measure first: a test tool (tests/fence-robot.js) builds 30 random fields per level, has a robot
+      draw `M.sol` with a small hand wobble, and reports: did it win, how much fence it used vs `b.len`,
+      and how much longer `b.len` is than the truly shortest line.
+- [x] 1b. If `b.len` is loose (grid detour), tighten it: straighten the found route (cut corners where the
+      way is clear) so the limit is measured from a real short route.
+- [x] 1c. New margins: about 25% -> 20% -> 15% -> 11% -> 8% -> 6% (levels 1-6), help still adds some.
+      Re-run the robot: every level must be winnable in all 30 fields. Adjust the numbers if not.
+- [x] 1d. Fence bar: orange at 25% left, red at 10% left.
+- [x] 1e. Fence runs out: the line stops with a clear "נגמרה הגדר" message + a short sound (once per stroke,
+      not on every finger move). "צעד אחורה" already exists and gives fence back: check it, keep it.
+- [x] 1f. Update `tw` / `how` / tips texts and the tutorial picture if they still talk about loose fence.
+- [x] 1g. Tests + phone/desktop photos -> show the user.
+  Result: grid route was +5% (worst +9%) over a straight one; now ~0%. Robot (30 fields x 6 levels, 3px
+  wobble) wins 180/180 with the real limit; at 8px wobble the most fence used is +5.3% (< 6%), losses there
+  come from brushing a forbidden monster, not from fence. smoke/save/monkey x3 pass; shots: only fence's
+  tutorial differs (new 4th picture); 22-46 px in other tutorials is run-to-run noise (same in after vs again).
+
+### Task 2 - four new games (one at a time)
+Each: js/games/<id>.js by the registry contract (demo 3-5 pictures, both, tips, aid, goals, tw x6, endless),
+script line in index.html, id appended to IDS in tests/smoke.js, game count in <head> + make-og.js,
+all 4 tests (monkey x3), photos (levels screen, tutorial, round start, round end; 390px + desktop).
+
+Proposed names (original, can change):
+- [ ] G1 `trail` "עקבות בחול" (memory; sand, not snow, so it doesn't look like the ice game `slide`):
+      a monster walks across a beach grid, a wave washes its footprints away, you
+      retrace the route by tapping or dragging. Harder: longer, more turns, shorter display; level 5 the
+      route crosses itself, level 6 two monsters' routes. End: the real route drawn over yours.
+- [ ] G2 `quilt` "שמיכת טלאים" (plan): fill a monster's quilt outline with patch pieces, no gaps, rotate by
+      tapping. Abstract area, not rooms. Every level is cut from a known solution, then the pieces are
+      scattered. Harder: more pieces, odd outlines, at the top levels a limited number of rotations.
+      Drag/rotate: reuse rooms.js only if it can be shared without copying; otherwise a small own handler.
+- [ ] G3 `burrow` "יציאה מהמחילה" (plan): sleeping logs and stones fill an underground burrow; each slides
+      only along its own line. Clear the way so the monster gets out. Levels made by a full search (BFS) that
+      also gives the best move count; screen shows "מהלכים: 9 / הכי טוב: 7". Look: earth, roots, logs,
+      not cars in a parking lot.
+- [ ] G4 `sleep` "סהרורים" (multi): sleepwalking monsters (eyes closed) walk straight through a hedge maze
+      at night; tap a monster to turn it left/right before a wall. Wall = lose a heart (or stunned at low
+      levels). Get as many home as possible before time runs out. Speed and timer use slow() and the
+      engine's clock, so they pause with the menu.
+
+### Question for the user (decide before each game is finished)
+- Opening check (`test`): today memory, plan and multi are represented by existing games. Recommendation:
+  the new games do NOT replace them, so earlier check results stay comparable. Change only if you want.
+
 ## Review

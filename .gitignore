@@ -4,3 +4,4 @@ screens/
 node_modules/
 .env*
 tests/shots/
+*.tmp.json

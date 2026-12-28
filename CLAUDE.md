@@ -19,7 +19,7 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
 ## Design ("Graphite & Sky", chosen by the user 2026-12-26)
 - Dark by design (also so phone dark modes never repaint it). All colors come from the tokens in `:root`:
   `--bg` page, `--s1`/`--s2` surfaces, `--on` text, `--mu` muted text, `--ac` sky accent (buttons, progress),
-  `--ink` dark text on accent/light, `--line` = the thin white outline the user asked for on every button/card.
+  `--ink` dark text on accent/light, `--warn` orange "running low" (fence bar), `--line` = the thin white outline the user asked for on every button/card.
 - New UI uses these tokens, never new hard-coded colors. Each category keeps its own color only as the tile stripe
   (`--gc`, from `color`) and a faint tint of its game screens (`bg` in `js/categories.js`).
 - Games live in their own shadow root, but CSS variables reach inside, so a game's `css` uses the same tokens:
@@ -58,6 +58,8 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
 - `node tests/smoke.js` every game registers, starts and takes taps; ids never vanish; the fixes stay in.
 - `node tests/save.js` an old 7-game save keeps everything; broken saves and blocked storage do not crash.
 - `node tests/monkey.js` a robot taps and drags at random in every game at levels 1/3/5/endless.
+- `node tests/fence-robot.js` "שביל בטוח": a robot hand draws the solved route on 30 fields per level and must win
+  every one with the real fence limit. Run it after any change to the fence rules or margins.
 - `node tests/shots.js before` / `after` / `--compare before after` photos of every screen and game start
   (phone + desktop); 1-5 pixel noise at the corner of the top-left button also happens between two runs of the
   same code. Look at the phone (390px) and desktop photos yourself after any UI change.

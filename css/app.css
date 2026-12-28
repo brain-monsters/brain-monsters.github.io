@@ -11,6 +11,7 @@
   --line: rgba(255, 255, 255, 0.55);
   --ok: #3dbe7c;
   --red: #f0786a;
+  --warn: #f5b85c;
 }
 * {
   box-sizing: border-box;
