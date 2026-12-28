@@ -33,3 +33,10 @@ after measuring her actual browser with test pages (colour swatches + 6 drawing 
 - Large HTML backgrounds stay dark, small ones do not. That is the basis of the fix in `mon()` (flag `HD`).
 - Sites cannot switch it off. `<meta name="color-scheme">` is only obeyed if the user turns on
   Labs > "Use website dark theme".
+
+## Splitting a file by pattern (2026-12-27)
+- A pattern like `<style>...</style>` also matches inside JavaScript strings (the engine builds each game's
+  `<style>` in a template). The first split cut that out and every game lost its look.
+- Rule: split only outside `<script>` blocks, and prove the split by putting the pieces back together and
+  comparing letter for letter with the original, before any screenshot.
+
