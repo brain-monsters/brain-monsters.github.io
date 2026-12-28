@@ -122,7 +122,7 @@
         $("tiles"),
         R.cats.map((c) => {
           const g = R.of(c.id);
-          return `<button class="tile" data-c="${c.id}" style="--gc:${c.color}"><strong>${c.n}</strong><small>${g.map((x) => x.n).join(", ")}</small><em>${g.reduce((a, x) => a + S.stars(x.id), 0)}/${g.length * 18} ${STAR(1)}</em><span>${mon(c.mon)}</span></button>`;
+          return `<button class="tile" data-c="${c.id}" style="--gc:${c.color}"><strong>${c.n}</strong><small>${g.length == 1 ? "משחק אחד" : g.length + " משחקים"}</small><em>${g.reduce((a, x) => a + S.stars(x.id), 0)}/${g.length * 18} ${STAR(1)}</em><span>${mon(c.mon)}</span></button>`;
         }),
         { cols: 2, min: 76, max: 150 },
       );

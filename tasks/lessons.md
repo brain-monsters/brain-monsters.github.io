@@ -40,3 +40,12 @@ after measuring her actual browser with test pages (colour swatches + 6 drawing 
 - Rule: split only outside `<script>` blocks, and prove the split by putting the pieces back together and
   comparing letter for letter with the original, before any screenshot.
 
+
+## Home tiles overlapped on a short desktop window (2026-12-29)
+- **What happened.** With 6 games in one skill, the tile's list of game names ran under the stars and the monster.
+  A "3 lines" cap was checked only in a phone photo; on the user's wide, short (and zoomed) desktop window the tiles are
+  low, so even 3 lines overlapped. The user saw it first.
+- **Fix (user's choice):** the tile says how many games it has ("6 משחקים"), not their names.
+- **Rule.** After any home/layout change, photograph at least: 390x844, 360x640, 1366x768 and a wide short window
+  (1483x836, also at 125% zoom), and measure overlap in code (text box vs stars box), not only by eye.
+  Text that grows with content (lists of names) never goes in a fixed-size tile.
