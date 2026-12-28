@@ -1,11 +1,10 @@
-/* sleep: sleepwalking monsters walk straight through a night garden. tap one to make it turn at the next opening, before it walks into a hedge */
+/* sleep: sleepwalking monsters walk straight through a night garden. drag a finger on one in the way it should go: it turns at the next opening there, before it walks into a hedge */
 (() => {
   const { rnd, pick, mon, some } = MB.art,
     K0 = "#1d1238",
     NIGHT = "#22304d",
     DX = [1, 0, -1, 0],
-    DY = [0, 1, 0, -1],
-    ARROW = ["→", "↓", "←", "↑"];
+    DY = [0, 1, 0, -1];
   const DOZE = { c: 3, s: 0, e: 2, m: 0, z: 1 };
   /* a garden: C x R squares, hedges on the lines between them. monsters come out of the bed at the bottom (entrance),
      home is the lit door at the top. every square can be reached and a turn is always needed */
@@ -94,7 +93,7 @@
         const [x, y] = at(p);
         return S.who(DOZE, x + 4, y + 2, u - 8) + (extra || "");
       }),
-      o.tag ? `<circle cx="${o.tag[0]}" cy="${o.tag[1]}" r="11" fill="#6cc7ff" stroke="${K0}" stroke-width="2.5"/><text x="${o.tag[0]}" y="${o.tag[1] + 6}" font-size="17" font-weight="900" text-anchor="middle" fill="${K0}">${o.tag[2]}</text>` : "",
+      o.swipe ? `<path d="${o.swipe}" stroke="#6cc7ff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>` : "",
       o.bump ? `<path d="M${o.bump[0]} ${o.bump[1]}l6 -8 4 6 6 -9" stroke="#F0A196" stroke-width="4" fill="none" stroke-linecap="round"/>` : "",
       o.hand ? S.hand(...o.hand) : "",
     );
@@ -104,7 +103,7 @@
     cat: "multi",
     n: "סהרורים",
     sh: "מכוונים מפלצות שהולכות מתוך שינה.",
-    how: "מפלצות הולכות מתוך שינה, רק ישר. נגיעה במפלצת מסמנת לה לאן לפנות (עוד נגיעה מחליפה כיוון), והיא תפנה בפנייה הבאה שאפשר. שיח מעיר אותה ועולה לב. מביאים כמה שיותר הביתה, לדלת המוארת, לפני שהזמן נגמר.",
+    how: "מפלצות הולכות מתוך שינה, רק ישר. גוררים אצבע על מפלצת לכיוון שאליו היא צריכה לפנות, והיא תפנה בפנייה הבאה שאפשר. גרירה אחורה מסובבת אותה מיד. שיח מעיר אותה ועולה לב. מביאים כמה שיותר הביתה, לדלת המוארת, לפני שהזמן נגמר.",
     m: DOZE,
     tw: [
       "מפלצת אחת בכל פעם. שיח רק מעיר אותה",
@@ -115,21 +114,21 @@
       "ארבע מפלצות בגינה הכי גדולה",
     ],
     tips: [
-      "סמנו פנייה מוקדם, עוד לפני שהמפלצת קרובה לשיח",
+      "גררו מוקדם, עוד לפני שהמפלצת קרובה לשיח",
       "עברו בין המפלצות לפי מי הכי קרובה לשיח",
-      "חץ על המפלצת מראה לאן היא תפנה",
-      "אל תסמנו את כולן מראש: כל אחת פונה בפנייה הראשונה שאפשר",
+      "מפלצת זוהרת כבר יודעת לאן לפנות",
+      "כל מפלצת פונה בפנייה הראשונה שאפשר לכיוון שגררתם",
     ],
     aid: "המפלצות הולכות לאט יותר, ומי שקרובה לשיח מהבהבת",
     both: [
       ["מי הכי דחוף עכשיו?", "המפלצת הכי קרובה לשיח", "המשימה עם הדדליין הכי קרוב"],
-      ["מחליטים מוקדם", "מסמנים פנייה לפני הצומת", "מתכננים את הצעד הבא לפני שצריך אותו"],
+      ["מחליטים מוקדם", "מכוונים לפני הצומת", "מתכננים את הצעד הבא לפני שצריך אותו"],
     ],
     demo: () => [
       [pic({ who: [[[2, 2]]] }), "מפלצות יוצאות מהמיטה והולכות מתוך שינה, רק ישר"],
       [
-        pic({ who: [[[1, 2]]], tag: [96, 94, "↑"], hand: [70, 108] }),
-        "נגיעה במפלצת מסמנת לה לאן לפנות. עוד נגיעה מחליפה כיוון",
+        pic({ who: [[[4, 2]]], swipe: "M201 108V46", hand: [204, 36, "up"] }),
+        "גוררים אצבע על המפלצת לכיוון שאליו היא צריכה לפנות. היא תפנה בפנייה הבאה",
       ],
       [pic({ who: [[[2, 1]]], bump: [146, 66] }), "שיח בדרך? היא נתקעת, מתעוררת לרגע ומסתובבת. זה עולה לב"],
       [pic({ who: [[[5, 0]], [[4, 1]]] }), "מביאים כמה שיותר הביתה, לדלת המוארת, לפני שהזמן נגמר"],
@@ -140,8 +139,8 @@
 .sw{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;text-align:center}.sw h2{font-size:18px;font-weight:900;min-height:28px}
 .gf{position:relative;min-height:0;display:grid;place-items:center}.gd{position:relative;border-radius:20px;background:${NIGHT};border:1px solid var(--line);box-shadow:0 5px 0 #0004;touch-action:none;direction:ltr;overflow:visible}
 .gd>svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}.gd .tm{top:auto;bottom:-18px;left:6px;right:6px}
-.gd .mo{position:absolute;left:0;top:0;pointer-events:none;z-index:2}.gd .mo svg{width:100%;height:100%}.gd .mo.st{animation:sh .3s 2}.gd .mo.hot{filter:drop-shadow(0 0 6px #F0A196)}.gd .mo.home{transition:opacity .5s,transform .5s;opacity:0}
-.gd .tg{position:absolute;right:-8px;top:-10px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--ink);border:2px solid ${K0};font:900 17px/22px sans-serif;display:grid;place-items:center}
+.gd .mo{position:absolute;left:0;top:0;pointer-events:none;z-index:2}.gd .mo svg{width:100%;height:100%}.gd .mo.st{animation:sh .3s 2}.gd .mo.hot{filter:drop-shadow(0 0 6px #F0A196)}.gd .mo.home{transition:opacity .5s,transform .5s;opacity:0}.gd .mo.set svg{filter:drop-shadow(0 0 5px var(--ac)) drop-shadow(0 0 2px var(--ac))}
+.gd .sw{position:absolute;height:6px;border-radius:3px;background:var(--ac);transform-origin:0 50%;pointer-events:none;z-index:3;animation:fade .5s forwards}@keyframes fade{to{opacity:0}}
 .gd .zz{position:absolute;left:-4px;top:-14px;font:900 13px sans-serif;color:#cfe4ff;animation:zz 1.6s infinite}@keyframes zz{50%{transform:translate(-3px,-5px);opacity:.5}}`,
     start(G) {
       const { $, at, hit, miss, over, K, hlp, slow, paused, tone, again, bar } = G.kit,
@@ -188,16 +187,14 @@
         m.el.style.height = z * 1.2 + "px";
         m.el.style.transform = `translate(${x - z / 2}px,${y - z * 0.66}px)`;
       };
-      const tag = (m) => {
-        m.el.querySelector(".tg").hidden = m.turn == null;
-        if (m.turn != null) m.el.querySelector(".tg").textContent = ARROW[(m.d + (m.turn ? 1 : 3)) % 4];
-      };
+      /* a monster that knows where to turn glows */
+      const mark = (m) => m.el.classList.toggle("set", m.want != null);
       const spawn = () => {
         const g = D.g,
           el = document.createElement("div");
         el.className = "mo";
-        el.innerHTML = mon({ ...some(), z: 1, l: 0 }) + '<span class="zz">z</span><span class="tg" hidden></span>';
-        const m = { x: g.xe, y: g.R - 1, d: 3, f: 0, turn: null, stun: 0, el };
+        el.innerHTML = mon({ ...some(), z: 1, l: 0 }) + '<span class="zz">z</span>';
+        const m = { x: g.xe, y: g.R - 1, d: 3, f: 0, want: null, stun: 0, el };
         gd.append(el);
         D.mo.push(m);
         decide(m);
@@ -206,11 +203,11 @@
       /* at the middle of a square: turn if a turn is marked and the side is open; walk out of the door; or bump */
       const decide = (m) => {
         const g = D.g;
-        if (m.turn != null) {
-          const nd = (m.d + (m.turn ? 1 : 3)) % 4;
+        if (m.want != null) {
+          const nd = m.want;
           if (!shut(g, m.x, m.y, nd)) {
             m.d = nd;
-            m.turn = null;
+            m.want = null;
             tone(560, 0.05, "sine", 0.07);
           }
         }
@@ -218,15 +215,15 @@
           m.stun = 1100 * slow();
           /* awake for a moment: back the way it came, or to a side if that is closed too */
           m.d = [2, 1, 3].map((t) => (m.d + t) % 4).find((nd) => !shut(g, m.x, m.y, nd)) ?? (m.d + 2) % 4;
-          m.turn = null;
+          m.want = null;
           D.bumps++;
           again(m.el, "st");
           if (D.k < 2) {
             tone(200, 0.15, "triangle", 0.08);
-            $("h").textContent = "בום! היא מסתובבת. סמנו פנייה לפני השיח";
+            $("h").textContent = "בום! היא מסתובבת. גררו אותה לכיוון הנכון לפני השיח";
           } else miss(m.el, "שיח!");
         }
-        tag(m);
+        mark(m);
       };
       const tick = (dt) => {
         if (!endless) {
@@ -268,26 +265,64 @@
           /* help: who is about to bump blinks */
           m.el.classList.toggle(
             "hot",
-            !!hlp() && m.f > 0.3 && m.turn == null && m.y + DY[m.d] >= 0 && shut(D.g, m.x + DX[m.d], m.y + DY[m.d], m.d),
+            !!hlp() && m.f > 0.3 && m.want == null && m.y + DY[m.d] >= 0 && shut(D.g, m.x + DX[m.d], m.y + DY[m.d], m.d),
           );
         }
       };
-      /* a tap marks the nearest monster: right, then left, then nothing */
+      /* a drag that starts on (or near) a monster sets the way it should go: it turns there at the next opening.
+         dragging back turns it around at once; dragging the way it already walks clears it */
+      let sw = null;
+      const xy = (e) => {
+        const r = gd.getBoundingClientRect();
+        return [(e.clientX - r.left) / D.u, (e.clientY - r.top) / D.u];
+      };
       gd.onpointerdown = (e) => {
         if (G.busy || paused() || !D.mo.length) return;
-        const r = gd.getBoundingClientRect(),
-          px = (e.clientX - r.left) / D.u - 0.5,
-          py = (e.clientY - r.top) / D.u - 0.35;
+        const [px, py] = xy(e);
         let b = null,
-          bd = 0.85;
+          bd = 0.95;
         for (const m of D.mo) {
-          const d = Math.hypot(m.x + DX[m.d] * m.f - px, m.y + DY[m.d] * m.f - py);
+          const d = Math.hypot(m.x + DX[m.d] * m.f + 0.5 - px, m.y + DY[m.d] * m.f + 0.35 - py);
           if (d < bd) (bd = d), (b = m);
         }
         if (!b) return;
-        b.turn = b.turn == null ? 1 : b.turn ? 0 : null;
-        tone(b.turn == null ? 300 : 700, 0.06, "sine", 0.1);
-        tag(b);
+        sw = { m: b, x: px, y: py };
+        try {
+          gd.setPointerCapture(e.pointerId);
+        } catch (x) {}
+      };
+      gd.onpointermove = (e) => {
+        if (!sw || paused()) return;
+        const [px, py] = xy(e),
+          dx = px - sw.x,
+          dy = py - sw.y;
+        if (Math.hypot(dx, dy) < 0.35) return;
+        const want = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 0 : 2) : dy > 0 ? 1 : 3,
+          m = sw.m;
+        /* the finger's trail, fading */
+        const t = document.createElement("i");
+        t.className = "sw";
+        t.style.cssText = `left:${sw.x * D.u}px;top:${sw.y * D.u - 3}px;width:${Math.hypot(dx, dy) * D.u}px;transform:rotate(${Math.atan2(dy, dx)}rad)`;
+        gd.append(t);
+        at(500, () => t.remove());
+        sw = null;
+        if (!D.mo.includes(m) || m.stun > 0) return;
+        if (want == m.d) m.want = null;
+        else if (want == (m.d + 2) % 4) {
+          /* back: turn around now, from where it is */
+          m.x += DX[m.d];
+          m.y += DY[m.d];
+          m.d = want;
+          m.f = 1 - m.f;
+          m.want = null;
+          if (m.f >= 1) m.f = 0.999;
+        } else m.want = want;
+        tone(m.want == null ? 420 : 700, 0.06, "sine", 0.1);
+        mark(m);
+        put(m);
+      };
+      gd.onpointerup = gd.onpointercancel = () => {
+        sw = null;
       };
       G.start = () => {
         D.time = D.left = [70, 70, 75, 80, 85, 90][Math.min(5, G.lv)] * 1000 * slow();
