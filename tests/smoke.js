@@ -10,7 +10,7 @@ const file = path.resolve(process.argv[2] || path.join(__dirname, "..", "index.h
 const url = "file:///" + file.replace(/\\/g, "/");
 // Saved progress hangs on these ids (localStorage mon2). They may never change or disappear: a new game
 // only ever adds a new id. If this list has to change, existing players lose that game's progress.
-const IDS = ["club", "odd", "band", "air", "shadows", "machine", "recipe", "island", "slide", "fence", "rooms", "seek", "pairs", "resume"];
+const IDS = ["club", "odd", "band", "air", "shadows", "machine", "recipe", "island", "slide", "fence", "rooms", "seek", "pairs", "resume", "trail"];
 const CATS = ["flex", "detail", "memory", "multi", "space", "learn", "orders", "plan"];
 
 (async () => {
