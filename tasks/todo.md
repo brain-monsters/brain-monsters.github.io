@@ -57,25 +57,37 @@ script line in index.html, id appended to IDS in tests/smoke.js, game count in <
 all 4 tests (monkey x3), photos (levels screen, tutorial, round start, round end; 390px + desktop).
 
 Proposed names (original, can change):
-- [ ] G1 `trail` "עקבות בחול" (memory; sand, not snow, so it doesn't look like the ice game `slide`):
+- [x] G1 `trail` "עקבות בחול" (memory; sand, not snow, so it doesn't look like the ice game `slide`):
       a monster walks across a beach grid, a wave washes its footprints away, you
       retrace the route by tapping or dragging. Harder: longer, more turns, shorter display; level 5 the
       route crosses itself, level 6 two monsters' routes. End: the real route drawn over yours.
-- [ ] G2 `quilt` "שמיכת טלאים" (plan): fill a monster's quilt outline with patch pieces, no gaps, rotate by
+- [x] G2 `quilt` "שמיכת טלאים" (plan): fill a monster's quilt outline with patch pieces, no gaps, rotate by
       tapping. Abstract area, not rooms. Every level is cut from a known solution, then the pieces are
       scattered. Harder: more pieces, odd outlines, at the top levels a limited number of rotations.
       Drag/rotate: reuse rooms.js only if it can be shared without copying; otherwise a small own handler.
-- [ ] G3 `burrow` "יציאה מהמחילה" (plan): sleeping logs and stones fill an underground burrow; each slides
+- [x] G3 `burrow` "יציאה מהמחילה" (plan): sleeping logs and stones fill an underground burrow; each slides
       only along its own line. Clear the way so the monster gets out. Levels made by a full search (BFS) that
       also gives the best move count; screen shows "מהלכים: 9 / הכי טוב: 7". Look: earth, roots, logs,
       not cars in a parking lot.
-- [ ] G4 `sleep` "סהרורים" (multi): sleepwalking monsters (eyes closed) walk straight through a hedge maze
+- [x] G4 `sleep` "סהרורים" (multi): sleepwalking monsters (eyes closed) walk straight through a hedge maze
       at night; tap a monster to turn it left/right before a wall. Wall = lose a heart (or stunned at low
       levels). Get as many home as possible before time runs out. Speed and timer use slow() and the
       engine's clock, so they pause with the menu.
+
+User 2026-12-28: build all four in a row (each its own file and commit), show them together at the end.
+Checks done per game: generator stress test in node (trail routes 2000/level; quilt 200/level with the solution
+re-checked as an exact fill; burrow 30/level with an independent BFS re-counting the best moves), a robot playing
+real rounds by taps/drags on phone + desktop (trail: taps, drag, a wrong step; quilt: rotate + drag a full solve +
+hint; burrow: best-move solve, undo, start over; sleep: autopilot wins level 3 and 6 by taps only).
 
 ### Question for the user (decide before each game is finished)
 - Opening check (`test`): today memory, plan and multi are represented by existing games. Recommendation:
   the new games do NOT replace them, so earlier check results stay comparable. Change only if you want.
 
-## Review
+## Review (stage 4, 2026-12-29)
+Commits on feature/more-games: cd91a9c fence, fd9d181 trail, 0cf975f quilt, 57e1b98 burrow (+ tests/generators.js),
+b1400ff sleep. All tests pass with 18 games: smoke, save, monkey x3 (72 rounds each), generators, fence-robot.
+Found and fixed along the way: fence best route was ~5% loose (grid); quilt maker too slow at 6-7 patches (new
+peel-from-a-corner split); burrow tutorial showed an impossible board; home tile list overflowed with 6 games.
+Known trade-off: a hard burrow board takes up to ~0.4 s to make, in the pause between boards.
+Not merged, not published: waiting for the user's OK.
