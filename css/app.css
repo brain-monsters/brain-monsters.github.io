@@ -284,6 +284,11 @@ main {
   position: relative;
   z-index: 1;
   color: var(--mu);
+  /* a skill with many games: at most 3 lines, so the list never runs under the stars */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .tile em {
   position: absolute;

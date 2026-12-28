@@ -1,6 +1,6 @@
 # מפלצות בראש
 
-Hebrew brain-training arcade for phones: 14 short games in 8 skills with cartoon monsters, an opening
+Hebrew brain-training arcade for phones: 18 short games in 8 skills with cartoon monsters, an opening
 check, a personal training plan and progress tracking. A static site, no server, no sign-up.
 Progress stays in the player's own browser.
 

@@ -1,6 +1,6 @@
 # מפלצות בראש (Brain Monsters)
 
-Hebrew mobile-first brain-training arcade: 14 short games in 8 skill categories, starring cartoon monsters,
+Hebrew mobile-first brain-training arcade: 18 short games in 8 skill categories, starring cartoon monsters,
 an opening check, a personal training plan, progress tracking, help that grows when a round is hard,
 tutorials, an end-of-session summary, a daily "missed instructions" diary and a monster collection.
 
@@ -34,7 +34,7 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
 - `js/safety.js` the safety net: a Hebrew "something went wrong" window + last error in `localStorage` `mon1_err`
   (not for errors inside a round: the engine ends that round with its own message).
 - `js/art.js` `MB.art`: `mon(m)` is the **only** function that draws a monster (SVG), plus `scene` (tutorial
-  pictures), symbols, `ALB` (the collection). Add looks there, never a second drawer. Samsung `HD` lives here.
+  pictures), symbols, `ALB` (the collection). Add looks there, never a second drawer (e.g. `z: 1` = closed eyes, for the sleepwalkers). Samsung `HD` lives here.
 - `js/registry.js` the contract between the app and the games (read its comment first): `MB.game({...})`,
   `MB.category({...})`, `MB.reg`. A game that breaks the contract is left out and the rest goes on.
 - `js/categories.js` the 8 skills: name, `color` (stripe), `bg` (game-screen tint), monster, life tips.
@@ -58,6 +58,9 @@ cognitive skills. Copy must speak to working adults, NOT seniors.
 - `node tests/smoke.js` every game registers, starts and takes taps; ids never vanish; the fixes stay in.
 - `node tests/save.js` an old 7-game save keeps everything; broken saves and blocked storage do not crash.
 - `node tests/monkey.js` a robot taps and drags at random in every game at levels 1/3/5/endless.
+- `node tests/generators.js` the level makers of trail / quilt / burrow, many times per level: routes follow the rules,
+  each quilt's known solution fills it exactly, each burrow is solvable in exactly the best move count it shows
+  (re-counted by a separate search), and making a level stays fast. Games expose these makers as `_t`, for tests only.
 - `node tests/fence-robot.js` "שביל בטוח": a robot hand draws the solved route on 30 fields per level and must win
   every one with the real fence limit. Run it after any change to the fence rules or margins.
 - `node tests/shots.js before` / `after` / `--compare before after` photos of every screen and game start
