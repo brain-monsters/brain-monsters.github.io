@@ -222,6 +222,26 @@
       ["קודם המקום הצר", "פינה שרק טלאי אחד מתאים לה", "קודם המשימה שיש לה רק זמן אחד אפשרי"],
       ["מדמיינים לפני שמזיזים", "מסובבים בראש, ואז נוגעים", "מתכננים בראש לפני שמזיזים רהיטים"],
     ],
+    /* the card picture: the monster tucked in, the quilt almost full, in the middle where the card shows it */
+    cover: () => {
+      const S = MB.art.scene,
+        { L, I, T } = SHOW,
+        u = 34,
+        x0 = 82,
+        y0 = 58,
+        area = [];
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (!(x == 3 && y == 3)) area.push([x, y]);
+      return S.stage(
+        "#2c3550",
+        S.who(SLEEPY, 112, 0, 76),
+        `<g opacity=".35">${area.map(([x, y]) => `<rect x="${x0 + x * u - 6}" y="${y0 + y * u - 6}" width="${u + 12}" height="${u + 12}" rx="9"/>`).join("")}</g>`,
+        area.map(([x, y]) => `<rect x="${x0 + x * u}" y="${y0 + y * u}" width="${u + 0.5}" height="${u + 0.5}" fill="${CLOTH}"/>`).join(""),
+        patch(T, u, x0, y0, 0),
+        patch([[1, 0], [1, 1], [0, 1]], u, x0 + 2 * u, y0, 1),
+        patch([[0, 0], [0, 1], [0, 2], [1, 2]], u, x0, y0 + u, 2),
+        patch(turn(L), 26, 228, 132, 4),
+      );
+    },
     demo: () => {
       const { L, I, T, Z } = SHOW;
       return [
@@ -260,6 +280,8 @@
       ];
     },
     goals: [3, 3, 4, 4, 4, 5],
+    /* for tests/generators.js only */
+    _t: { build, key, turn },
     css: `
 .qz{height:100%;position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:8px;text-align:center;touch-action:none}.qz h2{font-size:18px;font-weight:900;min-height:28px;display:flex;align-items:center;justify-content:center;gap:6px}.qz h2 svg{width:30px;height:36px}
 .bf{min-height:0;display:grid;place-items:center}.bf svg{display:block;overflow:visible}

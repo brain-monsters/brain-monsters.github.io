@@ -141,6 +141,8 @@
       ],
     ],
     goals: [4, 4, 4, 5, 5, 5],
+    /* for tests/generators.js only */
+    _t: { walk },
     css: `
 .tr{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;text-align:center}.tr h2{font-size:19px;font-weight:900;min-height:28px;display:flex;align-items:center;justify-content:center;gap:6px}.tr h2 svg{width:28px;height:34px}
 .fl{position:relative;min-height:0;display:grid;place-items:center}.bd{position:relative;border-radius:22px;background:${SAND};border:1px solid var(--line);box-shadow:0 5px 0 #0004;overflow:hidden;touch-action:none;direction:ltr}

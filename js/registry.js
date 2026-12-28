@@ -16,6 +16,7 @@
              test    how many trials in the opening check. the first game of a category that has it represents the category
              up      right answers in a row to go up a level in the check (2)
              clock, endlessStep, testLevel(G), hard(G)
+             _t      helpers that make the levels, exposed only for tests/generators.js
    start(G) sets G.start (called when play begins), G.stat (one line for the summary) and, if needed, G.up(ms) every frame.
    A game that breaks a rule here is left out, and the rest of the app goes on. */
 window.MB = window.MB || {};
